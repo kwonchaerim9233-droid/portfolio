@@ -1461,6 +1461,208 @@
     .st-stepbar li{font-size:10.5px; padding:5px 4px}
     .st-mini button{grid-template-columns:30px minmax(0,1fr)} .st-mini strong{grid-column:2; text-align:left}
   }
+
+  /* ===== 프로젝트별 보기 (2026-12-10) ===== */
+  .cs-hero-grid{grid-template-columns:1fr}
+  .pk-wrap{scroll-margin-top:8px}
+  .pk-h{margin:4px 2px 10px; font-size:13px; color:var(--muted)} .pk-h b{color:var(--pink3)}
+  .pk{display:grid; grid-template-columns:repeat(var(--n),minmax(0,1fr)); gap:12px}
+  .pk-card{display:grid; grid-template-rows:auto 1fr; padding:0; border:var(--lw) solid var(--line); border-radius:20px; background:#fff; overflow:hidden; cursor:pointer; text-align:left; font:inherit; color:var(--ink); box-shadow:0 4px 0 rgba(166,94,115,.18); transition:translate .15s, box-shadow .15s, opacity .15s}
+  .pk-card:hover{translate:0 -2px}
+  .pk-card:not(.on){opacity:.62} .pk-card:not(.on):hover{opacity:1}
+  .pk-card.on{border-color:var(--pink3); box-shadow:0 0 0 3px var(--pink), 0 6px 0 rgba(166,94,115,.22)}
+  .pk-img{position:relative; display:grid; place-items:center; height:150px; background:var(--pink0)}
+  .pk-img img{max-width:100%; max-height:150px; width:auto; height:auto; object-fit:contain; display:block}
+  .pk-img:not(:has(img)){height:52px}
+  .pk-img i{position:absolute; left:10px; top:10px; font-style:normal; font-family:var(--pop); font-size:13px; padding:3px 9px; border-radius:99px; background:#fff; border:1.5px solid var(--line)}
+  .pk-txt{display:grid; gap:2px; padding:12px 14px 14px}
+  .pk-txt b{font-size:15px; letter-spacing:.02em}
+  .pk-txt small{font-size:11.5px; color:var(--muted)}
+  .pk-txt strong{margin-top:6px; font-family:var(--pop); font-weight:400; font-size:clamp(22px,3vw,30px); line-height:1.1; color:var(--pink3)}
+  .pk-txt strong em{display:block; font-family:inherit; font-style:normal; font-size:11.5px; color:var(--text); margin-top:3px; letter-spacing:0}
+  .pk-pane{display:none} .pk-pane.on{display:block; animation:pkIn .25s ease}
+  @keyframes pkIn{from{opacity:0; translate:0 8px}to{opacity:1; translate:0 0}}
+  .pk-next{display:grid; gap:2px; width:100%; margin:18px 0 6px; padding:16px 20px; border:var(--lw) dashed var(--pink2); border-radius:18px; background:#fff; cursor:pointer; text-align:right; font:inherit; color:var(--ink)}
+  .pk-next small{font-size:12px; color:var(--muted)} .pk-next b{font-size:16px; color:var(--pink3)}
+  .pk-next:hover{background:var(--pink0)}
+  .st-mini.img button{grid-template-columns:60px minmax(0,1fr) auto}
+  .st-mini .mn-img{width:60px; height:60px; object-fit:contain; border-radius:10px; background:var(--pink0); display:block}
+  @media (max-width:640px){
+    .pk{grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:72%; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:6px}
+    .pk-card{scroll-snap-align:start} .pk-img{height:120px} .pk-img img{max-height:120px}
+    .st-mini.img button{grid-template-columns:48px minmax(0,1fr) auto} .st-mini .mn-img{width:48px; height:48px}
+  }
+
+  /* ===== 프로젝트 내부 (2026-12-10) ===== */
+  .sh{display:grid; grid-template-columns:minmax(0,300px) minmax(0,1fr); gap:24px; align-items:center}
+  .sh.noimg{grid-template-columns:1fr}
+  .sh-img{padding:0; border:0; background:var(--pink0); border-radius:18px; display:grid; place-items:center; min-height:220px; cursor:zoom-in; overflow:hidden; border:var(--lw) solid var(--line)}
+  .sh-img img{display:block; max-width:100%; max-height:380px; width:auto; height:auto}
+  .sh-txt{display:grid; gap:10px; min-width:0}
+  .sh-kick{display:flex; align-items:center; gap:8px; font-size:12px; font-weight:800; letter-spacing:.12em; color:var(--pink3)}
+  .sh-kick span{padding:3px 9px; border-radius:99px; background:var(--ink); color:#fff; letter-spacing:.04em}
+  .sh-txt h3{margin:0; font-size:clamp(21px,3vw,30px); line-height:1.3; color:var(--ink); word-break:keep-all}
+  .sh-can{margin:0; font-size:15px; line-height:1.6; color:var(--text); word-break:keep-all}
+  .sh-meta{list-style:none; margin:2px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px}
+  .sh-meta li{display:flex; align-items:center; gap:6px; padding:5px 10px; border-radius:99px; background:#fff; border:1.5px solid var(--hair); font-size:12.5px; color:var(--ink)}
+  .sh-meta b{font-size:11px; color:var(--muted); font-weight:700}
+  .sh-share i{display:inline-block; width:46px; height:6px; border-radius:9px; background:linear-gradient(90deg,var(--pink2) var(--w),var(--hair) 0)}
+  .sh-big{display:flex; align-items:flex-end; gap:14px; margin-top:4px; padding:14px 18px; border-radius:18px; background:var(--pink0); border:var(--lw) solid var(--line)}
+  .sh-big b{font-family:var(--pop); font-weight:400; font-size:clamp(40px,6vw,64px); line-height:.95; color:var(--pink3); white-space:nowrap}
+  .sh-big b small{font-size:.42em; margin-left:2px}
+  .sh-big span{display:grid; gap:2px; padding-bottom:4px; font-size:13px; font-weight:700; color:var(--ink); word-break:keep-all}
+  .sh-big em{font-style:normal; font-weight:400; font-size:12px; color:var(--muted)}
+  .sh-big.con b{font-family:inherit; font-weight:800; font-size:clamp(18px,2.6vw,24px); line-height:1.35; white-space:normal; color:var(--ink)}
+  .sh-intro{margin:0; padding:12px 16px; border-radius:14px; background:#fff; border:1.5px solid var(--hair); font-size:14px; line-height:1.65; color:var(--text); word-break:keep-all}
+  .sh-intro b{margin-right:10px; font-size:11.5px; color:var(--pink3)}
+  .sh-duty h5{margin:0 0 10px; font-size:14px; color:var(--ink)}
+  .sh-duty ol{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(var(--n),minmax(0,1fr)); gap:8px}
+  .sh-duty li{position:relative; display:grid; gap:4px; align-content:start; padding:12px; border-radius:14px; background:#fff; border:1.5px solid var(--hair)}
+  .sh-duty li i{font-style:normal; width:22px; height:22px; border-radius:50%; display:grid; place-items:center; background:var(--pink); color:var(--ink); font-size:11px; font-weight:800}
+  .sh-duty li b{font-size:13.5px; color:var(--ink)}
+  .sh-duty li span{font-size:12px; line-height:1.5; color:var(--text); word-break:keep-all}
+  .sh-duty li.team{background:#F7F4FF}
+  .sh-scroll .st-strip{flex-wrap:nowrap; overflow-x:auto; padding-bottom:8px; scroll-snap-type:x proximity}
+  .sh-toc{position:sticky; top:0; z-index:5; display:flex; gap:6px; overflow-x:auto; margin:4px -4px 0; padding:10px 4px; background:linear-gradient(#FFF7F9 80%, rgba(255,247,249,0)); scrollbar-width:none}
+  .sh-toc::-webkit-scrollbar{display:none}
+  .sh-toc button{flex:0 0 auto; display:flex; align-items:center; gap:6px; padding:7px 13px 7px 7px; border-radius:99px; border:1.5px solid var(--line); background:#fff; color:var(--ink); font:inherit; font-size:12.5px; cursor:pointer; white-space:nowrap}
+  .sh-toc button:hover{background:var(--pink0)}
+  .sh-toc i{font-style:normal; padding:2px 7px; border-radius:99px; background:var(--ink); color:#fff; font-size:11px}
+  .st-page{scroll-margin-top:60px}
+  .sh-take{margin:0; padding:14px 16px; border-radius:14px; background:#FFF6D9; border:1.5px solid #E9C668; font-size:14.5px; line-height:1.65; color:#5E4410; word-break:keep-all}
+  .sh-take b{display:inline-block; margin-right:8px; padding:1px 9px; border-radius:5px; background:#E9B93C; color:#fff; font-size:11.5px; vertical-align:1px}
+  @media (max-width:760px){
+    .sh{grid-template-columns:1fr} .sh-img{min-height:0} .sh-img img{max-height:300px}
+    .sh-duty ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  .cs2-gh{margin:6px 0 -4px; font-size:14px; color:var(--ink)} .cs2-gh em{font-style:normal; font-weight:400; font-size:12px; color:var(--muted); margin-left:6px}
+
+  /* ===== 슬라이드형 프로젝트 (2026-12-10) ===== */
+  .sl-deck{display:grid; gap:14px}
+  .sl-bar{position:sticky; top:0; z-index:6; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:10px 14px; border-radius:16px; background:rgba(255,255,255,.94); backdrop-filter:blur(6px); border:var(--lw) solid var(--line); box-shadow:0 6px 18px rgba(120,60,80,.08)}
+  .sl-dots{list-style:none; margin:0; padding:0; display:flex; gap:5px; flex-wrap:wrap}
+  .sl-dots button{min-width:34px; height:28px; padding:0 8px; border-radius:99px; border:1.5px solid var(--hair); background:#fff; color:var(--muted); font:inherit; font-size:11.5px; font-weight:800; cursor:pointer}
+  .sl-dots button.done{background:var(--pink0); color:var(--pink3); border-color:var(--pink)}
+  .sl-dots button.on{background:var(--ink); color:#fff; border-color:var(--ink)}
+  .sl-now{margin:0; display:flex; align-items:baseline; gap:6px; min-width:0; font-size:12px; color:var(--muted)}
+  .sl-now b{font-family:var(--pop); font-weight:400; font-size:20px; color:var(--pink3)}
+  .sl-now em{font-style:normal; font-weight:700; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:34ch}
+  .sl-stage{position:relative}
+  .sl{display:none}
+  .sl.on{display:grid; gap:18px; padding:22px; border-radius:22px; background:#fff; border:var(--lw) solid var(--line); min-height:min(62vh,560px); align-content:start; animation:pkIn .3s ease}
+  .sl.on.fwd{animation:slF .32s ease} .sl.on.back{animation:slB .32s ease}
+  @keyframes slF{from{opacity:0; transform:translateX(36px)}to{opacity:1; transform:none}}
+  @keyframes slB{from{opacity:0; transform:translateX(-36px)}to{opacity:1; transform:none}}
+  .sl .st-page{border-top:0; padding-top:0}
+  .sl .cs-proj, .sl > .sh{margin:0}
+  .sl-foot{display:grid; grid-template-columns:auto 1fr; gap:10px}
+  .sl-btn{display:grid; gap:2px; justify-items:start; padding:12px 18px; border-radius:16px; border:var(--lw) solid var(--line); background:#fff; color:var(--ink); font:inherit; cursor:pointer; text-align:left}
+  .sl-btn small{font-size:11px; color:var(--muted); font-weight:700}
+  .sl-btn b{font-size:14px}
+  .sl-btn.nx{justify-items:end; text-align:right; background:var(--pink); box-shadow:0 4px 0 var(--line)}
+  .sl-btn.nx:hover{transform:translateY(-1px)}
+  .sl-btn:disabled{opacity:.4; cursor:default; box-shadow:none}
+  .pk-pane:has(.sl-deck) > .pk-next{display:none}
+  .cs-proj:has(> .sl-deck){padding:0; border:0; background:none; box-shadow:none}
+  @media (max-width:640px){
+    .sl.on{padding:16px; min-height:0}
+    .sl-now em{max-width:20ch}
+    .sl-dots button{min-width:28px; height:26px; padding:0 6px}
+    .sl-btn{padding:10px 14px} .sl-btn b{font-size:13px}
+  }
+
+  .sl.on{min-height:min(56vh,480px)}
+  .sl .st-ph > i{display:none}
+  .sl .sh-duty h5{font-size:16px; margin-bottom:14px}
+  .sl .sh-duty li{padding:18px 16px; gap:8px; min-height:150px}
+  .sl .sh-duty li i{width:30px; height:30px; font-size:13px}
+  .sl .sh-duty li b{font-size:16px}
+  .sl .sh-duty li span{font-size:13.5px; line-height:1.6}
+  .sl .sh-intro{font-size:15px; padding:16px 18px}
+  @media (max-width:640px){ .sl .sh-duty li{min-height:0} }
+  .sl .st-shot img{width:auto; max-width:100%; max-height:460px; margin:0 auto}
+
+  /* ===== 슬라이드: 밀어서 넘기기 (2026-12-10) ===== */
+  .sl-deck{gap:10px}
+  .sl-top{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:0 6px}
+  .sl-top .sl-now{font-size:12.5px}
+  .sl-hint{margin:0; display:flex; align-items:center; gap:6px; font-size:12px; color:var(--muted)}
+  .sl-arw{width:34px; height:34px; border-radius:50%; border:var(--lw) solid var(--line); background:#fff; color:var(--ink); font-size:20px; line-height:1; cursor:pointer; display:grid; place-items:center; padding:0 0 2px}
+  .sl-arw:hover:not(:disabled){background:var(--pink)}
+  .sl-arw:disabled{opacity:.3; cursor:default}
+  .sl-stage{display:flex; gap:14px; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; scrollbar-width:none; overscroll-behavior-x:contain; align-items:flex-start; transition:height .3s ease; cursor:grab; outline:none}
+  .sl-stage::-webkit-scrollbar{display:none}
+  .sl-stage.drag{scroll-snap-type:none; cursor:grabbing; user-select:none}
+  .sl-stage.drag *{pointer-events:none}
+  .sl, .sl.on{display:grid; gap:18px; flex:0 0 100%; min-width:0; scroll-snap-align:start; scroll-snap-stop:always; padding:22px; border-radius:22px; background:#fff; border:var(--lw) solid var(--line); min-height:0; align-content:start; animation:none}
+  .sl-dots{display:flex; justify-content:center; gap:7px; padding:4px 0 2px}
+  .sl-dots button{width:8px; height:8px; min-width:0; padding:0; border-radius:99px; border:0; background:var(--hair); cursor:pointer; transition:width .25s, background .25s}
+  .sl-dots button.on{width:26px; background:var(--pink3)}
+  .sl-bar, .sl-foot{display:none}
+  .pk-pane:has(.sl-deck) > .pk-next{display:grid}
+  @media (max-width:640px){
+    .sl, .sl.on{padding:16px}
+    .sl-hint-t{display:none}
+    .sl-top .sl-now em{max-width:22ch}
+  }
+
+  /* ===== 슬라이드 페이지 새 배치 (2026-12-10) : 박스 겹 줄이고 글자 위계로 ===== */
+  .sl{font-size:15px}
+  .pg{gap:20px}
+  .pg-hd{display:grid; grid-template-columns:auto minmax(0,1fr); gap:6px 22px; align-items:start; padding-bottom:18px; border-bottom:2px solid var(--pink0)}
+  .pg-no{display:grid; justify-items:start; line-height:1}
+  .pg-no b{font-family:var(--pop); font-weight:400; font-size:clamp(44px,6vw,68px); color:var(--pink3); letter-spacing:-.02em; line-height:.9}
+  .pg-no small{margin-top:6px; font-size:12px; font-weight:800; color:var(--muted); letter-spacing:.08em}
+  .pg-tt{display:grid; gap:8px; min-width:0}
+  .pg-kick{margin:0; display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; font-family:var(--round); font-weight:800; font-size:13px; color:var(--pink3); letter-spacing:.04em}
+  .pg-kick span{font-family:inherit; font-weight:700; color:var(--muted); letter-spacing:0; font-size:12.5px}
+  .pg-h{margin:0; font-size:clamp(19px,2.4vw,25px); line-height:1.38; font-weight:800; color:var(--ink); word-break:keep-all; letter-spacing:-.01em}
+  .pg-sum{margin:2px 0 0; font-size:15.5px; line-height:1.75; color:var(--text); word-break:keep-all; max-width:62em}
+  .pg-can{margin:4px 0 0; display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; font-size:14px; font-weight:700; color:var(--ink); word-break:keep-all; line-height:1.55}
+  .pg-can i{font-style:normal; flex:0 0 auto; padding:2px 9px; border-radius:99px; background:var(--pink0); color:var(--pink3); font-size:11.5px; font-weight:800}
+  .pg-steps{list-style:none; margin:-6px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px 18px; counter-reset:pgs}
+  .pg-steps li{counter-increment:pgs; font-size:12.5px; font-weight:700; color:#B9A9B1; word-break:keep-all}
+  .pg-steps li::before{content:counter(pgs); display:inline-grid; place-items:center; width:19px; height:19px; margin-right:6px; border-radius:50%; background:#F1E6EB; color:#fff; font-size:10.5px; font-weight:800; vertical-align:1px}
+  .pg-steps li.done{color:var(--pink2)} .pg-steps li.done::before{background:var(--pink2)}
+  .pg-steps li.on{color:var(--ink)} .pg-steps li.on::before{background:var(--pink3)}
+  .pg-lead{margin:0; padding-left:12px; border-left:3px solid var(--pink2); font-size:14.5px; font-weight:700; color:var(--ink); word-break:keep-all; line-height:1.6}
+  .pg-body{display:grid; gap:24px}
+  /* 블록 · 패널: 테두리 상자 대신 옅은 바탕 */
+  .sl .st-bt{font-size:14.5px; margin-bottom:10px; color:var(--ink)}
+  .sl .st-cols{gap:14px; align-items:start}
+  .sl .st-panel{border:0; background:#FBF5F8; border-radius:16px; padding:16px 16px 18px; gap:10px}
+  .sl .st-panel h5{font-size:18px}
+  .sl .st-sub{font-size:13.5px}
+  .sl .st-kv{font-size:14.5px; gap:7px 12px; line-height:1.6}
+  .sl .st-kv dt{font-size:13px; padding-top:1px}
+  .sl .st-pfoot{font-size:13px}
+  .sl .st-nums{gap:10px}
+  .sl .st-nums > div{border:0; background:#fff; padding:12px 14px; border-radius:14px; box-shadow:inset 0 0 0 1.5px #F3E3EA}
+  .sl .pg-body > .st-blk > .st-nums > div{background:#FBF5F8; box-shadow:none}
+  .sl .st-nums b{font-size:clamp(24px,3vw,32px)}
+  .sl .st-panel .st-nums b{font-size:22px}
+  .sl .st-nums span{font-size:13.5px}
+  .sl .st-nums em{font-size:12.5px}
+  .sl .st-strip{gap:8px}
+  .sl .st-pic{max-width:100%}
+  .sl .st-pic img{max-width:100%}
+  .sl .st-panel .st-strip .st-pic img{height:auto; width:auto; max-height:calc(var(--ph,132px) * 1.3)}
+  .sl .st-pic img{border-color:#F1E3EA}
+  .sl .cs-tablewrap{border:0; border-radius:14px; background:#FBF5F8; padding:4px 6px}
+  .sl .cs-table{font-size:14.5px}
+  .sl .cs-table th{background:transparent; font-size:12.5px; padding:11px 12px; border-bottom:2px solid #F0DDE6}
+  .sl .cs-table td{padding:11px 12px; border-top:1px solid #F3E6EC}
+  .sl .cs-table tr:first-child td{border-top:0}
+  .sl .st-shot span{font-size:12.5px}
+  .sl .st-foot{font-size:12.5px}
+  @media (max-width:640px){
+    .pg-hd{grid-template-columns:1fr; gap:10px}
+    .pg-no{display:flex; align-items:baseline; gap:8px}
+    .pg-no b{font-size:40px}
+    .pg-no small{margin:0}
+    .pg-sum{font-size:14.5px}
+    .sl .st-panel .st-strip .st-pic img{max-height:calc(var(--ph,132px) * 1.05)}
+  }
 </style>
 </head>
 <body>
@@ -1572,8 +1774,8 @@
       </ul>
       <ul class="career">
         <li><time>2025.03–08</time><span><b>크리에이팁</b> · 일본 AE · 인플루언서 캠페인 PM · 리서치 및 리포트</span></li>
-        <li><time>2025.10–2026.06</time><span><b>블렌디드(오아드)</b> · 일본 뷰티 인플루언서 마케팅 · 시딩</span></li>
-        <li><time>2026.06–09</time><span><b>고지식바이오(메라블)</b> · 퍼포먼스 마케팅 · 소재 기획 및 데이터</span></li>
+        <li><time>2025.10–2026.06</time><span><b>블렌디드</b> · 일본 뷰티 인플루언서 마케팅 · 시딩</span></li>
+        <li><time>2026.06–09</time><span><b>고지식바이오</b> · 퍼포먼스 마케팅 · 소재 기획 및 데이터</span></li>
         <li><time>PERSONAL</time><span><b>셰리뷰 · Replicast_K</b> · 개인 SNS · 뷰티 콘텐츠 · AI 제작 도구</span></li>
       </ul>
     </div>
@@ -1674,38 +1876,38 @@ const CAPS = [
     lead:'제품과 브랜드에 맞는 일본 크리에이터를 찾고, 조건 협의부터 검수·발행까지 직접 운영합니다.',
     stats:[
       ['848건','블렌디드 7개월 누적 발행 · IG · TikTok · X · YouTube'],
-      ['355건','무신사 재팬 크루 5개월 발행 · 참여 크루 116명'],
+      ['355건','M사 크리에이터 크루 5개월 발행 · 참여 크루 116명'],
       ['93.2%','크루 계약 유지율 (68/73명)'] ],
-    rep:'BLENDED · MUSINSA JAPAN CREW · SENNOK',
+    rep:'BLENDED · M사 크리에이터 크루 · S사 헤어오일',
     subs:['발굴·리스트업','섭외·계약','가이드·검수','크루 구축·PM','리포트·다음 기획 반영','장기 관계 관리'],
     ext:'일본어 커뮤니케이션 · 약기법 표현·PR 표기 검수 · 2차 활용' },
-  { id:2, color:'var(--c2)', en:'MARKET INSIGHT', name:'시장조사 및 일본 현지화',
-    lead:'일본 소비자·EC·시즌을 리서치하고, 그 인사이트로 마케팅 전략을 세웁니다.',
+  { id:2, color:'var(--c2)', en:'MARKET · LOCALIZATION', name:'일본 시장 및 현지화',
+    lead:'같은 제품이라도 구매 시점과 채널이 달라지면 소비자가 필요한 정보가 달라집니다. 일본 소비자·EC·시즌을 리서치하고, 그 인사이트로 마케팅 전략을 세웁니다.',
     stats:[
       ['4단계','소비자 분석 → 채널 분석 → 인사이트 도출 → 콘셉트·인플루언서 제안'],
       ['4개','생활 단계별 라이프스타일 페르소나 설계'],
       ['JLPT N1','일본학 전공 · 간사이대학교 교환학생'] ],
-    rep:'COCODOR 일본 디지털 마케팅 제안 (크리에이팁 · 팀 공동)',
+    rep:'홈프래그런스 C사 일본 디지털 마케팅 제안 (크리에이팁 · 팀 공동)',
     subs:['소비자 분석','EC 채널 분석','시즌 분석','인사이트 도출','콘셉트·페르소나 설계','인플루언서 운영안'],
     ext:'일본 소비자 생활 맥락 · EC 플랫폼별 특성 · 시즌·세일 일정' },
-  { id:3, color:'var(--c3)', en:'CONTENT & SNS', name:'콘텐츠 기획 및 SNS 운영',
-    lead:'뷰티 계정을 직접 운영하며, 제품을 소비자의 언어로 풀어냅니다.',
+  { id:3, color:'var(--c3)', en:'CREATOR · OWNED MEDIA', name:'SNS 운영',
+    lead:'뷰티 계정을 직접 기획·촬영·발행하며 느낀 것을 브랜드·인플루언서 협업에 반영합니다.',
     stats:[
-      ['1,379','@chereview_ 팔로워 (2026.12.06 기준)'],
-      ['4,695','LUMMIR 공동게시 1건 조회 · 일본 시청자 71.1%'],
-      ['LUMMIR JAPAN','공식 피드에 제작 콘텐츠 게재'] ],
-    rep:'셰리뷰(@chereview_) · 일본어 캡션 · 크리에이터 관점',
-    subs:['SNS 운영·브랜드 협업','제품별 콘텐츠 기획','비주얼 디렉팅·제작','숏폼·릴스','일본어 캡션','크리에이터 관점'],
-    ext:'제품별 비주얼 · 일본어 카피 · 온드미디어' },
-  { id:4, color:'var(--c4)', en:'DATA & PERFORMANCE', name:'데이터 분석 및 효율 개선',
-    lead:'숫자에서 문제를 찾고, 다음 소재와 캠페인에 바로 반영합니다.',
+      ['1,379명','@chereview_ 팔로워'],
+      ['68곳','협업 브랜드 · 협업 콘텐츠 110건 (2026.12 기준)'],
+      ['메인 게재','루미르 일본 공식 계정 메인 피드'] ],
+    rep:'CHEREVIEW(@chereview_) · 콘텐츠 제작 · 크리에이터 관점',
+    subs:['제품군 분석','콘텐츠 기획','비주얼·AI 활용 제작','캡션·발행','협업 조건·필수 컷 가이드'],
+    ext:'시딩을 받는 크리에이터의 입장 · 브랜드 공식 채널 수준의 콘텐츠' },
+  { id:4, color:'var(--c4)', en:'MEDIA · PERFORMANCE', name:'퍼포먼스 마케팅',
+    lead:'매체를 직접 세팅·테스트하고, 소구점별 소재와 캠페인 구조를 바꿔 CTR·CPA를 개선합니다.',
     stats:[
-      ['104건','본인 제작 소재 구매 · 매출 약 599만 원'],
-      ['CTR 2.2배','같은 소재 운영 조건 개선 (2.21% → 4.91%)'],
+      ['104건','본인 제작 소재 5개 기준 구매 · 전환값 약 599만 원'],
+      ['CTR 2.2배','같은 소재 운영 방식 개선 (2.21% → 4.91%)'],
       ['CPA −20%','58,635원 → 46,971원'] ],
-    rep:'MERABLE · A.mood 교육 프로젝트 · 검색광고·분석 도구',
-    subs:['인플루언서 분석·리포트','퍼포먼스 광고 소재 분석','광고 채널·고객 행동','검색광고·분석 도구'],
-    ext:'광고·매체·랜딩 실험 · GA / GTM / VWO' },
+    rep:'매체 운영(어무드 · 교육) · 기능성 화장품 M사 Meta 광고',
+    subs:['매체 세팅','소재 테스트','매체·랜딩 개선','검색광고','소재 기획·메시지 검증','운영 개선·구매 성과'],
+    ext:'카카오 · 네이버 · 구글 · Meta · UTM / GTM · GA / VWO' },
   { id:5, color:'var(--c5)', en:'AI CONTENT TOOL', name:'AI 활용 및 제작 도구 개발',
     lead:'반복되는 제작 작업을 하나의 흐름으로 묶어 도구로 만듭니다.',
     stats:[
@@ -1793,10 +1995,10 @@ const sfx = {
 Object.assign(T.ko, { scTop:'채림의 CAPSULE SHOWCASE', scHint:'캡슐을 누르면 설명서가 펼쳐져요', fine:'※ 이 캡슐의 내용은 실제 실무 경험과 검증된 수치만 담았습니다.',
   stamp:'검품 완료', print:'인쇄 · PDF 저장', issued:'발행', rcTitle:'구매 내역', rcSkill:'보유 역량', rcQual:'기본 스펙',
   rcQualV:'JLPT N1 · 일본학 전공 · 간사이대 교환학생 · SNS마케팅실무전문가 2급', rcTotalV:'일본 소비자와 브랜드를 잇는 마케터',
-  rcItems:[['2025.03 – 08','크리에이팁','일본부서 AE 인턴 · 무신사 재팬 크루 운영','116명'],
+  rcItems:[['2025.03 – 08','크리에이팁','일본부서 AE 인턴 · M사 크리에이터 크루 운영','116명'],
            ['2025.10 – 2026.06','블렌디드','일본 인플루언서 시딩 · 컨택 2,889건','게시물 848'],
            ['2025.12 – 현재','@chereview_','일본어 캡션 뷰티 리뷰 계정','1,379명'],
-           ['2026.06 – 09','고지식바이오 (메라블)','퍼포먼스 마케팅 인턴 · Meta 광고 소재 44개','구매 104건'],
+           ['2026.06 – 09','고지식바이오','퍼포먼스 마케팅 인턴 · Meta 광고 소재 44개','구매 104건'],
            ['2026','Replicast_K','AI 광고 이미지 제작 도구 개인 개발','태그 99개']] });
 
 function receiptHTML(){
@@ -1909,11 +2111,9 @@ function cardHTML(c0, fresh, inList, browse){
     <div class="card-body">
       ${stripHTML(c0)}
       <p class="lead">${c.lead}</p>
-      <div class="stats">${c.stats.map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>
-      <div class="blk"><h4>${t('rep')}</h4><p>${c.rep}</p></div>
+      <div class="card-ev"><div class="ev-h"><span>프로젝트별로 보기</span></div>${miniHTML(c0)}</div>
       <div class="blk"><h4>${t('subs')}</h4><ul class="chips">${c.subs.map(s=>`<li>${s}</li>`).join('')}</ul></div>
       <div class="blk"><h4>${t('ext')}</h4><p>${c.ext}</p></div>
-      <div class="card-ev"><div class="ev-h"><span>${'근거 사례'}</span></div>${STORY[c0.id]?storyCardHTML(c0):projHTML(c0)}</div>
       <p class="fine">${t('fine')}</p>
     </div>
     <div class="card-foot">
@@ -2113,135 +2313,9 @@ restore();
 const CASES = {
   /* 캡슐 1·2는 아래 STORY 데이터로 그립니다 (2026-12-10 포트폴리오 PPT 내용으로 재구성) */
   1:{ hero:['848건','블렌디드 7개월 누적 발행 게시물'], projects:[] },
-  2:{ hero:['COCODOR','일본 홈프래그런스 시장 진출 디지털 마케팅 제안 (팀 공동 · 기여도 50%)'], projects:[] },
-  3:{ hero:['4,695','LUMMIR 공동게시 조회 · 비팔로워 92.2% · 일본 71.1% (게시물 1건 기준)'],
-    projects:[
-      { org:'개인 채널', role:'@chereview_ 기획·운영', period:'2025.12 – 현재',
-        title:'뷰티 인스타그램을 직접 기획하고 운영',
-        headline:'팔로워 <b>1,379</b> 계정에서 LUMMIR 공동게시 조회 <b>4,695</b> · 팔로워의 약 3.4배',
-        task:'브랜드 협업부터 발행까지 소비자 접점을 직접 경험하기 위해, 제품을 관찰하고 비교 컷과 일본어 캡션으로 풀어내는 계정을 운영합니다.',
-        scope:[['직접','기획 · 촬영·편집 · 일본어 캡션 · 협업 조율 · 발행']],
-        imgs:[
-          {t:'피드 톤앤매너', d:'직접 촬영·편집한 게시물로 채운 계정', c:2, items:[['img/work/cher_feed1.jpg','피드 그리드 ① · 스킨케어·립·블러셔','셰리뷰 피드 그리드'],['img/work/cher_feed2.jpg','피드 그리드 ② · 브랜드 협업 게시물','셰리뷰 피드 그리드 2']]},
-          {t:'LUMMIR JAPAN 공동게시', d:'일본 브랜드 계정과 코포스트', items:[['img/work/cher_lummir_post.jpg','블러셔 공동게시 · 조회 4,695','루미르 재팬 공동게시 화면'],['img/work/cher_insight_views.jpg','인사이트 · 조회 4,695 / 도달 2,138','게시물 인사이트 조회수 화면'],['img/work/cher_insight_audience.jpg','인사이트 · 비팔로워 92.2% · 일본 71.1%','게시물 인사이트 시청자 국가 화면']]},
-          {t:'협업 게시물과 성과', d:'게시물 ↔ 인사이트', c:4, items:[['img/work/cher_post_lm1.jpg','LUMMIR 블러셔 · 조회 1,445','루미르 블러셔 게시물'],['img/work/cher_ins_lm1.jpg','인사이트 · 스토리 유입 58.9%','루미르 블러셔 게시물 인사이트'],['img/work/cher_post_lm2.jpg','LUMMIR 섀도우 · 조회 2,183','루미르 섀도우 게시물'],['img/work/cher_ins_lm2.jpg','인게이지먼트 · 프로필 방문 21','루미르 섀도우 게시물 인게이지먼트'],
-            ['img/work/cher_post_alt.jpg','alternativestereo · 조회 3,840','얼터너티브스테레오 게시물'],['img/work/cher_ins_alt.jpg','인게이지먼트 · 저장 12 · 프로필 방문 47','얼터너티브스테레오 게시물 인게이지먼트'],['img/work/cher_ins_lily.jpg','lilybyred · 좋아요 58 · 댓글 10','릴리바이레드 게시물 인게이지먼트']]},
-          {t:'스토리 운영', d:'게시물·릴스 재확산', c:4, items:[['img/work/cher_story_reel.jpg','릴스 공유 스토리','셰리뷰 릴스 공유 스토리'],['img/work/cher_story_bbia.jpg','BBIA 게시물 공유','비아 게시물 공유 스토리'],['img/work/cher_story_pokemon.jpg','BBIA 포켓몬 에디션 공유','비아 포켓몬 에디션 스토리'],['img/work/cher_story_apple.jpg','BBIA APPLE EDITION 공유','비아 애플 에디션 스토리']]} ],
-        summary:'제품을 관찰하고 비교 컷과 일본어 캡션으로 풀어냅니다. 브랜드 협업부터 발행까지 소비자 접점을 직접 경험하고 있습니다.',
-        tags:['Instagram 피드','릴스','일본어 캡션','브랜드 협업','AI 활용 편집'],
-        kpi:['1,379','팔로워 (2026.12.06 기준)'],
-        process:{title:'콘텐츠 제작 흐름', steps:[
-          ['제품 관찰','컬러·제형·특징을 비교하고 사용 맥락 파악'],
-          ['콘텐츠 설계','첫 이미지·내지·릴스 구성, 브랜드 톤과 포맷 조율'],
-          ['제작·발행','비주얼과 일본어 카피, 협업 조건 확인'],
-          ['관점 확장','시딩을 받는 입장에서 가이드·조건 개선점 정리'] ]},
-        viz:[
-          {type:'table', title:'제품마다 보여주는 정보가 다르다', head:['제품','필수 컷','소비자 관점'], rows:[
-            ['립','입술 표현 · 팔 발색 · 전체 룩','컬러 선택에 필요한 비교 컷을 먼저'],
-            ['아이','색상별 눈매 표현 · 팔레트','사용 위치와 컬러를 명확하게'],
-            ['치크','팔 발색 · 볼 표현 · 컬러 비교','발색과 분위기를 함께'],
-            ['스킨케어','제형 클로즈업 · 사용 장면 · 패키지','패키지보다 제형과 사용 방법'] ]},
-          {type:'keys', title:'콘텐츠 기획 사례', items:[
-            ['캐러셀 흐름','얼터너티브스테레오: 전체 룩 → 립 ①② → 아이 → 치크 → 라인업'],
-            ['비주얼 콘셉트','컬러그램 · 모레뜨 · 달리프 × 헬로키티: 색감·소품·배치를 제품 무드에 맞춤'],
-            ['포맷 확장','뷰티 스토어 · 브랜드 이벤트 · 라이프스타일'],
-            ['숏폼','첫 화면에서 특징·고민 전달 → 바르는 장면 → 목적별 포맷'],
-            ['일본어 캡션','카라디움: 제품 특징 · 사용 맥락 · 컬러 선택을 일본어로'] ]} ],
-        facts:[['1,379','팔로워'],['77','게시물'],['4,695','최고 게시물 조회'],['71.1%','그 게시물의 일본 시청자']],
-        points:['제작 콘텐츠가 <b>LUMMIR JAPAN 공식 인스타그램 피드</b>에 게재',
-                'LUMMIR 공동게시 조회 4,695 — 팔로워의 <b>약 3.4배</b>, 비팔로워 92.2%'],
-        note:'수치는 2026.12.06 계정 캡처 기준이고, 조회·국가 비율은 게시물 1건 기준입니다.' },
-      { org:'셰리뷰 × 시딩 실무', role:'시딩 담당자이자 시딩을 받는 크리에이터', period:'2025 – 2026',
-        title:'시딩을 받아본 경험으로 가이드를 더 실행 가능하게',
-        headline:'크리에이터가 실제로 검토하는 <b>4가지 조건</b>을 시딩 가이드에 반영',
-        task:'시딩을 보내는 입장과 받는 입장을 모두 겪으면서, 크리에이터가 판단에 쓰는 조건이 가이드에 충분히 드러나는지 점검했습니다.',
-        scope:[['직접','가이드 개선점 정리 · 제품군별 필수 컷 기준']],
-        process:{title:'가이드에 반영한 조건', steps:[
-          ['제품 제공 · 제작비','두 조건을 각각 명확히 전달'],
-          ['사용 기간 · 게시 일정','써봐야 하는 제품은 제작 기간을 충분히'],
-          ['제작 범위','필수 컷·포맷·얼굴 노출 여부로 필수/선택 구분'],
-          ['2차 활용 · 수정','활용 범위와 승인 방식을 사전에 합의'] ]},
-        resPts:['제품군별 <b>필수 컷 기준</b>(립 · 아이 · 스킨케어)을 가이드 예시로 정리','셰리뷰 운영 경험을 시딩 담당 업무의 조건 안내에 연결'],
-        summary:'시딩을 운영하는 입장과 받는 입장을 모두 겪으며, 크리에이터가 실제로 검토하는 조건을 시딩 가이드에 반영했습니다.',
-        viz:[
-          {type:'pairs', title:'크리에이터가 보는 것 → 시딩 담당자로서 적용', head:['크리에이터가 검토하는 조건','시딩 가이드에 반영'], rows:[
-            ['제품 제공 · 제작비','제품 제공과 제작비 조건을 각각 명확히 전달'],
-            ['사용 기간 · 게시 일정','스킨케어처럼 써봐야 하는 제품은 제작 기간을 충분히'],
-            ['이미지·영상 제작 범위','필수 컷·포맷·얼굴 노출 여부를 보고 필수·선택 사항 구분'],
-            ['2차 활용 · 수정','활용 범위와 수정·승인 방식을 사전에 합의'] ]},
-          {type:'keys', title:'필수 컷 가이드 예시', items:[
-            ['립','입술 클로즈업 + 색상 비교 · 색상 차이와 마무리감'],
-            ['아이','눈매 클로즈업 + 팔 라인 발색 · 라인과 눈매 연출'],
-            ['스킨케어','사용 장면 + 제형 클로즈업 · 질감과 사용 방식'] ]} ] } ]},
-
-  4:{ hero:['104건','메라블 본인 제작 소재 구매 · 매출 약 599만 원'],
-    projects:[
-      { org:'고지식바이오 (메라블)', role:'퍼포먼스 마케팅 인턴', period:'2026.06 – 2026.09',
-        title:'Meta 광고 소재 가설 기획과 데이터 분석',
-        headline:'본인 제작 소재로 구매 <b>104건</b> · 매출 약 <b>599만 원</b> · 최고 CTR <b>9.13%</b>',
-        task:'40–60세 여성 대상 아이크림·앰플 광고에서, 어떤 고민·시즌 메시지가 반응을 만드는지 소재로 검증해야 했습니다.',
-        scope:[['직접','소구 가설 · 소재 44개 기획·제작 · 소재별 지표 비교'],['공동','캠페인 운영·분석 (인턴 2인) · 타깃 확대·CBO 제안'],['제외','동료가 운영한 소재의 성과']],
-        resFacts:[['104건','본인 소재 구매'],['약 599만 원','본인 소재 매출'],['9.13%','최고 CTR (추석 B&A)'],['44개','직접 기획·제작 소재']],
-        resPts:['랜딩 조회와 구매는 목적이 다르다고 보고 <b>지표를 분리</b>해 판단','구매 캠페인은 CPA와 ROAS를 함께 보고 소재별 효율 비교'],
-        imgs:[
-          {t:'추석 시즌 소재', d:'본인 제작', items:[['img/work/merable_chuseok1.jpg','B&A 소재 · 아이크림','메라블 추석 비포 애프터 아이크림 광고 소재'],['img/work/merable_chuseok2.jpg','B&A 소재 · 아이크림 (시누이 스토리)','메라블 추석 아이크림 광고 소재'],['img/work/merable_ampoule.jpg','후기형 소재 · 볼륨 앰플','메라블 볼륨 앰플 추석 광고 소재']]},
-          {t:'샷900 아이크림 캐러셀', d:'본인 제작 · 10장 중 5장', items:[['img/work/merable_car01.jpg','1/10 · 후킹 — 피부과 탈출템','샷900 아이크림 캐러셀 1번'],['img/work/merable_car03.jpg','3/10 · 고민 공감 — 눈밑 튜브','샷900 아이크림 캐러셀 3번'],['img/work/merable_car06.jpg','6/10 · 비교 — 시술 vs 아이크림','샷900 아이크림 캐러셀 6번'],
-            ['img/work/merable_car09.jpg','9/10 · 근거 — 볼륨 개선 119%','샷900 아이크림 캐러셀 9번'],['img/work/merable_car10.jpg','10/10 · 오퍼 — 1+1 특가','샷900 아이크림 캐러셀 10번']]} ],
-        summary:'40–60세 여성 대상 광고에서 고객 고민·시즌별 소구 가설을 세워 소재 44개를 직접 기획·제작하고, 광고 목적별로 지표를 나눠 효율을 비교했습니다.',
-        tags:['Meta 광고 관리자','B&A 소재','CBO','CTR · CPC · CPA · ROAS'],
-        kpi:['44개','개인 기획·제작 소재'],
-        process:{title:'소재 기획에서 개선 판단까지', steps:[
-          ['타깃 분석','40–50대 여성 페르소나, 피부 고민별 메시지 탐색'],
-          ['소재 기획','시즌·대화형 / 제품·증상·효과 / 작용 방식·B&A 가설'],
-          ['지표 비교','랜딩 조회는 CTR·조회당 비용, 구매는 CPA·ROAS로 분리'],
-          ['개선 판단','효율 좋은 소재·조건을 찾고 후속 실험 방향 정리'] ]},
-        viz:[
-          {type:'bars', title:'소재별 랜딩 페이지 조회당 비용', sub:'낮을수록 좋음 · Meta 랜딩 조회 캠페인', unit:'원', low:true, items:[
-            ['추석 B&A P1-5',162],['추석 B&A P1-3',193],['추석 B&A P1-1',278],['증상 2-2',350],['효과(애프터) 3-5',405],['제품 1-1',664],['효과(메커니즘) 4-3',705] ],
-            foot:'추석 B&A P1-5는 CTR 9.13% · 조회당 162원으로, 제품 소구 소재(664원)보다 약 76% 낮았습니다.'},
-          {type:'compare', title:'같은 소재(V101), 운영 조건만 바꿔 비교', from:'09.04', to:'09.07', rows:[
-            ['CTR','2.21%','4.91%','2.2배'],['CPC','2,568원','1,021원','−60%'],['CPA','58,635원','46,971원','−20%'],['ROAS','0.94','1.27','상승'] ],
-            foot:'세부 타깃 설정에서 개선 여지를 발견해 타깃 확대와 캠페인 예산 최적화(CBO)를 제안·적용했습니다. 운영·분석은 인턴 2인 협업입니다.'} ],
-        note:'구매·매출은 본인 제작 소재 5개 기준입니다. 동료가 운영한 소재는 포함하지 않았습니다.' },
-      { org:'도와세움 디지털 마케팅 교육', role:'A.mood 4인 팀 프로젝트', period:'2024.10 – 11',
-        title:'목표를 정하고 테스트 순서를 설계해 다음 실험을 결정',
-        headline:'랜딩 개선 후 평균 세션 <b>16초 → 46초</b> · 첫 구간 이탈 <b>60% → 41%</b>',
-        task:'북커버 브랜드 A.mood의 광고 목표(CTR 0.65%, CPC 569원 이하)를 두고, 소재·매체·랜딩 중 무엇부터 고칠지 순서를 정해야 했습니다.',
-        scope:[['공동','4인 팀 프로젝트 · 소재·채널·랜딩 테스트 설계와 분석']],
-        resFacts:[['46초','평균 세션 (원본 16초)'],['−19%p','첫 구간 이탈'],['217원','카카오 비즈보드 CPC']],
-        resPts:['CTR 목표 0.65%는 끝내 미달 — 대신 같은 CPC에서 <b>세션이 더 많은 소재</b>를 후속으로 선택','Instagram 참여 캠페인은 25–34세 효율이 가장 높았지만 목표 참여당 100원은 미달'],
-        summary:'북커버 브랜드 A.mood의 광고 소재, 매체, 랜딩페이지를 차례로 테스트했습니다. 목표에 못 미친 결과도 다음 가설을 세우는 근거로 썼습니다.',
-        tags:['Meta','카카오 비즈보드','Google GDN','네이버 GFA','GA','VWO'],
-        kpi:['16초 → 46초','랜딩 개선 후 평균 세션 시간'],
-        process:{title:'4단계 테스트', steps:[
-          ['소재 비교','목표 CTR 0.65% · 1차 최고 0.139%로 미달, 가설 재검토'],
-          ['소재 개선','이미지·카피 보완 → CTR 0.154%, 세션이 더 많은 소재를 후속으로'],
-          ['채널 비교','목표 CPC 569원 이하 · 카카오 비즈보드 CPC 217원, 세션 169'],
-          ['랜딩 개선','이탈이 큰 구간을 찾아 첫 화면 메시지와 후반 중복 정보 수정'] ]},
-        viz:[
-          {type:'compare', title:'랜딩페이지 원본 → 대안 (VWO · GA)', from:'원본', to:'대안', rows:[
-            ['0–10% 구간 이탈','60%','41%','−19%p'],['75–90% 구간 이탈','30%','19%','−11%p'],['평균 세션 시간','16초','46초','약 2.9배'] ],
-            foot:'세션 표본 178 vs 86'} ],
-        },
-      { org:'개인 실습 · 교육', role:'네이버 SA 개인 실습 (기여 100%) · 분석 도구 실습', period:'2024.09 – 11',
-        title:'검색광고 키워드 재구성과 유입·행동 추적',
-        headline:'키워드를 <b>효율 · 메인 · 서브 · 세부</b>로 재구성하고 유입 이후 행동까지 추적',
-        task:'스마트스토어 검색광고를 직접 세팅하면서, 어떤 검색 의도의 키워드가 반응하는지와 유입 이후의 행동까지 측정해야 했습니다.',
-        scope:[['직접','네이버 SA 개인 실습 (기여 100%) · 키워드·입찰가 조정'],['직접','UTM · GTM · GA · VWO 분석 실습'],['공동','A.mood 파워링크 키워드 95개 (교육 팀 집행)']],
-        resFacts:[['3.63%','북커버 키워드 CTR (팀 집행)'],['95개','검색 의도별 키워드 (팀 집행)']],
-        resPts:['쇼핑검색 보고서의 노출·순위·클릭으로 키워드를 나누고, 입찰가와 제외 키워드로 보완 (개인 실습)'],
-        summary:'스마트스토어를 열어 네이버 검색광고를 직접 세팅하고, 결과를 보며 키워드와 캠페인 구조를 반복해 고쳤습니다. UTM·GTM·GA·VWO로 유입과 행동을 측정했습니다.',
-        tags:['네이버 SA','카카오모먼트','네이버 GFA','Google GDN','Meta','UTM','GTM','GA','VWO'],
-        kpi:['95개','검색 의도별 키워드 (교육 팀 집행)'],
-        process:{title:'세팅에서 분석까지', steps:[
-          ['매체 세팅','카카오모먼트·네이버 GFA·GDN·Meta의 목표·타깃·지면 설정'],
-          ['추적','UTM으로 유입 경로, GTM 태그·트리거로 행동 데이터 수집'],
-          ['분석','GA 획득·이벤트 보고서, VWO 대안 페이지 비교'] ]},
-        viz:[
-          {type:'table', title:'검색 의도별 키워드 반응 (A.mood 파워링크 · 교육 팀 집행)', head:['그룹','키워드','CTR','CPC'], rows:[
-            ['북커버','11개','3.63%','980원'],['도서','58개','0.29%','341원'],['독서용품','26개','0.85%','1,157원'] ]} ],
-        note:'키워드 반응 수치는 교육 팀 집행 기준입니다.' } ]},
-
+  2:{ hero:['C사','일본 홈프래그런스 시장 진출 디지털 마케팅 제안 (팀 공동 · 기여도 50%)'], projects:[] },
+  3:{ hero:['1,379명','@chereview_ 팔로워 · 협업 브랜드 68곳'], projects:[] },
+  4:{ hero:['104건','본인 제작 소재 5개 기준 구매 · 전환값 약 599만 원'], projects:[] },
   5:{ hero:['Replicast_K','뷰티 광고·인물·발색 이미지 제작 도구 · 개인 개발'],
     projects:[
       { org:'개인 개발', role:'기획 · 개발 (Claude 보조)', period:'2026',
@@ -2347,11 +2421,9 @@ function caseHTML(c0){
       <div class="cs-hero-grid">
         <div><h2>${c.secret?c.name:c.name}</h2><p class="cs-lead">${c.secret?t('quote'):c.lead}</p>
           ${c.subs?`<ul class="cs-chips">${c.subs.map(s=>`<li>${s}</li>`).join('')}</ul>`:''}</div>
-        <div class="cs-big"><b>${d.hero[0]}</b><span>${d.hero[1]}</span></div>
       </div>
-      ${c.stats?`<div class="cs-stats">${c.stats.filter(s=>s[0]!==d.hero[0]).map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>`:''}
     </header>`;
-  const projects = STORY[c0.id] ? storyHTML(c0) : projHTML(c0);
+  const projects = c0.secret ? '' : pickerCaseHTML(c0);
   if (c0.id===6) return `<div class="cs-top"><span>${caseMode==='receipt'?t('caseTitle'):'박스째 사기 BOX'}</span><button class="cs-x" data-cs="close" aria-label="${t('close')}">✕</button></div>
     <div class="cs-scroll"><div class="cs-wrap ${caseMode==='receipt'?'rc-wrap':'ob-wrap'}">${caseMode==='receipt'?receiptHTML():boxHTML()}</div></div>`;
   const contact = c.secret?`<section class="cs-proj"><div class="cs-no">CONTACT</div><h3>${t('contactH')}</h3><p>${t('contactP')}</p>
@@ -2377,18 +2449,18 @@ function vizHTML(v,hn){
   return `<div class="km-blk vz">${h}${body}${foot}</div>`;
 }
 const CW=[
-  ['cwf_oiad_selfie','OIAD','착용 셀피 · 피드'],['cwf_usnear_reel3','USNEAR','릴스 · 시즌 고민 소구'],['cw_oiad_04','OIAD','박리 전후 발색'],
-  ['cwf_oiad_reel','OIAD','릴스 · 제품 소개'],['cwf_oiad_store1','OIAD','매장 진열 컷'],['cw_usnear_01','USNEAR','제품 연출'],
-  ['cwf_oiad_hold','OIAD','제품 들고 착용 컷'],['cwf_oiad_yt2','OIAD','유튜브 · 컬러 리뷰'],['cwf_usnear_reel1','USNEAR','릴스 · 세럼 사용'],
-  ['cw_oiad_06','OIAD','썸네일 카피형'],['cwf_oiad_close','OIAD','립 착용 무드 컷'],['cw_usnear_03','USNEAR','정보형 커버'],
-  ['cwf_oiad_mood','OIAD','무드 컷 · 피드'],['cwf_usnear_reel4','USNEAR','릴스 · 루틴 소개'],['cw_oiad_02','OIAD','팔 발색'],
-  ['cwf_oiad_yt1','OIAD','유튜브 · 리뷰'],['cw_oiad_13','OIAD','오프라인 입점 소식'],['cwf_usnear_reel2','USNEAR','릴스 · 제품 소개'],
-  ['cwf_oiad_collage','OIAD','착용 무드 콜라주'],['cw_oiad_01','OIAD','패키지 연출'],['cw_usnear_06','USNEAR','릴스 · 제형'],
-  ['cwf_oiad_store2','OIAD','매장 진열 컷'],['cw_oiad_05','OIAD','제품 소개 카드'],['cw_usnear_02','USNEAR','제형 클로즈업'],
-  ['cwf_oiad_yt3','OIAD','유튜브 · 발색 비교'],['cw_oiad_07','OIAD','컬러 비교 카드'],['cw_usnear_05','USNEAR','제품 특징 카드'],
-  ['cw_oiad_03','OIAD','립 착용 전후'],['cw_usnear_07','USNEAR','릴스 · 제품 소개'],['cw_oiad_10','OIAD','사용법 카드'],
-  ['cw_oiad_11','OIAD','발색 과정'],['cw_usnear_04','USNEAR','성분 설명 카드'],['cw_oiad_12','OIAD','컬러별 추천'],
-  ['cw_oiad_09','OIAD','제품 라인업'],['cw_usnear_08','USNEAR','릴스 · 세럼 텍스처'],['cw_oiad_08','OIAD','립 착용 비교'] ];
+  ['cwf_oiad_selfie','O사','착용 셀피 · 피드'],['cwf_usnear_reel3','U사','릴스 · 시즌 고민 소구'],['cw_oiad_04','O사','박리 전후 발색'],
+  ['cwf_oiad_reel','O사','릴스 · 제품 소개'],['cwf_oiad_store1','O사','매장 진열 컷'],['cw_usnear_01','U사','제품 연출'],
+  ['cwf_oiad_hold','O사','제품 들고 착용 컷'],['cwf_oiad_yt2','O사','유튜브 · 컬러 리뷰'],['cwf_usnear_reel1','U사','릴스 · 세럼 사용'],
+  ['cw_oiad_06','O사','썸네일 카피형'],['cwf_oiad_close','O사','립 착용 무드 컷'],['cw_usnear_03','U사','정보형 커버'],
+  ['cwf_oiad_mood','O사','무드 컷 · 피드'],['cwf_usnear_reel4','U사','릴스 · 루틴 소개'],['cw_oiad_02','O사','팔 발색'],
+  ['cwf_oiad_yt1','O사','유튜브 · 리뷰'],['cw_oiad_13','O사','오프라인 입점 소식'],['cwf_usnear_reel2','U사','릴스 · 제품 소개'],
+  ['cwf_oiad_collage','O사','착용 무드 콜라주'],['cw_oiad_01','O사','패키지 연출'],['cw_usnear_06','U사','릴스 · 제형'],
+  ['cwf_oiad_store2','O사','매장 진열 컷'],['cw_oiad_05','O사','제품 소개 카드'],['cw_usnear_02','U사','제형 클로즈업'],
+  ['cwf_oiad_yt3','O사','유튜브 · 발색 비교'],['cw_oiad_07','O사','컬러 비교 카드'],['cw_usnear_05','U사','제품 특징 카드'],
+  ['cw_oiad_03','O사','립 착용 전후'],['cw_usnear_07','U사','릴스 · 제품 소개'],['cw_oiad_10','O사','사용법 카드'],
+  ['cw_oiad_11','O사','발색 과정'],['cw_usnear_04','U사','성분 설명 카드'],['cw_oiad_12','O사','컬러별 추천'],
+  ['cw_oiad_09','O사','제품 라인업'],['cw_usnear_08','U사','릴스 · 세럼 텍스처'],['cw_oiad_08','O사','립 착용 비교'] ];
 function wallHTML(){
   const SHOW=16;
   const tile=(x,i)=>{ const cap=`${x[1]} · ${x[2]} (크리에이터 제작)`;
@@ -2396,7 +2468,7 @@ function wallHTML(){
   return `<section class="cw-wall">
     <div class="cw-head"><span class="cw-kick">REAL CONTENTS</span>
       <h3>실제로 발행된 크리에이터 콘텐츠</h3>
-      <p>OIAD · USNEAR 시딩에서 섭외 · 가이드 · 검수를 맡아, 일본 크리에이터가 제작 · 게시한 콘텐츠입니다.</p></div>
+      <p>O사 · U사 시딩에서 섭외 · 가이드 · 검수를 맡아, 일본 크리에이터가 제작 · 게시한 콘텐츠입니다.</p></div>
     <div class="cw-grid">${CW.map(tile).join('')}</div>
     <div class="cw-foot"><button type="button" class="cw-more" data-cw="more">콘텐츠 ${CW.length-SHOW}개 더 보기</button>
       <span>피드 · 릴스 · 유튜브 · 매장까지</span></div>
@@ -2408,10 +2480,10 @@ function galHTML(imgs){
   const shot=x=>`<button type="button" class="cs2-shot" data-zoom="${x[0]}" data-cap="${x[1]}"><span class="cs2-frame"><img src="${x[0]}" alt="${x[2]||x[1]}" loading="lazy"><i aria-hidden="true">⤢</i></span><span class="cs2-cap">${x[1]}</span></button>`;
   return `<div class="cs2-gal">${groups.map(g=>`${g.t?`<h5 class="cs2-gal-t">${g.t}${g.d?` <em>${g.d}</em>`:''}</h5>`:''}<div class="cs2-gal-row" style="--c:${Math.min(g.items.length,g.c||3)}" data-n="${g.items.length}">${g.items.map(shot).join('')}</div>`).join('')}<p class="cs2-gal-hint">이미지를 누르면 크게 볼 수 있어요</p></div>`;
 }
-function projHTML(c0){
+function projHTML(c0, asList){
   const d=CASES[c0.id];
   const L='ABCDEFG', BADGE={'직접':'me','공동':'team','팀 집계':'team','제외':'off'};
-  return d.projects.map((p,i)=>{
+  const out = d.projects.map((p,i)=>{
     const steps = p.process ? p.process.steps : (p.steps || null);
     const headline = p.headline || (p.kpi ? `${p.kpi[0]} · ${p.kpi[1]}` : '');
     const resFacts = p.resFacts || p.facts || null;
@@ -2427,13 +2499,11 @@ function projHTML(c0){
          <tbody>${p.table.rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`:'',
       morePts.length?`<div class="km-blk vz"><h4 class="km-h">${hn()}더 보기 · 운영 포인트</h4><ul class="km-checks">${morePts.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''
     ].filter(Boolean);
-    return `<section class="cs-proj cs2">
-      <div class="cs2-head">
+    const sum = `<div class="cs2-head">
         <span class="km-no" aria-hidden="true">${L[i]}</span>
         <div class="cs2-ttl"><div class="cs-no">${p.org} <em>${p.role} · ${p.period}</em></div><h3>${p.title}</h3>
           ${p.tags?`<ul class="cs2-tags">${p.tags.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div>
       </div>
-      ${p.imgs?galHTML(p.imgs):''}
       ${headline?`<p class="cs2-hl"><span class="cs2-tag">RESULT</span><span class="cs2-ht">${headline}</span></p>`:''}
       <div class="cs2-grid">
         <div class="cs2-cell"><h4>과제</h4><p>${p.task||p.summary}</p></div>
@@ -2443,19 +2513,22 @@ function projHTML(c0){
           ${resFacts?`<div class="cs2-facts${resFacts.length===3?' n3':''}">${resFacts.map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('')}</div>`:''}
           ${resPts.length?`<ul class="cs2-pts">${resPts.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div>
       </div>
-      ${(p.src||p.note)?`<p class="cs2-src">${p.src?`<b>근거</b>${p.src}`:''}${p.src&&p.note?' · ':''}${p.note||''}</p>`:''}
-      ${more.length?`<details class="cs2-more"><summary><span>자세히 보기</span><em>표·그래프·과정 ${more.length}개</em></summary><div class="cs2-more-in">${more.join('')}</div></details>`:''}
-    </section>`; }).join('');
+      ${(p.src||p.note)?`<p class="cs2-src">${p.src?`<b>근거</b>${p.src}`:''}${p.src&&p.note?' · ':''}${p.note||''}</p>`:''}`;
+    const slides=[{label:'요약', html:sum}];
+    if (p.imgs) slides.push({label:'작업물', html:`<h4 class="cs2-gh">작업물 <em>누르면 크게 보여요</em></h4>${galHTML(p.imgs)}`});
+    if (more.length) slides.push({label:'자세히 · 표와 과정', html:`<div class="cs2-more-in">${more.join('')}</div>`});
+    return `<section class="cs-proj cs2">${deckHTML(`pj-${c0.id}-${i}`, slides)}</section>`; });
+  return asList ? out : out.join('');
 }
 /* ---------- 캡슐 1·2 스토리형 케이스 (2026-12-10 · 포트폴리오 PPT 내용으로 재구성) ---------- */
-const A_ = n => `img/work/${n.startsWith('bl_')?'blended':'projects'}/${n}.jpg`;
+const A_ = n => `img/work/${n.startsWith('bl_')?'blended':(/^c[345]_/.test(n)?'aro':'projects')}/${n}.jpg`;
 const CR_ = '크리에이터 제작';
 const STORY = {
   1:{ strip:null, wall:true, projects:[
     { id:'st-blended', key:'BLENDED', no:'01', title:'일본 뷰티 시딩 운영 및 콘텐츠 검수',
       can:'일본 크리에이터 발굴부터 정산까지 시딩 전 과정을 운영할 수 있습니다.',
-      intro:'뷰티 브랜드 3곳(OIAD · USNEAR · AZIIK)의 브랜드 핏에 맞는 일본 인플루언서 발굴부터 콘텐츠 검수까지 운영 전반 담당',
-      spec:[['기간','2025.10 – 2026.06'],['소속','블렌디드 (인턴)'],['브랜드','오아드 · 어스니어 · 아지크'],['역할','일본 뷰티 인플루언서 시딩']], share:100,
+      intro:'뷰티 브랜드 3곳(O사 · U사 · A사)의 브랜드 핏에 맞는 일본 인플루언서 발굴부터 콘텐츠 검수까지 운영 전반 담당',
+      spec:[['기간','2025.10 – 2026.06'],['소속','블렌디드 (인턴)'],['브랜드','O사 · U사 · A사'],['역할','일본 뷰티 인플루언서 시딩']], share:100, note:'※ 회사 내부 자료는 보안상 일부 블러 처리했습니다.',
       big:['848','건','7개월 누적 발행 게시물','IG · TikTok · X · YouTube'],
       dutyT:'담당 업무',
       duties:[['발굴·제안','브랜드별 리스트업 · 일본어 커뮤니케이션'],['섭외·계약','포맷·단가·일정 · 수정 범위·2차 활용 합의'],['제작 조율','가이드 전달 · 초안 회수 · 필수 컷 확인'],['검수·발행','약기법 표현·PR 표기 검토 · 최종 링크 확인'],['정산·후속','정산·입금 안내 · 재협업 관리']],
@@ -2471,28 +2544,28 @@ const STORY = {
         { title:'3개 브랜드, 제품 특성에 맞춘 가이드와 시딩 결과물 (피드)', sub:'IG · TikTok · X · YouTube 발행 · @cosme · LIPS 리뷰까지 동시 모니터링',
           can:'제품마다 다른 USP를 가이드 기준과 결과물로 연결할 수 있습니다.',
           blocks:[{type:'cols', n:3, items:[
-            {h:'OIAD', sub:'립 메이크업 · 립티크', kv:[['소구','사용 방법(필오프) · 발색 · 착색 · 지속력'],['검수','바르기 → 건조 → 떼는 과정 · 지속력']], pics:['bl_oiad_01','bl_oiad_02','bl_oiad_03','bl_oiad_04','bl_oiad_05','bl_oiad_06'], ph:100, pcap:'OIAD 시딩 콘텐츠 (크리에이터 제작)'},
-            {h:'USNEAR', sub:'스킨케어 · 엑소볼 세럼 · 래핑 레이어 크림', kv:[['소구','제형 · 사용감 · 스킨케어 루틴'],['검수','제형 클로즈업 · 사용 과정 · 비건 표기']], pics:['bl_usnear_01','bl_usnear_02','bl_usnear_03','bl_usnear_04','bl_usnear_05','bl_usnear_06'], ph:100, pcap:'USNEAR 시딩 콘텐츠 (크리에이터 제작)'},
-            {h:'AZIIK', sub:'홈에스테틱 · 스킨 리셋 프로그램', kv:[['소구','4단계 집중 케어 · 피부결 · 광채'],['검수','4단계 사용 순서 · 단계별 제형 · 효능 표현 검토']], pics:['bl_aziik_01','bl_aziik_02','bl_aziik_03','bl_aziik_04','bl_aziik_05','bl_aziik_06','bl_aziik_07'], ph:100, pcap:'AZIIK 시딩 콘텐츠 (크리에이터 제작)'} ]}],
+            {h:'O사', sub:'립 메이크업 · 필오프 틴트', kv:[['소구','사용 방법(필오프) · 발색 · 착색 · 지속력'],['검수','바르기 → 건조 → 떼는 과정 · 지속력']], pics:['bl_oiad_01','bl_oiad_02','bl_oiad_03','bl_oiad_04','bl_oiad_05','bl_oiad_06'], ph:100, pcap:'O사 시딩 콘텐츠 (크리에이터 제작)'},
+            {h:'U사', sub:'스킨케어 · 세럼 · 크림', kv:[['소구','제형 · 사용감 · 스킨케어 루틴'],['검수','제형 클로즈업 · 사용 과정 · 비건 표기']], pics:['bl_usnear_01','bl_usnear_02','bl_usnear_03','bl_usnear_04','bl_usnear_05','bl_usnear_06'], ph:100, pcap:'U사 시딩 콘텐츠 (크리에이터 제작)'},
+            {h:'A사', sub:'홈에스테틱 · 집중 케어 프로그램', kv:[['소구','4단계 집중 케어 · 피부결 · 광채'],['검수','4단계 사용 순서 · 단계별 제형 · 효능 표현 검토']], pics:['bl_aziik_01','bl_aziik_02','bl_aziik_03','bl_aziik_04','bl_aziik_05','bl_aziik_06','bl_aziik_07'], ph:100, pcap:'A사 시딩 콘텐츠 (크리에이터 제작)'} ]}],
           sum:'제품 USP에 맞춰 필수 컷과 표현 기준을 가이드하고, 발행 전 PR 표기 · 표현 정확성까지 검수했습니다. 색조는 발색·지속력, 스킨케어는 제형·루틴, 홈에스테틱은 단계별 사용 경험 등 제품마다 USP를 강조한 콘텐츠를 발행했습니다.' },
-        { title:'3개 브랜드, 제품 특성에 맞춘 가이드와 시딩 결과물 (릴스)', sub:'OIAD · USNEAR · AZIIK 일본 인플루언서 릴스',
+        { title:'3개 브랜드, 제품 특성에 맞춘 가이드와 시딩 결과물 (릴스)', sub:'O사 · U사 · A사 일본 인플루언서 릴스',
           can:'제품별 필수 장면을 정해 릴스 가이드로 설계할 수 있습니다.',
           blocks:[{type:'reels', items:[
-            {h:'OIAD · 립티크 (필오프 틴트)', len:'32초', src:'oiad_reel', poster:'bl_reel_oiad_0', scenes:[['bl_reel_oiad_1','유분 닦고 바르기'],['bl_reel_oiad_2','10~15분 완전 건조'],['bl_reel_oiad_3','끝에서부터 떼기'],['bl_reel_oiad_4','문질러도 지워지지 않는 지속력']]},
-            {h:'USNEAR · 엑소볼 세럼 + 크림', len:'46초', src:'usnear_reel', poster:'bl_reel_usnear_0', scenes:[['bl_reel_usnear_1','상황 설정 후킹'],['bl_reel_usnear_2','세럼 제형 클로즈업'],['bl_reel_usnear_3','크림 텍스처'],['bl_reel_usnear_4','바른 뒤 수분감 있는 피부']]},
-            {h:'AZIIK · 스킨 리셋 프로그램', len:'19초', src:'aziik_reel', poster:'bl_reel_aziik_0', scenes:[['bl_reel_aziik_1','STEP1 필링 시트'],['bl_reel_aziik_2','STEP2 진정 패드'],['bl_reel_aziik_3','STEP3 크림'],['bl_reel_aziik_4','STEP4 마스크 마무리']]} ]}],
+            {h:'O사 · 필오프 틴트', len:'32초', src:'oiad_reel', poster:'bl_reel_oiad_0', scenes:[['bl_reel_oiad_1','유분 닦고 바르기'],['bl_reel_oiad_2','10~15분 완전 건조'],['bl_reel_oiad_3','끝에서부터 떼기'],['bl_reel_oiad_4','문질러도 지워지지 않는 지속력']]},
+            {h:'U사 · 세럼 + 크림', len:'46초', src:'usnear_reel', poster:'bl_reel_usnear_0', scenes:[['bl_reel_usnear_1','상황 설정 후킹'],['bl_reel_usnear_2','세럼 제형 클로즈업'],['bl_reel_usnear_3','크림 텍스처'],['bl_reel_usnear_4','바른 뒤 수분감 있는 피부']]},
+            {h:'A사 · 집중 케어 프로그램', len:'19초', src:'aziik_reel', poster:'bl_reel_aziik_0', scenes:[['bl_reel_aziik_1','STEP1 필링 시트'],['bl_reel_aziik_2','STEP2 진정 패드'],['bl_reel_aziik_3','STEP3 크림'],['bl_reel_aziik_4','STEP4 마스크 마무리']]} ]}],
           sum:'제품별 필수 장면 — 립: 바르기 → 건조 → 떼기 → 지속력 · 스킨케어: 고민 훅 → 제형 클로즈업 → 사용 후 피부 · 루틴형: 단계별 사용 순서' },
-        { title:'목적에 따른 4가지 이미지 유형의 콘텐츠 발행', sub:'OIAD · USNEAR · AZIIK 일본 인플루언서 게시물 유형 분류',
+        { title:'목적에 따른 4가지 이미지 유형의 콘텐츠 발행', sub:'O사 · U사 · A사 일본 인플루언서 게시물 유형 분류',
           can:'목적별로 컷과 카피를 다르게 가이드해 필요한 소스를 수급할 수 있습니다.',
           blocks:[{type:'cols', n:2, items:[
             {h:'01 인물형', sub:'모델 컷으로 브랜드 무드 · 2차 활용 소스', pics:['bl_t1_01','bl_t1_02','bl_t1_03','bl_t1_04'], ph:120, pcap:'인물형 콘텐츠 (크리에이터 제작)'},
             {h:'02 정보전달형', sub:'카드뉴스로 성분 · 사용법 · 입점처 안내', pics:['bl_t2_01','bl_t2_02','bl_t2_03','bl_t2_04'], ph:120, pcap:'정보전달형 콘텐츠 (크리에이터 제작)'},
             {h:'03 발색·제형형', sub:'사용법 · 발색 · 제형 클로즈업', pics:['bl_t3_01','bl_t3_02','bl_t3_03','bl_t3_04'], ph:120, pcap:'발색·제형형 콘텐츠 (크리에이터 제작)'},
             {h:'04 제품연출형', sub:'패키지 · 매장 진열로 제품 강점 강조', pics:['bl_t4_01','bl_t4_02','bl_t4_03','bl_t4_04'], ph:120, pcap:'제품연출형 콘텐츠 (크리에이터 제작)'} ]}] },
-        { title:'매체를 YouTube까지 넓혀 롱폼 협업으로 확장', sub:'OIAD 립티크 · YouTube 크리에이터 협업 진행',
+        { title:'매체를 YouTube까지 넓혀 롱폼 협업으로 확장', sub:'O사 필오프 틴트 · YouTube 크리에이터 협업 진행',
           can:'릴스로 관심을 모으고, YouTube 롱폼으로 구매 고려까지 이어지게 했습니다.',
           blocks:[
-            {type:'flow', title:'매체 확장 흐름', steps:[['인스타그램 릴스','짧은 발색 · 훅으로 관심','bl_yt_reel'],['YouTube 롱폼','전 색상 비교 · 사용법 (9~21분 리뷰)','bl_yt_intro'],['구매처 안내','Qoo10 · LOFT · @cosme · PLAZA','bl_yt_shop']], cap:'OIAD 협업 콘텐츠 화면 (크리에이터 제작)'},
+            {type:'flow', title:'매체 확장 흐름', steps:[['인스타그램 릴스','짧은 발색 · 훅으로 관심','bl_yt_reel'],['YouTube 롱폼','전 색상 비교 · 사용법 (9~21분 리뷰)','bl_yt_intro'],['구매처 안내','Qoo10 · LOFT · @cosme · PLAZA','bl_yt_shop']], cap:'O사 협업 콘텐츠 화면 (크리에이터 제작)'},
             {type:'cols', n:4, title:'롱폼 가이드 포인트', items:[
               {h:'01 9색 발색표', sub:'전 색상을 한 화면에서 비교', pics:['bl_yt_swatch'], ph:96, pcap:'YouTube 롱폼 · 9색 발색표 (크리에이터 제작)'},
               {h:'02 퍼스널컬러 추천', sub:'웜 · 쿨 톤별 추천 색상', pics:['bl_yt_pc'], ph:96, pcap:'YouTube 롱폼 · 퍼스널컬러 추천 (크리에이터 제작)'},
@@ -2500,22 +2573,22 @@ const STORY = {
               {h:'04 구매처 안내', sub:'영상 끝에 구매 채널 정리', pics:['bl_yt_shop'], ph:96, pcap:'YouTube 롱폼 · 구매처 안내 (크리에이터 제작)'} ]} ],
           sum:'릴스(관심) → YouTube 롱폼(비교 · 판단) → 구매처로 이어지도록 매체를 넓히고, 롱폼에 꼭 들어갈 장면을 가이드했습니다.' } ] },
 
-    { id:'st-musinsa', key:'MUSINSA JAPAN CREW', no:'02', title:'MUSINSA JAPAN CREW · 초기 구축부터 PM까지',
+    { id:'st-musinsa', key:'M사 크리에이터 크루', no:'02', title:'M사 크리에이터 크루 · 초기 구축부터 PM까지',
       can:'크리에이터 크루를 처음부터 구축하고 월간 캠페인으로 운영할 수 있습니다.',
-      intro:'무신사 재팬의 일본 크리에이터 크루를 초기 구축하고, 단순 시딩을 넘어 월간 캠페인과 크루 관계를 장기적으로 운영',
-      spec:[['기간','2025.03 – 08'],['소속','크리에이팁 (일본 AE)'],['브랜드','MUSINSA JAPAN'],['역할','인플루언서 마케팅 PM']], share:100,
+      intro:'패션 플랫폼 M사의 일본 크리에이터 크루를 초기 구축하고, 단순 시딩을 넘어 월간 캠페인과 크루 관계를 장기적으로 운영',
+      spec:[['기간','2025.03 – 08'],['소속','크리에이팁 (일본 AE)'],['브랜드','패션 플랫폼 M사'],['역할','인플루언서 마케팅 PM']], share:100, note:'※ 회사 내부 자료는 보안상 일부 블러 처리했습니다.',
       big:['355','건','5개월 크루 콘텐츠 발행','참여 크루 116명 · 누적 노출 711만'],
       dutyT:'담당 업무',
-      duties:[['초기 구축','관리 시트 구축 · 리스트업 · 컨택 · 계약 · 운영 플로우 구축'],['WIP · 검수','진행 상태 · 드래프트 번역 · 수정 · 게시 링크'],['월별 운영','리포트 · 재계약'],['운영 개선','LINE 공식 계정 · 모집 소재 · 뷰티 크루 운영'],['공동 작업','시즌 가이드 · 일반 모집 소재 · DIGGING SEOUL 프로모션','team']],
-      pics:{cap:'MUSINSA JAPAN CREW 콘텐츠', items:Array.from({length:12},(_,i)=>`mu_ov_${String(i+1).padStart(2,'0')}`)},
+      duties:[['초기 구축','관리 시트 구축 · 리스트업 · 컨택 · 계약 · 운영 플로우 구축'],['WIP · 검수','진행 상태 · 드래프트 번역 · 수정 · 게시 링크'],['월별 운영','리포트 · 재계약'],['운영 개선','LINE 공식 계정 · 모집 소재 · 뷰티 크루 운영'],['공동 작업','시즌 가이드 · 일반 모집 소재 · 서울 테마 프로모션','team']],
+      pics:{cap:'M사 크리에이터 크루 콘텐츠', items:Array.from({length:12},(_,i)=>`mu_ov_${String(i+1).padStart(2,'0')}`)},
       pages:[
-        { title:'크루 모집부터 발행까지 반복 가능한 운영 플로우', sub:'MUSINSA × CREATIP 워크플로 · 한일 양국어 인수인계서',
+        { title:'크루 모집부터 발행까지 반복 가능한 운영 플로우', sub:'M사 × CREATIP 워크플로 · 한일 양국어 인수인계서',
           can:'다수 크리에이터의 일정과 품질을 하나의 체계로 관리할 수 있습니다.',
           blocks:[
             {type:'flow', steps:[['리서치·선정','브랜드 무드 적합도 · 일본 인플루언서 발굴'],['섭외·계약','개별 연락 · 협업 조건 · 프로모션 코드 지급'],['콘텐츠 운영','시즌 가이드 전달 · 일정 관리 · 피드백'],['발행·분석','게시 검수 및 인사이트 분석 · 월간 리포트']]},
             {type:'cols', n:2, items:[
               {h:'실제 월간 콘텐츠 캘린더', sub:'크루명 흐림', shot:['mu_calendar','실제 월간 콘텐츠 캘린더 (크루명 흐림)']},
-              {h:'MUSINSA × CREATIP 협업 워크플로', sub:'세부 문구 흐림', shot:['mu_workflow','MUSINSA × CREATIP 인플루언서 협업 워크플로']} ]},
+              {h:'M사 × CREATIP 협업 워크플로', sub:'세부 문구 흐림', shot:['mu_workflow','M사 × CREATIP 인플루언서 협업 워크플로']} ]},
             {type:'kv', title:'인수인계서 관리 시트', rows:[['Crew list_WIP','크루 진행 현황 · 협업 상태'],['Crew Calendar','예정 일정과 발행 완료 관리'],['Caption','드래프트 · 광고주 컨펌'],['Crew_Insight','원본 인사이트 → 리포트 가공']]} ],
           sum:'진행 현황 · 캘린더 · 발행 수량의 일치 여부를 확인하며 운영 정확성을 관리했습니다.' },
         { title:'크루와 함께 진행한 콘텐츠 · 이벤트', sub:'크루 소개 콘텐츠 · Beauty WEEK · 매장 오픈 이벤트 · LINE 크루 이벤트',
@@ -2525,44 +2598,44 @@ const STORY = {
             {h:'Beauty WEEK', sub:'패션 크루가 K-뷰티 제품을 소개하는 기간 캠페인', pics:['mu_bw_01','mu_bw_02','mu_bw_03','mu_bw_04'], ph:120, pcap:'Beauty WEEK 크루 콘텐츠 (크리에이터 제작)'},
             {h:'매장 오픈 이벤트', sub:'Matin Kim 시부야 1호점 프리오픈 방문 콘텐츠', pics:['mu_open_01','mu_open_02','mu_open_03','mu_open_04'], ph:120, pcap:'매장 오픈 이벤트 크루 콘텐츠 (크리에이터 제작)'},
             {h:'LINE 크루 이벤트', sub:'크루 전용 LINE 계정으로 각종 이벤트 모집', pics:['mu_line_01','mu_line_02'], ph:120, pcap:'LINE 크루 이벤트 모집 화면 · 모집 소재 (공동 작업)'} ]}],
-          sum:'단순 시딩을 넘어 다양한 이벤트와 콘텐츠로 크루들에게 무신사의 일원이라는 소속감을 부여하며 장기적인 관계를 구축했습니다.' },
-        { title:'월간 리포트로 성과를 분석하고 다음 운영에 반영', sub:'MUSINSA JAPAN 크루 월간 리포트 직접 작성 (2025.03–06)',
+          sum:'단순 시딩을 넘어 다양한 이벤트와 콘텐츠로 크루들에게 브랜드의 일원이라는 소속감을 부여하며 장기적인 관계를 구축했습니다.' },
+        { title:'월간 리포트로 성과를 분석하고 다음 운영에 반영', sub:'M사 크리에이터 크루 월간 리포트 직접 작성 (2025.03–06)',
           can:'콘텐츠별 성과를 분석하고 다음 운영 과제로 연결할 수 있습니다.',
           blocks:[
-            {type:'split', shot:['mu_report','실제 6월 리포트 · Digging Seoul 캠페인 콘텐츠 분석 (크루명 흐림)'],
-             title:'리포트 핵심 지표', nums:[['198만','6월 총 노출','크루 60명'],['99만','6월 총 도달',''],['3.80%','Digging Seoul 참여율','64건 · 저장 3,033'],['93.2%','계약 유지율','68 / 73명']]},
+            {type:'split', shot:['mu_report','실제 6월 리포트 · 서울 테마 캠페인 콘텐츠 분석 (크루명 흐림)'],
+             title:'리포트 핵심 지표', nums:[['198만','6월 총 노출','크루 60명'],['99만','6월 총 도달',''],['3.80%','서울 테마 캠페인 참여율','64건 · 저장 3,033'],['93.2%','계약 유지율','68 / 73명']]},
             {type:'pairs', title:'리포트 → 다음 운영 즉각 반영', rows:[['3–4월','마감 부담','제작 기간 확보 · 베네핏 중심'],['5월','TikTok 반응','LINE · 플랫폼 확장'],['6월','일정 · 배송 이슈','업로드 순서 · 일정 재조율']]} ],
           sum:'콘텐츠별 성과와 크루 반응을 리포트로 정리하고, 매달 Learning Point를 다음 운영 방식에 반영했습니다.' } ] },
 
-    { id:'st-sennok', key:'SENNOK', no:'03', title:'메가와리 시즌에 맞춘 헤어오일 협업 콘텐츠',
+    { id:'st-sennok', key:'S사 헤어오일', no:'03', title:'메가와리 시즌에 맞춘 헤어오일 협업 콘텐츠',
       can:'구매 시점에 맞는 메시지를 크리에이터의 화법으로 설계할 수 있습니다.',
       intro:'Qoo10 메가와리 시즌에 맞춘 헤어오일 인플루언서 협업 캠페인',
-      spec:[['기간','2025.06'],['소속','크리에이팁'],['브랜드','SENNOK 헤어오일'],['역할','인플루언서 선정 · 커뮤니케이션 · 가이드라인 작성 · 콘텐츠 검수 · 리포트 작성']], share:70,
+      spec:[['기간','2025.06'],['소속','크리에이팁'],['브랜드','헤어케어 S사'],['역할','인플루언서 선정 · 커뮤니케이션 · 가이드라인 작성 · 콘텐츠 검수 · 리포트 작성']], share:70,
       pages:[
         { title:'구매 시점에 맞춘 협업 릴스', sub:'대표 릴스 영상 (60초) · IG / TikTok',
-          blocks:[{type:'vid1', src:'sennok_reel', poster:'se_poster', len:'60초', cap:'SENNOK 협업 릴스 (크리에이터 제작)',
+          blocks:[{type:'vid1', src:'sennok_reel', poster:'se_poster', len:'60초', cap:'S사 협업 릴스 (크리에이터 제작)',
             kv:[['크리에이터','미드티어 · 총 팔로워 38만 · 오사카 사투리 화법'],['후킹','"남자가 두근거리는 행동은?" 친구와 대화하듯 질문으로 시작'],['소구','올리브영 1위의 이유인 "향기"를 자연스럽게 강조'],['비주얼','리뉴얼 패키지를 인테리어 소품처럼 노출'],['확산','IG · TikTok 동시 미러링 · Qoo10 메가와리 해시태그']],
             pics:['se_cut_01','se_cut_02','se_cut_03','se_cut_04','se_cut_05','se_cut_06'], pcap:'협업 콘텐츠 컷 (크리에이터 제작)'}] },
-        { title:'인사이트를 분석하고 다음 기획에 반영', sub:'SENNOK 인플루언서 협업 리포트',
+        { title:'인사이트를 분석하고 다음 기획에 반영', sub:'S사 헤어오일 인플루언서 협업',
           can:'반응 포인트를 분석해 다음 기획의 기준으로 정리할 수 있습니다.',
-          blocks:[{type:'split', shot:['se_report','SENNOK 협업 리포트 · Overview · Key Insights (크리에이터명 가림)'],
+          blocks:[{type:'split', shot:['se_report','S사 협업 리포트 · Overview · Key Insights (크리에이터명 가림)'],
             title:'리포트 핵심 지표', nums:[['25.6만','총 노출','Instagram + TikTok'],['16.6만','IG 도달','팔로워 16.6만 명과 비슷한 규모'],['870회','IG 저장','좋아요(1,013)의 86% · 구매 고려 신호']]}],
           sum:'질문형 후킹 → 올리브영 인기 · 향기 · 패키지 소구로 이어진 구성과, 저장 · 도달 반응을 다음 기획의 기준으로 정리했습니다.' } ],
-      note:'리포트 지표는 캠페인 전체 집계입니다 (본인 기여도 70%).' } ] },
+      note:'리포트 지표는 캠페인 전체 집계입니다 (본인 기여도 70%). ※ 회사 내부 자료는 보안상 일부 블러 처리했습니다.' } ] },
 
-  2:{ strip:{title:'COCODOR 제안서 미리보기', note:'팀 공동 제안서 · 누르면 크게 볼 수 있어요',
-        items:[['co_cover','COCODOR 일본 디지털 마케팅 제안서 표지 (팀 공동)'],['co_concept','제안 콘셉트 페이지 (팀 공동)'],['co_life','소비자 분석 · 독립 시기와 인테리어 취향 (제안서)'],['co_scent','소비자 분석 · 향 선호 (제안서)'],['co_channel','소비자 분석 · 정보 채널 (제안서)'],['co_market','채널 분석 · 시장 규모 (제안서)'],['co_ec','채널 분석 · 일본 EC에서의 COCODOR (제안서)'],['co_direction','콘텐츠 방향 · Authentic (제안서)']]},
+  2:{ strip:{title:'C사 제안서 미리보기', note:'팀 공동 제안서 · 누르면 크게 볼 수 있어요',
+        items:[['co_cover','C사 일본 디지털 마케팅 제안서 표지 (팀 공동)'],['co_concept','제안 콘셉트 페이지 (팀 공동)'],['co_life','소비자 분석 · 독립 시기와 인테리어 취향 (제안서)'],['co_scent','소비자 분석 · 향 선호 (제안서)'],['co_channel','소비자 분석 · 정보 채널 (제안서)'],['co_market','채널 분석 · 시장 규모 (제안서)'],['co_ec','채널 분석 · 일본 EC에서의 C사 (제안서)'],['co_direction','콘텐츠 방향 · Authentic (제안서)']]},
     steps:['소비자 분석','채널 분석','인사이트 도출','콘셉트 · 인플루언서 제안'],
     projects:[
-    { id:'st-cocodor', key:'COCODOR', no:'01', title:'일본 홈프래그런스 시장 진출을 위한 디지털 마케팅 제안서',
+    { id:'st-cocodor', key:'홈프래그런스 C사', no:'01', title:'일본 홈프래그런스 시장 진출을 위한 디지털 마케팅 제안서',
       can:'리서치를 바탕으로 일본 시장 맞춤 전략을 제안할 수 있습니다.',
-      intro:'한국 홈프래그런스 브랜드 COCODOR의 일본 디지털 마케팅 전략 제안',
-      spec:[['기간','2025.07'],['소속','크리에이팁 (팀 공동 제안)'],['브랜드','COCODOR'],['역할','시장 리서치 · 인플루언서 리스트업 · 콘셉트 제안']], share:50,
+      intro:'한국 홈프래그런스 브랜드 C사의 일본 디지털 마케팅 전략 제안',
+      spec:[['기간','2025.07'],['소속','크리에이팁'],['브랜드','홈프래그런스 C사'],['역할','시장 리서치 · 인플루언서 리스트업 · 콘셉트 제안']], share:50,
       flow:true,
       dutyT:'담당 업무',
       duties:[['시장 리서치','일본 소비자 · EC · 홈프래그런스 시장 · 시즌 이슈 조사'],['인플루언서 리스트업','페르소나 · 티어별 일본 인플루언서 후보 선정'],['콘셉트 제안','라이프스타일 페르소나 · \'Authentic\' 콘텐츠 방향'],['제안서 구성','시장 분석 → 전략 → 인플루언서 → 일정 흐름 설계']],
       concept:['제안 콘셉트','아름다운 향기로 일본을 풍요롭게','브랜드 가치를 일본인의 일상 속에 자연스럽게 확산'],
-      shots:[['co_cover','COCODOR 일본 디지털 마케팅 제안서 표지 (팀 공동)'],['co_concept','제안 콘셉트 페이지 (팀 공동)']],
+      shots:[['co_cover','C사 일본 디지털 마케팅 제안서 표지 (팀 공동)'],['co_concept','제안 콘셉트 페이지 (팀 공동)']],
       pages:[
         { step:0, title:'소비자 분석 · 일본인의 생활 방식과 향 취향에서 구매 동기 발견', can:'소비자의 생활 방식과 취향에서 구매 동기를 찾을 수 있습니다.',
           blocks:[{type:'cols', n:3, items:[
@@ -2574,7 +2647,7 @@ const STORY = {
           blocks:[
             {type:'nums', items:[['5,182건','Amazon 리뷰','경쟁 KUNDAL 78건'],['168건','Qoo10 리뷰','경쟁 7,084 · 8,967건'],['25%','Amazon 점유율 1위','EC 시장 전체'],['+70.7%','시장 성장 전망','703억 → 1,200억 엔']]},
             {type:'cal'},
-            {type:'cols', n:2, items:[{shot:['co_market','제안서 · 일본 홈프래그런스 시장 규모']},{shot:['co_ec','제안서 · 일본 EC에서의 COCODOR']}]} ],
+            {type:'cols', n:2, items:[{shot:['co_market','제안서 · 일본 홈프래그런스 시장 규모']},{shot:['co_ec','제안서 · 일본 EC에서의 C사']}]} ],
           sum:'Amazon에서는 이미 우위지만 Qoo10 · Rakuten은 성장이 필요하고, 구매는 EC 세일 · 이사 시즌에 몰린다는 점을 확인했습니다.' },
         { step:2, title:'인사이트 도출 · 분석 결과를 전략 방향으로 연결', can:'흩어진 리서치를 인사이트와 실행 방향으로 연결할 수 있습니다.',
           blocks:[{type:'cols', n:3, cls:'st-ins', items:[
@@ -2600,7 +2673,132 @@ const STORY = {
             {type:'sched'},
             {type:'cols', n:2, items:[{h:'콘텐츠 방향 · Authentic', kv:[['방향','진정성 있는 협업으로 가치 · 스토리 전달'],['2차 활용','협업 콘텐츠 → 부스팅 광고 → 자사몰 전환']]},{shot:['co_direction','제안서 · 콘텐츠 방향 Authentic']}]} ],
           sum:'인테리어 · 세대 공감형 · 셀럽으로 나눠 인플루언서를 리스트업하고, 세일 시즌으로 갈수록 규모를 키우는 9–12월 일정을 제안했습니다. 협업 콘텐츠는 부스팅 광고 → 자사몰 전환으로 2차 활용합니다.' } ],
-      note:'팀 공동 제안서입니다 (기여도 50%). 시장 수치는 제안서에서 인용한 조사 자료이며, 리스트업한 인플루언서의 이름 · 계정 · 사진은 싣지 않았습니다.' } ] }
+      note:'※ 크리에이팁 팀 제안서 중 본인 담당 부분을 재구성했으며, 실제 집행 여부와는 별개입니다. 제안서 원본은 보안상 블러 처리했습니다. (기여도 50%) 시장 수치는 제안서에서 인용한 조사 자료이며, 리스트업한 인플루언서의 이름 · 계정 · 사진은 싣지 않았습니다.' } ] },
+  3:{ strip:{title:'@chereview_ 제작 콘텐츠', note:'본인 제작 · AI 활용 포함 · 누르면 크게 보여요', items:[['c3_feed_01','@chereview_ 발행 콘텐츠 (본인 제작)'],['c3_lm_src','루미르 협업 콘텐츠 (본인 제작)'],['c3_kd_mirror','카라디움 크림 치크 스틱 연출 (본인 제작)'],['c3_lip_1','Lip 콘텐츠 (본인 제작)'],['c3_cheek_1','Cheek 콘텐츠 (본인 제작)'],['c3_eye_1','Eye 콘텐츠 (본인 제작)'],['c3_skin_1','Skincare 콘텐츠 (본인 제작)'],['c3_lm_jp','@lummir.jp 메인 피드 게재 화면']]}, projects:[
+    { id:'st-chereview', key:'CHEREVIEW', no:'01', title:'뷰티 인스타그램을 직접 기획하고 운영',
+      can:'제품 분석부터 발행까지 직접 운영한 경험을 업무에 적용할 수 있습니다.',
+      intro:'다양한 제품군 리뷰와 브랜드 협업 콘텐츠를 직접 만드는 개인 뷰티 인스타그램',
+      spec:[['기간','2025.12 – 현재'],['소속','개인 계정 (@chereview_)'],['협업 브랜드','루미르 등 68곳'],['역할','기획 · 촬영 · 제작 · 발행 · 인사이트 분석']], share:100,
+      big:['1,379','명','@chereview_ 팔로워','협업 브랜드 68곳 · 협업 콘텐츠 110건 (2026.12 기준)'],
+      dutyT:'운영 흐름',
+      duties:[['제품군 분석','브랜드 및 컨셉 분석 · 컬러 · 제형 · 특징 비교'],['콘텐츠 기획','분위기 · 메이크업 시안 · 컷 구성'],['제작 · 발행','비주얼 · AI 활용 제작 · 캡션 · 업로드'],['인사이트','협업 조건 · 필수 컷 가이드 업무 반영'],['성과','루미르 일본 공식 계정 메인 게재']],
+      pics:{cap:'@chereview_ 발행 콘텐츠', by:'본인 제작 · AI 활용 포함', items:['c3_feed_01','c3_feed_02','c3_feed_03','c3_feed_04','c3_feed_05','c3_feed_06','c3_feed_07','c3_feed_08','c3_profile']},
+      steps:['제품군 분석','콘텐츠 기획 · 제작','성과','인사이트'],
+      pages:[
+        { step:0, toc:'제품군 분석', title:'제품군 분석: 제품군마다 보여줄 핵심 장면을 다르게 설계',
+          can:'제품군별로 소비자가 확인하고 싶은 정보가 보이는 컷을 설계할 수 있습니다.',
+          blocks:[{type:'cols', n:4, items:[
+            {h:'Lip', sub:'입술 위 발색 · 색상별 비교 · 스와치', foot:'YNM · 삐아 · 얼터너티브스테레오', pics:['c3_lip_1','c3_lip_2','c3_lip_3','c3_lip_4'], ph:96, pcap:'Lip 콘텐츠 (본인 제작)'},
+            {h:'Cheek', sub:'볼 위 발색 · 색상별 얼굴 비교', foot:'카라디움 · 누그레이 · 루미르 · 얼터너티브스테레오', pics:['c3_cheek_1','c3_cheek_2','c3_cheek_3','c3_cheek_4'], ph:96, pcap:'Cheek 콘텐츠 (본인 제작)'},
+            {h:'Eye', sub:'눈가 발색 · 스와치 · 팔레트 구성', foot:'삐아 · 루미르 · 얼터너티브스테레오', pics:['c3_eye_1','c3_eye_2','c3_eye_3','c3_eye_4'], ph:96, pcap:'Eye 콘텐츠 (본인 제작)'},
+            {h:'Skincare', sub:'제형 클로즈업 · 사용 장면 · B&A', foot:'마녀공장 · 코스노리 · 스킨1004', pics:['c3_skin_1','c3_skin_2','c3_skin_3','c3_skin_4'], ph:96, pcap:'Skincare 콘텐츠 (본인 제작)'} ]}],
+          sum:'립은 발색과 광택, 치크와 아이는 실제 얼굴 위 발색, 스킨케어는 제형과 사용 장면처럼 제품군별 특징이 드러나는 컷으로 콘텐츠를 기획했습니다.' },
+        { step:1, toc:'콘텐츠 기획 · 제작', title:'콘텐츠 기획 · 제작: 제품 컨셉을 분위기와 메이크업으로', sub:'카라디움 크림 치크 스틱',
+          can:'브랜드와 제품 컨셉을 콘텐츠 분위기와 메이크업으로 풀어낼 수 있습니다.',
+          blocks:[{type:'cols', n:2, items:[
+            {h:'01 브랜드 · 제품 컨셉 분석', sub:'카라디움 크림 치크 스틱 상세페이지', kv:[['장점','크림치크의 장점만 담은 스틱'],['제형','촉촉한 고발색 · 속광, 보송한 마무리'],['패키지','크롬 실버 패키지 + 파스텔 캡'],['무드','컬러별 look 화보 무드']], pics:['c3_kd_d1','c3_kd_d7'], ph:200, pcap:'카라디움 크림 치크 스틱 상세페이지 (브랜드 자료)'},
+            {h:'02 콘텐츠에 반영', sub:'컨셉 → 분위기 · 메이크업 · 구도', kv:[['패키지 · 무드','실버 소품 · 거울 반사로 패키지 질감을 살린 연출'],['제형 · 마무리','맑은 피부 베이스 + 볼 중심 메이크업 · 발색 클로즈업'],['컬러별 look','컬러별로 표정 · 구도를 달리한 메이크업 시안 → 모델컷']], pics:['c3_kd_mirror','c3_kd_pouch','c3_kd_studio','c3_kd_wrist','c3_kd_cheek','c3_kd_comp','c3_kd_models'], ph:112, pcap:'카라디움 콘텐츠 (본인 제작 · AI 활용 포함)'} ]}],
+          sum:'카라디움 크림 치크 스틱 상세페이지에서 패키지 · 제형 · 무드 컨셉을 먼저 읽고, 연출 소품 · 메이크업 · 구도를 그 컨셉에 맞춰 정해 제작했습니다.' },
+        { step:2, toc:'성과 · 루미르', title:'성과: 제작 콘텐츠가 루미르 일본 공식 계정 메인에 게재', sub:'루미르 일본 공식 계정 메인 피드 게재 · 루미르 협업 13건',
+          can:'브랜드 공식 채널에 쓰일 수준의 콘텐츠를 제작할 수 있습니다.',
+          blocks:[{type:'cols', n:2, items:[
+            {h:'01 내가 제작한 콘텐츠', shot:['c3_lm_src','루미르 협업 콘텐츠 원본 (본인 제작)']},
+            {h:'02 루미르 일본 공식 인스타그램 @lummir.jp 메인 화면', sub:'2026.12.06 캡처 · 내 제작 콘텐츠 게재', shot:['c3_lm_jp','@lummir.jp 메인 피드 화면 (2026.12.06)']} ]}],
+          sum:'루미르와 13건을 협업하며 만든 콘텐츠가 루미르 일본 공식 인스타그램 메인 피드에 게재되었습니다.' },
+        { step:3, toc:'인사이트', title:'인사이트: 협업 조건과 필수 컷을 크리에이터 입장에서',
+          can:'브랜드 요구를 크리에이터가 만들 수 있는 가이드로 바꿀 수 있습니다.',
+          blocks:[
+            {type:'table', title:'01 협업 조건 · 크리에이터가 검토하는 부분 → 가이드에 반영', head:['항목','크리에이터가 보는 것','가이드에 반영'], rows:[
+              ['제품 제공 · 제작비','제품 특성과 제작 범위에 맞는 협업인지','제품 제공과 제작비 조건을 각각 명확히 전달'],
+              ['사용 기간 · 게시 일정','스킨케어 사용 후 제작할 시간 확보','제품 특성별 충분한 제작 기간 검토'],
+              ['이미지 · 영상 제작 범위','필수 컷 · 포맷 · 얼굴 노출 등 제작 가능 여부','가이드의 필수 · 선택 사항을 구분'],
+              ['2차 활용 · 수정','게시 후 활용 권한과 피드백 범위','활용 범위와 수정 · 승인 방식 사전 합의'] ]},
+            {type:'cols', n:3, title:'02 필수 컷 가이드 예시 · 제작 경험으로 설계', items:[
+              {h:'Lip', sub:'색상 차이와 마무리감', kv:[['필수 컷','입술 클로즈업 + 색상 비교'],['목적','색상 선택에 필요한 정보를 명료하게']], pics:['c3_guide_lip_1','c3_guide_lip_2'], ph:130, pcap:'Lip 필수 컷 예시 (본인 제작)'},
+              {h:'Eye', sub:'라인과 눈매 연출', kv:[['필수 컷','눈매 클로즈업 + 팔 발색'],['목적','사용 위치와 컬러를 명확하게']], pics:['c3_guide_eye_1','c3_guide_eye_2'], ph:130, pcap:'Eye 필수 컷 예시 (본인 제작)'},
+              {h:'Skincare', sub:'제형과 사용 상황', kv:[['필수 컷','사용 장면 + 제형 클로즈업'],['목적','질감과 사용 방식이 드러나도록']], pics:['c3_guide_skin_1','c3_guide_skin_2'], ph:130, pcap:'Skincare 필수 컷 예시 (본인 제작)'} ]} ],
+          sum:'보상 · 난이도 · 시간 · 활용 조건을 고려하고, 브랜드가 원하는 메시지를 크리에이터가 촬영할 수 있는 장면 단위로 전달합니다.' } ] } ] },
+  4:{ strip:{title:'광고 소재 미리보기', note:'기능성 화장품 M사 본인 제작 소재 · 누르면 크게 보여요', items:[['c4_mr_1','제품 · 증상 · 효과 소구 (본인 제작)'],['c4_mr_4','작용 방식 · 수치 소구 (본인 제작)'],['c4_mr_7','시즌 · 대화형 소구 (본인 제작)'],['c4_mr_8','추석 B&A 소재 (본인 제작)'],['c4_mr_2','제품 · 증상 · 효과 소구 (본인 제작)'],['c4_mr_5','작용 방식 · 수치 소구 (본인 제작)'],['c4_mr_9','시즌 · 대화형 소구 (본인 제작)'],['c4_mr_3','제품 · 증상 · 효과 소구 (본인 제작)']]}, projects:[
+    { id:'st-media', key:'매체 운영 · 어무드', no:'01', title:'매체별 광고 세팅과 측정 도구 운영',
+      can:'채널 특성에 맞게 캠페인 목표 · 타겟 · 예산 · 입찰을 세팅할 수 있습니다.',
+      intro:"부트캠프 자체 제작 브랜드 '어무드'의 카카오 · 네이버 · 구글 · Meta 광고 세팅과 운영",
+      spec:[['기간','2024.09 – 11'],['소속','도와세움 부트캠프'],['브랜드','어무드 (자체 제작 브랜드)'],['역할','매체별 광고 세팅 · 운영']], share:100,
+      big:['7','개','직접 다룬 매체 · 측정 도구','카카오 모먼트 · 네이버 GFA · 구글 GDN · META · UTM/GTM · GA/VWO · 네이버 SA'],
+      dutyT:'매체별 세팅 항목',
+      duties:[['카카오 모먼트','캠페인 목표 · 예산 · 일정 · 타겟 · 게재 지면 · 픽셀 SDK'],['네이버 GFA','입찰 방식 · 게재 위치 · UTM 연결 소재 구성'],['구글 GDN','캠페인 목표 · 입찰 전략 · 잠재고객 · 소재 구성'],['META','캠페인 목표 · 타겟 · 노출 위치 · 예산 · 일정'],['UTM · GTM','유입 경로 추적 URL · 이벤트 태그 설정'],['GA · VWO','전환 데이터 분석 · 랜딩 페이지 A/B 테스트'],['네이버 SA','키워드 · 확장 소재 등록 · 입찰가 조정']],
+      shots:[['c4_set_1','매체 세팅 실습 화면 (교육)'],['c4_set_2','매체 세팅 실습 화면 (교육)'],['c4_set_3','측정 도구 실습 화면 (교육)'],['c4_set_4','측정 도구 실습 화면 (교육)']],
+      steps:['매체 세팅','소재 테스트','매체 · 랜딩 개선','검색광고'],
+      pages:[
+        { step:1, toc:'소재 테스트', title:'소재 테스트: 목표를 세우고 결과로 다음 소재를 결정', sub:'어무드 · 교육 4인 팀 프로젝트',
+          can:'광고 반응에서 개선 가설을 세우고 새 소재로 검증할 수 있습니다.',
+          blocks:[
+            {type:'cols', n:4, title:'01 테스트 설계 · 4단계', items:[
+              {h:'01 소재 비교', kv:[['목표','CTR 0.65%'],['결과','1차 목표 미달 → 기존 가설 재검토']]},
+              {h:'02 소재 개선', kv:[['방법','기존 소재 보완 · 신규 가설'],['비교','CTR · CPC · GA 세션 함께 비교']]},
+              {h:'03 채널 비교', kv:[['목표','CPC 569원 이하'],['관찰','카카오 비즈보드 CPC 217원']]},
+              {h:'04 랜딩 개선', kv:[['목표','이탈 구간 감소'],['비교','스크롤 뎁스 · 세션 시간']]} ]},
+            {type:'cols', n:2, title:'02 소재 개선 · 1차 → 1-2차', items:[
+              {h:'1차 · 소구점 분리', sub:'A 디자인 / B 원단', pics:['c4_ad_1','c4_ad_2','c4_ad_3','c4_ad_4'], ph:92, pcap:'1차 소재 A-1 · A-2 · B-1 · B-2 (교육 팀 프로젝트)'},
+              {h:'1-2차 · 개선 소재 (같은 CPC 569원)', kv:[['기존 원단 소구','1차 CTR 0.108%'],['밝은 이미지 · 직관적 카피','CTR 0.154% · 세션 11'],['카피 · 가방 속 이미지 일치','CTR 0.154% · 세션 15 → <b>후속 소재로 선정</b>'],['인물 등장 컷','반응 확인']], pics:['c4_ad_5','c4_ad_6','c4_ad_7','c4_ad_8'], ph:92, pcap:'1-2차 개선 소재 (교육 팀 프로젝트)'} ]} ],
+          sum:'1차 최고 CTR 0.139%를 개선 소재 0.154%로 올렸고, 같은 CPC 569원에서 세션이 더 많은 D-1을 후속 소재로 정했습니다.' },
+        { step:2, toc:'매체 · 랜딩 개선', title:'매체 · 랜딩 개선: 같은 소재를 매체별로 비교하고 페이지를 수정', sub:'어무드 · 교육 4인 팀 프로젝트',
+          can:'매체별 성과와 페이지 이탈 데이터로 개선 방향을 정할 수 있습니다.',
+          blocks:[
+            {type:'table', title:'01 매체 비교 · 2차 채널 테스트 (2024.11.08–09)', head:['매체','CPC · 낮을수록 좋음','GA 세션 · 높을수록 좋음'], rows:[['<b>카카오 비즈보드</b>','<b>217원</b>','<b>169</b>'],['카카오 DA','332원','52'],['네이버 GFA','691원','28'],['구글 GDN','684원','47']]},
+            {type:'cols', n:2, title:'02 랜딩 개선 · VWO · GA 비교', items:[
+              {h:'상세페이지 기존 → 변경', kv:[['앞부분','상단 썸네일 교체 · 첫 화면 메시지 개선'],['뒷부분','후반 중복 정보 축소 · 흐름 개선']], pics:['c4_land_before','c4_land_after'], ph:230, pcap:'어무드 상세페이지 기존 → 변경 (교육 팀 프로젝트)'},
+              {h:'결과', nums:[['60% → 41%','0–10% 구간 이탈'],['30% → 19%','75–90% 구간 이탈'],['16초 → 46초','평균 세션 시간']], foot:'VWO · GA 비교 · 세션 표본 178 vs 86'} ]} ],
+          sum:'같은 소재로 매체를 비교해 카카오 비즈보드(CPC 217원 · 세션 169)의 효율을 확인했고, 이탈이 큰 구간을 찾아 상세페이지를 고쳐 0–10% 구간 이탈을 60%에서 41%로 줄였습니다.' },
+        { step:3, toc:'검색광고', title:'검색광고: 네이버 SA 세팅부터 키워드 재구성까지',
+          can:'검색 의도에 맞춰 키워드를 나누고 입찰을 조정할 수 있습니다.',
+          blocks:[
+            {type:'cols', n:2, title:'01 개인 실습 · 스마트스토어 개설 → 네이버 SA 세팅', items:[
+              {h:'파워링크', sub:'검색어 조합 · 확장 소재 · 예상 입찰가로 상단 노출 확인', shot:['c4_sa_1','파워링크 노출 확인 (개인 실습)']},
+              {h:'쇼핑검색', sub:'노출 · 순위 · 클릭 보고서로 키워드를 효율 · 메인 · 서브 · 세부로 그룹화', shot:['c4_sa_2','쇼핑검색 보고서 (개인 실습)']} ]},
+            {type:'table', title:'02 팀 집행 · 검색 의도별 95개 키워드', head:['검색 의도','키워드','CTR','CPC'], rows:[['<b>북커버</b>','11개','<b>3.63%</b>','980원'],['도서','58개','0.29%','341원'],['독서용품','26개','0.85%','1,157원']]} ],
+          sum:'개인 실습에서 키워드 · 확장 소재 · 입찰을 직접 세팅하고 보고서로 키워드를 다시 묶었으며, 팀 집행에서는 검색 의도별 클릭 반응을 비교해 입찰 · 예산 조정 방향을 제안했습니다. 검색 의도가 분명한 북커버 키워드의 CTR이 가장 높았고, 도서 키워드는 CPC가 낮지만 클릭 반응이 약했습니다.' } ] },
+    { id:'st-mcos', key:'기능성 화장품 M사', no:'02', title:'Meta 광고 소재 기획부터 구매 성과까지',
+      can:'타깃의 고민을 소구점별 메시지 가설로 나눠 소재를 기획할 수 있습니다.',
+      intro:'기능성 화장품 브랜드 M사의 Meta 광고 소재 기획 · 제작과 캠페인 운영',
+      spec:[['기간','2026.06 – 09'],['소속','고지식바이오'],['브랜드','기능성 화장품 M사'],['역할','소재 기획 · 제작 · 매체 세팅 · Meta 운영']], share:100, note:'※ 회사 내부 자료는 보안상 일부 블러 처리했습니다.',
+      big:['104','건','본인 제작 소재 5개 기준 구매','전환값 약 599만 원'],
+      dutyT:'운영 흐름',
+      duties:[['소재 기획','40–60세 여성 · 소구점별 메시지 가설 · 소재 44개'],['메시지 검증','추석 B&A CTR 9.13% · 랜딩 조회당 162원'],['운영 개선','CBO 전환 · 타겟 해제 · 후킹 교체'],['구매 성과','구매 104건 · 전환값 약 599만 원']],
+      steps:['소재 기획','메시지 검증','운영 개선','구매 성과'],
+      pages:[
+        { step:0, toc:'소재 기획', title:'소재 기획: 소비자 고민과 시즌으로 소구 가설을 나눔',
+          can:'타깃의 고민을 소구점별 메시지 가설로 나눠 소재를 기획할 수 있습니다.',
+          blocks:[
+            {type:'nums', items:[['40–60세 여성','타깃','핵심 페르소나 40–50대 · 피부 고민별 메시지 탐색'],['44개','개인 기획 · 제작 소재','랜딩 조회 · 구매 캠페인 집행']]},
+            {type:'cols', n:3, items:[
+              {h:'제품 · 증상 · 효과', sub:'고객 고민과 제품 소구점을 메시지별로 구분', kv:[['대표 카피','“화장을 해도 눈밑만 쭉?”']], pics:['c4_mr_1','c4_mr_2','c4_mr_3'], ph:120, pcap:'제품 · 증상 · 효과 소구 소재 (본인 제작)'},
+              {h:'작용 방식 · 수치', sub:'설명형 또는 시각적 변화 중심의 메시지 가설', kv:[['대표 카피','“바르는 미세 열감 = 눈밑 튜브 2주 삭제”']], pics:['c4_mr_4','c4_mr_5','c4_mr_6'], ph:120, pcap:'작용 방식 · 수치 소구 소재 (본인 제작)'},
+              {h:'시즌 · 대화형', sub:'추석 맥락 · 지인 대화식 후킹으로 소재별 변형', kv:[['대표 카피','“명절마다 눈밑 튜브 지적하던 시누이”']], pics:['c4_mr_7','c4_mr_8','c4_mr_9'], ph:120, pcap:'시즌 · 대화형 소구 소재 (본인 제작)'} ]} ],
+          sum:'40–60세 여성의 피부 고민과 시즌 맥락을 소구점별 메시지 가설로 나누고, Meta 광고 소재 44개를 직접 기획 · 제작했습니다.' },
+        { step:1, toc:'메시지 검증', title:'메시지 검증: 추석 B&A 메시지의 클릭 효율 비교', sub:'Meta 랜딩 페이지 조회 캠페인 · 소재별 관찰값',
+          can:'소구점별 소재 반응을 지표로 비교해 효과적인 메시지를 찾을 수 있습니다.',
+          blocks:[
+            {type:'nums', items:[['9.13%','추석 B&A P1-5 CTR','제품 1-1은 1.88%'],['162원','랜딩 조회당 비용','제품 소구 664원보다 약 76% 낮음']]},
+            {type:'table', head:['소재','CTR · 높을수록 좋음','랜딩 조회당 비용 · 낮을수록 좋음'], rows:[['<b>추석 B&A P1-5</b>','<b>9.13%</b>','<b>162원</b>'],['추석 B&A P1-3','6.92%','193원'],['추석 B&A P1-1','4.29%','278원'],['증상 2-2','3.86%','350원'],['효과(애프터) 3-5','4.14%','405원'],['제품 1-1','1.88%','664원'],['효과(메커니즘) 4-3','2.00%','705원']]} ],
+          sum:'추석 B&A P1-5가 CTR 9.13%, 랜딩 조회당 162원으로 제품 소구 소재(664원)보다 비용이 약 76% 낮아, 시즌 맥락과 변화를 보여주는 메시지의 효율을 확인했습니다.' },
+        { step:2, toc:'운영 개선', title:'운영 개선: 비수기 효율 저하를 캠페인 운영 방식 변경으로',
+          can:'효율이 떨어질 때 캠페인 구조를 바꿔 성과를 개선할 수 있습니다.',
+          lead:'상황 · 무더운 여름 = 기능성 제품 비수기 → 특정 소재가 아니라 소재 전반의 효율 저하',
+          blocks:[
+            {type:'table', title:'실행 · 캠페인 운영 방식 변경', head:['구분','기존','변경'], rows:[
+              ['소재 운영','한 세트당 한 소재 테스트 → 고효율 소재만 CBO로 운영','전환 1건 이상 발생한 모든 소재를 CBO 캠페인으로 전환해 운영'],
+              ['타겟 설정','성별 · 연령 · 구매 의도 등 세부 설정을 걸어 운영','설정을 모두 해제하고 Meta 학습에 맡기는 방식으로 운영'],
+              ['소재 후킹','첫 3초 이탈이 높고 클릭 유도가 약함','CTR 높았던 소재를 참고해 첫 3초 후킹 교체 (압도적 1위)'] ]},
+            {type:'cols', n:2, items:[
+              {h:'압도적 1위 앰플 릴스 (49초)', sub:'영상 구조 6컷 · 랭킹 훅 → 해외 품절 → 메커니즘 → 수치 근거 → 후기 → CTA', pics:['c4_reel_1','c4_reel_2','c4_reel_3','c4_reel_4','c4_reel_5','c4_reel_6'], ph:150, pcap:'압도적 1위 앰플 릴스 컷'},
+              {h:'결과 · 대표 사례 V0904 → V0907', nums:[['CTR 2.2배','4.91%','기존 2.21%'],['CPC −60%','₩1,021','기존 ₩2,568'],['CPA −20%','₩46,971','기존 ₩58,635'],['ROAS +35%','1.27','기존 0.94']]} ]} ],
+          sum:'비수기에 소재 전반의 효율이 떨어지자 CBO 전환 · 타겟 해제 · 후킹 교체로 운영 방식을 바꿨고, 같은 V101 소재에서 CTR 2.2배 · CPA 20% 개선을 확인했습니다.' },
+        { step:3, toc:'구매 성과', title:'구매 성과: 소재별 CPA와 ROAS를 함께 비교',
+          can:'구매 단가와 매출 효율을 함께 보고 소재를 판단할 수 있습니다.',
+          blocks:[
+            {type:'table', title:'01 구매 캠페인 · 본인 제작 소재 5개  ((팀) = 동료가 운영한 캠페인)', head:['소재','CPA · 구매당 비용 (낮을수록)','ROAS (높을수록)'], rows:[['V101 (09.04)','58,635원','0.94'],['<b>V101 (09.07)</b>','<b>46,971원</b>','<b>1.27</b>'],['앰플 V119','68,990원','0.93'],['자동화 V119 (팀)','49,968원','1.55'],['V94 (팀)','58,529원','1.08']]},
+            {type:'split', shot:['c4_meta','실제 Meta 광고관리자 화면 (계정 · 소재명 가림 · 보안상 블러)'], title:'02 성과 · 실제 Meta 광고관리자 화면', nums:[['104건','구매'],['약 599만 원','구매 전환값'],['09.04 → 09.07','같은 V101 소재']]} ],
+          sum:'본인 제작 소재 5개 기준 구매 104건 · 전환값 약 599만 원을 기록했고, CPA와 ROAS를 함께 보며 소재별 구매 효율을 비교했습니다.' } ] } ] }
 };
 
 function stPic(n, cap, h){ return `<button type="button" class="st-pic" data-zoom="${A_(n)}" data-cap="${cap}"${h?` style="--ph:${h}px"`:''}><img src="${A_(n)}" alt="${cap}" loading="lazy"></button>`; }
@@ -2651,35 +2849,191 @@ function stBlock(b){
   if (b.type==='table') return `<div class="st-blk">${T}<div class="cs-tablewrap"><table class="cs-table vz-table"><thead><tr>${b.head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
   return '';
 }
-function storyHTML(c0){
+function storyHTML(c0, asList){
   const S=STORY[c0.id];
   const tabs = S.projects.length>1 ? `<nav class="st-tabs" aria-label="프로젝트 바로가기">${S.projects.map(p=>`<button type="button" data-st-go="${p.id}"><i>${p.no}</i>${p.key}</button>`).join('')}${S.wall?`<button type="button" data-st-go="st-wall"><i>+</i>콘텐츠 36</button>`:''}</nav>` : '';
-  const body = S.projects.map(p=>{
-    const head = `<header class="st-head">
-      <div class="st-kick"><span>0${c0.id}-${+p.no} · ${p.key}</span></div>
-      <h3>${p.title}</h3><p class="st-can">${p.can}</p>
-      <div class="st-spec"><div class="st-intro"><b>프로젝트</b><span>${p.intro}</span></div>
-        ${p.spec.map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}
-        <div class="st-share"><b>기여도</b><span><i style="--w:${p.share}%"></i><em>${p.share}%</em></span></div></div>
-    </header>`;
+  const secs = S.projects.map(p=>{
+    const cover = p.pics ? A_(p.pics.items[0]) : stFirstPic(p);
+    const head = `<header class="sh${cover?'':' noimg'}">
+      ${cover?`<button type="button" class="sh-img" data-zoom="${cover}" data-cap="${p.key} 대표 이미지${p.pics?' ('+((p.pics.by)||CR_)+')':''}"><img src="${cover}" alt="${p.key} 대표 이미지" loading="lazy"></button>`:''}
+      <div class="sh-txt">
+        <div class="sh-kick"><span>0${c0.id}-${+p.no}</span>${p.key}</div>
+        <h3>${p.title}</h3>
+        <p class="sh-can">${p.can}</p>
+        <ul class="sh-meta">${p.spec.map(s=>`<li><b>${s[0]}</b>${s[1]}</li>`).join('')}<li class="sh-share"><b>기여도</b><i style="--w:${p.share}%"></i>${p.share}%</li></ul>
+        ${p.big?`<div class="sh-big"><b>${p.big[0]}<small>${p.big[1]}</small></b><span>${p.big[2]}${p.big[3]?`<em>${p.big[3]}</em>`:''}</span></div>`:(p.concept?`<div class="sh-big con"><b>${p.concept[1]}</b><span>${p.concept[0]}<em>${p.concept[2]}</em></span></div>`:'')}
+      </div>
+    </header>
+    <p class="sh-intro"><b>프로젝트</b>${p.intro}</p>`;
     const flow = (p.flow && S.steps) ? `<div class="st-blk"><h5 class="st-bt">작업 흐름</h5><ol class="st-chips">${S.steps.map(s=>`<li>${s}</li>`).join('')}</ol></div>` : '';
-    const ov = (p.big||p.duties) ? `<div class="st-ov">
-        ${p.big?`<div class="st-big"><small>${p.big[2]}</small><b>${p.big[0]}<span>${p.big[1]}</span></b><em>${p.big[3]}</em></div>`:(p.concept?`<div class="st-concept"><small>${p.concept[0]}</small><b>${p.concept[1]}</b><span>${p.concept[2]}</span></div>`:'')}
-        ${p.duties?`<div class="st-duty"><h5 class="st-bt">${p.dutyT}</h5><ul>${p.duties.map(d=>`<li${d[2]?' class="team"':''}><b>${d[0]}</b><span>${d[1]}</span></li>`).join('')}</ul></div>`:''}
-      </div>` : '';
-    const concept = (p.concept && !p.duties) ? `<div class="st-concept"><small>${p.concept[0]}</small><b>${p.concept[1]}</b><span>${p.concept[2]}</span></div>` : '';
+    const ov = p.duties ? `<div class="sh-duty"><h5>${p.dutyT||'내가 한 일'}</h5><ol style="--n:${p.duties.length>5?4:p.duties.length}">${p.duties.map((d,k)=>`<li${d[2]?' class="team"':''}><i>${k+1}</i><b>${d[0]}</b><span>${d[1]}</span></li>`).join('')}</ol></div>` : '';
+    const concept = (p.concept && !p.duties && p.big) ? `<div class="st-concept"><small>${p.concept[0]}</small><b>${p.concept[1]}</b><span>${p.concept[2]}</span></div>` : '';
     const shots = p.shots ? `<div class="st-cols" style="--n:2">${p.shots.map(s=>`<div class="st-panel">${stShot(s)}</div>`).join('')}</div>` : '';
-    const pics = p.pics ? `<div class="st-blk"><h5 class="st-bt">${p.pics.cap} <em>${CR_} · 누르면 크게 보여요</em></h5>${stStrip(p.pics.items, p.pics.cap+' ('+CR_+')', 128)}</div>` : '';
-    const pages = p.pages.map((g,i)=>`<section class="st-page">
-        ${(S.steps && g.step!=null)?`<ol class="st-stepbar">${S.steps.map((s,j)=>`<li class="${j===g.step?'on':''}${j<g.step?' done':''}">${s}</li>`).join('')}</ol>`:''}
-        <div class="st-ph"><i>${String(i+1).padStart(2,'0')}</i><div><h4>${g.title}</h4>${g.sub?`<p class="st-sub">${g.sub}</p>`:''}</div></div>
-        ${g.can?`<p class="st-can sm">${g.can}</p>`:''}${g.lead?`<p class="st-lead">${g.lead}</p>`:''}
-        ${g.blocks.map(stBlock).join('')}
-        ${g.sum?`<p class="st-sum"><b>정리</b>${g.sum}</p>`:''}
-      </section>`).join('');
-    return `<section class="cs-proj st-proj" id="${p.id}">${head}${ov}${flow}${concept}${shots}${pics}${pages}${p.note?`<p class="cs2-src">${p.note}</p>`:''}</section>`;
+    const crl = (p.pics && p.pics.by) || CR_;
+    const pics = p.pics ? `<div class="st-blk"><h5 class="st-bt">${p.pics.cap} <em>${crl} · 누르면 크게 보여요</em></h5><div class="sh-scroll">${stStrip(p.pics.items, p.pics.cap+' ('+crl+')', 176)}</div></div>` : '';
+    const short = t => t.replace(/\s*\(.*?\)\s*$/,'').replace(/^[^,]*,\s*/,'').slice(0,22);
+    const toc = p.pages.length>1 ? `<nav class="sh-toc" aria-label="${p.key} 챕터">${p.pages.map((g,i)=>`<button type="button" data-chap="${p.id}-c${i}"><i>${String(i+1).padStart(2,'0')}</i>${g.toc||short(g.title)}</button>`).join('')}</nav>` : '';
+    const pageArr = p.pages.map((g,i)=>{
+      const stp = p.steps||S.steps, kick = (stp && g.step!=null) ? stp[g.step] : (g.toc||'');
+      let head = g.title;
+      if (kick){ const k=kick.replace(/\s/g,''); for(const sep of [':',' · ']){ const at=g.title.indexOf(sep); if(at>0 && g.title.slice(0,at).replace(/\s/g,'')===k){ head=g.title.slice(at+sep.length).trim(); break; } } }
+      const N=p.pages.length, pad=n=>String(n).padStart(2,'0');
+      return `<section class="st-page sl-page pg" id="${p.id}-c${i}">
+        <header class="pg-hd">
+          <div class="pg-no"><b>%%NO%%</b></div>
+          <div class="pg-tt">
+            ${kick?`<p class="pg-kick">${kick}${g.sub?`<span>${g.sub}</span>`:''}</p>`:(g.sub?`<p class="pg-kick"><span>${g.sub}</span></p>`:'')}
+            <h4 class="pg-h">${head}</h4>
+            ${g.sum?`<p class="pg-sum">${g.sum}</p>`:''}
+            ${g.can?`<p class="pg-can"><i>이 장에서 보여주는 것</i>${g.can}</p>`:''}
+          </div>
+        </header>
+        ${(stp && g.step!=null)?`<ol class="pg-steps">${stp.map((x,j)=>`<li class="${j===g.step?'on':''}${j<g.step?' done':''}">${x}</li>`).join('')}</ol>`:''}
+        ${g.lead?`<p class="pg-lead">${g.lead}</p>`:''}
+        <div class="pg-body">${g.blocks.map(stBlock).join('')}</div>
+      </section>`; });
+    const intro = `<p class="sh-intro"><b>프로젝트</b>${p.intro}</p>`;
+    const head0 = head.replace(intro,'');
+    const hasMid = ov||flow||concept||shots;
+    const slides = [{label:'개요', html: head0 + (hasMid?'':intro) + (p.note?`<p class="cs2-src">${p.note}</p>`:'')}];
+    if (hasMid) slides.push({label: p.duties ? (p.dutyT||'내가 한 일') : '핵심 자료', html: intro+ov+flow+concept+shots});
+    if (pics) slides.push({label:'발행 콘텐츠', html: pics});
+    p.pages.forEach((g,i)=>slides.push({label: g.toc||g.title, html: pageArr[i]}));
+    if (S.wall && p===S.projects[0]) slides.push({label:'콘텐츠 월', html:`<div id="st-wall">${wallHTML()}</div>`});
+    slides.forEach((x,k)=>{ x.html=x.html.replace('%%NO%%', String(k+1).padStart(2,'0')); });
+    return `<section class="cs-proj st-proj" id="${p.id}">${deckHTML(p.id, slides)}</section>`;
+  });
+  if (asList) return secs;
+  return tabs + secs.join('') + (S.wall ? `<div id="st-wall">${wallHTML()}</div>` : '');
+}
+function deckHTML(id, slides){
+  const N=slides.length, pad=n=>String(n).padStart(2,'0');
+  if (N<2) return slides.map(x=>x.html).join('');
+  const lab=x=>x.label.replace(/"/g,'&quot;');
+  return `<div class="sl-deck" data-deck="${id}" data-n="${N}" data-i="0">
+    <div class="sl-top">
+      <p class="sl-now"><b>${pad(1)}</b><span>/ ${pad(N)}</span><em>${slides[0].label}</em></p>
+      <p class="sl-hint"><span class="sl-hint-t">옆으로 밀어서 넘겨 보세요</span>
+        <button type="button" class="sl-arw" data-sl="-1" aria-label="이전 장" disabled>‹</button><button type="button" class="sl-arw" data-sl="1" aria-label="다음 장">›</button></p>
+    </div>
+    <div class="sl-stage" tabindex="0" aria-roledescription="슬라이드">${slides.map((x,i)=>`<div class="sl" data-label="${lab(x)}" aria-label="${i+1} / ${N} · ${lab(x)}">${x.html}</div>`).join('')}</div>
+    <div class="sl-dots" role="tablist">${slides.map((x,i)=>`<button type="button" class="${i?'':'on'}" data-sl-to="${i}" title="${lab(x)}" aria-label="${i+1}. ${lab(x)}"></button>`).join('')}</div>
+  </div>`;
+}
+function slSlides(deck){ return [...deck.querySelectorAll(':scope > .sl-stage > .sl')]; }
+function slIdx(deck){ const st=deck.querySelector(':scope > .sl-stage'), ss=slSlides(deck); let best=0, bd=1e9; ss.forEach((x,k)=>{ const d=Math.abs(x.offsetLeft-st.scrollLeft); if(d<bd){bd=d;best=k;} }); return best; }
+function slFit(deck){ const st=deck.querySelector(':scope > .sl-stage'), ss=slSlides(deck), i=+(deck.dataset.i||0); if(ss[i]) st.style.height=ss[i].offsetHeight+'px'; }
+function slSync(deck){
+  const ss=slSlides(deck), N=ss.length, i=slIdx(deck), pad=n=>String(n).padStart(2,'0');
+  const prev=+(deck.dataset.i||0); deck.dataset.i=i;
+  ss.forEach((x,k)=>{ x.classList.toggle('on',k===i); if(k!==i) x.querySelectorAll('video').forEach(v=>v.pause()); });
+  deck.querySelectorAll('[data-sl-to]').forEach((b,k)=>b.classList.toggle('on',k===i));
+  deck.querySelector('.sl-now').innerHTML=`<b>${pad(i+1)}</b><span>/ ${pad(N)}</span><em>${ss[i].dataset.label}</em>`;
+  const [pv,nx]=deck.querySelectorAll('.sl-arw'); pv.disabled=i===0;
+  const hasNext=!!deck.closest('.pk-pane')?.querySelector(':scope > .pk-next'); nx.disabled = i===N-1 && !hasNext;
+  slFit(deck);
+  if(prev!==i){ const sc=deck.closest('.cs-scroll'); if(sc){ const top=deck.getBoundingClientRect().top - sc.getBoundingClientRect().top; if(top<0) sc.scrollTo({top:sc.scrollTop+top-8, behavior:'smooth'}); } }
+}
+function slGo(deck, i){
+  const ss=slSlides(deck), N=ss.length;
+  if (i>=N){ const nx=deck.closest('.pk-pane')?.querySelector(':scope > .pk-next'); if(nx) nx.click(); return; }
+  i=Math.max(0,Math.min(N-1,i));
+  const st=deck.querySelector(':scope > .sl-stage');
+  deck.dataset.i=i; slFit(deck);
+  st.scrollTo({left:ss[i].offsetLeft, behavior:'smooth'});
+}
+document.addEventListener('click', e=>{
+  const t=e.target.closest('[data-sl-to],[data-sl]'); if(!t) return;
+  const deck=t.closest('.sl-deck'), cur=slIdx(deck);
+  slGo(deck, t.dataset.slTo!=null ? +t.dataset.slTo : cur + +t.dataset.sl);
+});
+document.addEventListener('scroll', e=>{
+  const st=e.target; if(!st.classList || !st.classList.contains('sl-stage')) return;
+  clearTimeout(st._t); st._t=setTimeout(()=>slSync(st.closest('.sl-deck')), 90);
+}, true);
+function slVisible(){ return [...document.querySelectorAll('.sl-deck')].find(d=>d.offsetParent!==null && d.getBoundingClientRect().bottom>80); }
+document.addEventListener('keydown', e=>{
+  if((e.key!=='ArrowRight'&&e.key!=='ArrowLeft') || zoomEl.classList.contains('on') || /INPUT|TEXTAREA/.test(document.activeElement?.tagName||'')) return;
+  const d=slVisible(); if(!d) return;
+  e.stopImmediatePropagation(); e.preventDefault();
+  slGo(d, slIdx(d) + (e.key==='ArrowRight'?1:-1));
+}, true);
+/* 마우스로 끌어서 넘기기 (터치 · 트랙패드는 기본 가로 스크롤) */
+let slD=null;
+document.addEventListener('pointerdown', e=>{
+  if(e.pointerType!=='mouse' || e.button!==0) return;
+  const st=e.target.closest('.sl-stage'); if(!st || e.target.closest('.st-strip,.sh-scroll,.cs-tablewrap,.cs-track,video,a,input')) return;
+  slD={st, x:e.clientX, y:e.clientY, l:st.scrollLeft, moved:false, deck:st.closest('.sl-deck')};
+});
+document.addEventListener('pointermove', e=>{
+  if(!slD) return; const dx=e.clientX-slD.x;
+  if(!slD.moved && Math.abs(dx)>8 && Math.abs(dx)>Math.abs(e.clientY-slD.y)){ slD.moved=true; slD.st.classList.add('drag'); }
+  if(slD.moved){ slD.st.scrollLeft=slD.l-dx; e.preventDefault(); }
+});
+document.addEventListener('pointerup', e=>{
+  if(!slD) return; const d=slD; slD=null;
+  if(!d.moved) return;
+  d.st.classList.remove('drag');
+  const dx=e.clientX-d.x, cur=+(d.deck.dataset.i||0);
+  slGo(d.deck, Math.abs(dx)>60 ? cur+(dx<0?1:-1) : cur);
+  const stop=ev=>{ ev.stopPropagation(); ev.preventDefault(); }; document.addEventListener('click', stop, {capture:true, once:true}); setTimeout(()=>document.removeEventListener('click', stop, true), 50);
+});
+window.addEventListener('resize', ()=>document.querySelectorAll('.sl-deck').forEach(d=>{ const ss=slSlides(d), st=d.querySelector(':scope > .sl-stage'), i=+(d.dataset.i||0); if(ss[i]){ st.scrollLeft=ss[i].offsetLeft; slFit(d);} }));
+document.addEventListener('load', e=>{ if(e.target.tagName==='IMG'){ const d=e.target.closest('.sl-deck'); if(d) slFit(d); } }, true);
+function stFirstPic(p){
+  for (const g of (p.pages||[])) for (const b of (g.blocks||[])){
+    for (const it of (b.items||[])){ if(it.pics&&it.pics[0]) return A_(it.pics[0]); if(it.shot) return A_(it.shot[0]); if(it.poster) return A_(it.poster); }
+    if (b.shot) return A_(b.shot[0]); if (b.pics&&b.pics[0]) return A_(b.pics[0]); if (b.poster) return A_(b.poster);
+    if (b.steps) for (const st of b.steps) if (st[2]) return A_(st[2]);
+  }
+  return '';
+}
+function projItems(c0){
+  const S=STORY[c0.id];
+  if (S) return S.projects.map(p=>({ id:p.id, key:p.key, sub:`${p.spec[0][1]} · ${p.spec[1][1]}`, can:p.can,
+      num: p.big ? [p.big[0]+p.big[1], p.big[2]] : [p.share+'%','기여도'],
+      cover: p.pics ? A_(p.pics.items[0]) : (p.shots ? A_(p.shots[0][0]) : stFirstPic(p)) }));
+  const d=CASES[c0.id]; if(!d) return [];
+  return d.projects.map((p,i)=>{
+    const g = p.imgs ? (Array.isArray(p.imgs[0]) ? p.imgs : p.imgs.flatMap(x=>x.items)) : [];
+    const f = p.kpi ? [p.kpi[0], p.kpi[1]] : ((p.resFacts||p.facts||[])[0] || null);
+    const cov = g.find(x=>!/insight/.test(x[0]));
+    return { id:`pj-${c0.id}-${i}`, key:p.org, sub:`${p.period} · ${p.role}`, can:p.title, num:f, cover: cov ? cov[0] : '' };
+  });
+}
+function pickerCaseHTML(c0){
+  const items=projItems(c0);
+  const secs = STORY[c0.id] ? storyHTML(c0, true) : projHTML(c0, true);
+  const wall = '';
+  if (items.length<2) return secs.join('') + wall;
+  const pick = `<div class="pk-wrap"><p class="pk-h"><b>프로젝트 ${items.length}개</b> · 하나씩 골라서 보세요</p>
+    <nav class="pk" style="--n:${items.length}" aria-label="프로젝트 선택">${items.map((x,i)=>`<button type="button" class="pk-card${i?'':' on'}" data-pk="${x.id}" aria-pressed="${i?'false':'true'}">
+      <span class="pk-img">${x.cover?`<img src="${x.cover}" alt="" loading="lazy">`:''}<i>${String(i+1).padStart(2,'0')}</i></span>
+      <span class="pk-txt"><b>${x.key}</b><small>${x.sub}</small>${x.num?`<strong>${x.num[0]}<em>${x.num[1]}</em></strong>`:''}</span></button>`).join('')}</nav></div>`;
+  const panes = items.map((x,i)=>{
+    const nx=items[i+1];
+    return `<div class="pk-pane${i?'':' on'}" data-pane="${x.id}">${secs[i]}${i===0?wall:''}
+      ${nx?`<button type="button" class="pk-next" data-pk="${nx.id}"><small>다음 프로젝트</small><b>${String(i+2).padStart(2,'0')} · ${nx.key} →</b></button>`:`<button type="button" class="pk-next" data-pk="${items[0].id}"><small>처음 프로젝트로</small><b>01 · ${items[0].key} ↑</b></button>`}</div>`;
   }).join('');
-  return tabs + body + (S.wall ? `<div id="st-wall">${wallHTML()}</div>` : '');
+  return pick + panes;
+}
+document.addEventListener('click', e=>{ const b=e.target.closest('[data-chap]'); if(b) document.getElementById(b.dataset.chap)?.scrollIntoView({block:'start', behavior:'smooth'}); });
+function pkShow(id, noScroll){
+  const pane=document.querySelector(`.pk-pane[data-pane="${id}"]`);
+  if(!pane){ document.getElementById(id)?.scrollIntoView({block:'start'}); return; }
+  document.querySelectorAll('.pk-pane').forEach(x=>x.classList.toggle('on', x===pane));
+  document.querySelectorAll('.pk-card').forEach(x=>{ const on=x.dataset.pk===id; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on); });
+  pane.querySelectorAll('video').forEach(v=>v.pause());
+  if(!noScroll) document.querySelector('.pk-wrap')?.scrollIntoView({block:'start', behavior:'smooth'});
+}
+document.addEventListener('click', e=>{ const b=e.target.closest('[data-pk]'); if(b) pkShow(b.dataset.pk, b.classList.contains('pk-card')); });
+function miniHTML(c0){
+  const items=projItems(c0);
+  return `<ul class="st-mini img">${items.map((x,i)=>`<li><button type="button" data-case="${c0.id}" data-go="${x.id}">
+      ${x.cover?`<img class="mn-img" src="${x.cover}" alt="" loading="lazy">`:`<i>${String(i+1).padStart(2,'0')}</i>`}
+      <div><b>${x.key}</b><span>${x.sub}</span><em>${x.can}</em></div>
+      ${x.num?`<strong>${x.num[0]}<small>${x.num[1]}</small></strong>`:''}</button></li>`).join('')}</ul>
+    ${(STORY[c0.id]&&STORY[c0.id].steps)?`<ol class="st-chips sm">${STORY[c0.id].steps.map(s=>`<li>${s}</li>`).join('')}</ol>`:''}`;
 }
 function storyCardHTML(c0){
   const S=STORY[c0.id];
@@ -2753,7 +3107,7 @@ document.addEventListener('click', e=>{
   const b=e.target.closest('[data-case]'); if(!b) return;
   caseMode = b.dataset.mode||'';
   openCase(+b.dataset.case, b.closest('.all-grid,.counter,.ob-box')!==null || overlay.dataset.all==='1');
-  if (b.dataset.go) requestAnimationFrame(()=>document.getElementById(b.dataset.go)?.scrollIntoView({block:'start'}));
+  if (b.dataset.go) requestAnimationFrame(()=>pkShow(b.dataset.go, true));
 });
 
 /* 앵두전구: 늘어진 전선 + 따뜻한 전구 */
