@@ -505,18 +505,13 @@
 
 
   /* ================= v2 기능: 상단 도구 · 보관함 · 시크릿 · 사운드 · 언어 ================= */
-  html[lang=ja] body{font-family:"Hiragino Sans","Noto Sans JP","M PLUS Rounded 1c",var(--sans)}
   .top{align-items:center}
   .tools{display:flex; gap:6px; flex-wrap:wrap; letter-spacing:0}
   .tool{display:inline-flex; align-items:center; gap:5px; min-height:34px; padding:5px 12px; border-radius:99px; border:1.5px solid var(--line);
         background:rgba(255,255,255,.92); font-family:var(--round); font-weight:800; font-size:12px; color:var(--ink); box-shadow:0 4px 12px rgba(214,110,140,.18)}
   .tool svg{width:15px; height:15px; flex:none}
   .tool.on{background:var(--pink2); color:#fff}
-  .lang{display:inline-flex; border:1.5px solid var(--line); border-radius:99px; overflow:hidden; background:rgba(255,255,255,.92); box-shadow:0 4px 12px rgba(214,110,140,.18)}
-  .lang button{border:0; background:none; min-height:34px; padding:5px 11px; font-family:var(--round); font-weight:800; font-size:12px; color:var(--ink)}
-  .lang button[aria-pressed=true]{background:var(--pink2); color:#fff}
-  #intro .lang{position:absolute; z-index:30; left:16px; top:16px}
-  .tool:focus-visible,.lang button:focus-visible,.slot:focus-visible{outline:2px dashed var(--pink3); outline-offset:3px}
+  .tool:focus-visible,.slot:focus-visible{outline:2px dashed var(--pink3); outline-offset:3px}
 
   .toast{position:fixed; z-index:200; left:50%; bottom:28px; transform:translate(-50%,20px); opacity:0; pointer-events:none;
          background:var(--ink); color:#fff; border-radius:99px; padding:9px 18px; font-size:14px; font-weight:700; transition:.3s}
@@ -547,7 +542,7 @@
   .dex-foot .skip{margin:0}
   .clear{border:0; background:none; font-size:12px; color:var(--muted); text-decoration:underline; text-underline-offset:3px; padding:6px 0}
 
-  /* 남은 캡슐 · ラスト1個 */
+  /* 남은 캡슐 · 마지막 1개 */
   .last1{position:absolute; z-index:7; left:-34px; top:118px; transform:rotate(-12deg) scale(0); transition:transform .45s cubic-bezier(.3,1.7,.5,1);
          background:#fff; border:2px solid var(--line); border-radius:10px; padding:4px 9px; font-family:var(--pop); font-size:13px; color:var(--pink3);
          box-shadow:0 6px 14px rgba(214,110,140,.3)}
@@ -713,7 +708,6 @@
   }
   @media (prefers-reduced-motion: reduce){ .receipt,.overlay .card:not(.holo){animation:none} }
   .sc-grid li{min-width:0} .sc-cap{width:100%; min-width:0} .sc-cap b{overflow-wrap:anywhere}
-  html[lang=ja] .sc-cap b, html[lang=ja] .slot .txt{word-break:normal; line-break:strict}
   @media (max-width:700px){
     .prof{grid-template-columns:104px minmax(0,1fr); gap:14px 14px; align-items:center; padding:18px 16px 20px}
     .prof .pi{display:contents}
@@ -752,7 +746,7 @@
   .pop-head{position:absolute; z-index:3; left:-12px; top:-16px; transform:rotate(-7deg); background:var(--pink2); color:#fff; border:var(--lw) solid var(--line);
             border-radius:8px; padding:4px 12px; font-family:var(--pop); font-size:14px; box-shadow:0 6px 12px rgba(214,110,140,.25)}
 
-  /* 코인 지갑 (がま口) */
+  /* 코인 지갑 */
   .spin-row{display:flex; align-items:center; justify-content:center; gap:16px}
   .purse{position:relative; border:0; background:none; padding:0; width:74px; display:flex; flex-direction:column; align-items:center}
   .pu-frame{position:relative; z-index:2; width:52px; height:10px; border:2px solid #C9A24D; border-bottom:0; border-radius:26px 26px 0 0; background:#F4DC97}
@@ -852,7 +846,7 @@
   .enter-wrap{transition:opacity .6s, transform .6s}
   .enter-wrap.wait{opacity:0; transform:translateY(10px); pointer-events:none}
 
-  /* ================= 組立説明書 (근거 사례) ================= */
+  /* ================= 조립 설명서 (근거 사례) ================= */
   .cs-hero.km-cover{background-color:#fff; background-image:linear-gradient(rgba(166,94,115,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(166,94,115,.07) 1px, transparent 1px);
                     background-size:18px 18px}
   .cs-proj.km{position:relative; gap:18px; background:#FFFEFB; border-style:solid}
@@ -884,7 +878,7 @@
   .km-checks b{color:var(--pink3)}
   @media (max-width:640px){ .km-head{grid-template-columns:auto minmax(0,1fr)} .km-head .km-kpi{grid-column:1 / -1; text-align:left} .km-steps li:not(:last-child)::after{display:none} }
 
-  /* ================= 大人買い BOX (경험 한눈에 보기) ================= */
+  /* ================= 박스째 사기 BOX (경험 한눈에 보기) ================= */
   .ob-wrap{justify-items:center}
   .cs-scroll{overflow-x:hidden}
   .ob-stage.opened .ob-open{display:none}
@@ -952,7 +946,6 @@
   .gate-on svg{width:18px; height:18px}
   .gate-off{border:0; background:none; font-size:12.5px; color:var(--text); text-decoration:underline; text-underline-offset:3px; padding:6px}
   .narr.speaking .narr-k::after{content:" ♪"}
-  #intro .lang{z-index:45}
 
   /* ===== 기계 · 전시함 다듬기 ===== */
   /* 기계: 광택 플라스틱 + 마키 전구 */
@@ -1020,9 +1013,9 @@
   .card-ev .km-no{background:var(--c); color:var(--ink); border:var(--lw) solid var(--line)}
   @media (max-width:640px){ .card-ev .cs-proj{padding:14px} .card-body{padding:18px 16px 4px} }
   /* 한국어 제목용 글꼴 보정 */
-  html:not([lang=ja]) .card-head .en{letter-spacing:.01em}
-  html:not([lang=ja]) .card-head h3{font-size:17px; font-weight:800; letter-spacing:-.01em}
-  html:not([lang=ja]) .jp{letter-spacing:.08em}
+  html .card-head .en{letter-spacing:.01em}
+  html .card-head h3{font-size:17px; font-weight:800; letter-spacing:-.01em}
+  html .jp{letter-spacing:.08em}
 
   /* ===== 보관함 = 프로필·기계 아래 긴 한 줄 선반 ===== */
   .play{grid-template-columns:minmax(0,1fr) !important}
@@ -1057,13 +1050,11 @@
 
   /* ===== 프로필 줄바꿈: 단어 중간 끊김·한두 글자 꼬리 방지 ===== */
   .prof .role,.prof .badges li,.prof .career span{text-wrap:pretty; overflow-wrap:break-word}
-  html:not([lang=ja]) .prof{word-break:keep-all}
-  html[lang=ja] .prof{line-break:strict}
+  html .prof{word-break:keep-all}
   .prof .role{text-wrap:balance}
   .prof .nw,.prof .career b{white-space:nowrap}
   .prof .badges li{max-width:100%}
   .prof .career .seg{display:inline-block; max-width:100%; white-space:normal}
-  html[lang=ja] .prof .role, html[lang=ja] .prof .badges li, html[lang=ja] .prof .career span{word-break:keep-all; word-break:auto-phrase}
   /* 노트북 폭(1120~1320): 사진 줄이고 경력 날짜를 위로 올려 글자 칸 넓히기 */
   @media (min-width:1120px) and (max-width:1320px){
     .prof{grid-template-columns:170px minmax(0,1fr) !important; gap:22px !important; padding:22px 22px !important}
@@ -1210,7 +1201,8 @@
   .cs2-facts{display:grid; grid-template-columns:repeat(var(--n,2),minmax(0,1fr)); gap:6px}
   .cs2-ht{flex:1 1 260px; min-width:0}
   .cs2-facts div{padding:9px 8px; border-radius:10px; background:var(--pink0); text-align:center}
-  .cs2-facts b{display:block; font-family:var(--pop); font-weight:400; font-size:19px; color:var(--ink); line-height:1.2}
+  .cs2-facts b{display:block; font-family:var(--pop); font-weight:400; font-size:19px; color:var(--ink); line-height:1.2; overflow-wrap:anywhere}
+  .cs2-facts.n3{grid-template-columns:repeat(2,minmax(0,1fr))} .cs2-facts.n3 > :first-child{grid-column:1 / -1}
   .cs2-facts span{display:block; margin-top:2px; font-size:11px; color:var(--text); word-break:keep-all}
   .cs2-pts{margin:10px 0 0; padding-left:18px; font-size:13px; line-height:1.6; color:var(--ink); word-break:keep-all}
   .cs2-pts li::marker{color:var(--pink2)}
@@ -1273,6 +1265,46 @@
   .cw-more:hover{background:var(--pink0)}
   @media (max-width:900px){ .cw-grid{column-count:3} }
   @media (max-width:640px){ .cw-wall{padding:16px 14px 14px} .cw-grid{column-count:2; column-gap:8px} .cw-tile{margin-bottom:8px; border-radius:10px} }
+
+  /* ===== 2026-12 UI 보완 ===== */
+  /* 연락처 미입력 시 버튼 숨김 */
+  .no-resume [data-contact="resume"], .no-resume #resumeBtn{display:none !important}
+  .no-mail [data-contact="email"], .no-mail #mailBtn{display:none !important}
+  .no-contact .ct-signs .cta-row, .no-contact .blk-contact, .no-contact .ob-slip .cta-row{display:none !important}
+
+  /* 카드 닫기 버튼 */
+  .ov-x{position:fixed; top:14px; right:14px; z-index:60; width:44px; height:44px; display:grid; place-items:center; padding:0;
+        border:var(--lw) solid var(--line); border-radius:50%; background:#fff; color:var(--ink); font-size:18px; font-weight:800; line-height:1;
+        box-shadow:0 6px 16px rgba(214,110,140,.28); cursor:pointer}
+  .ov-x:hover{background:var(--pink0)}
+  @media (max-width:900px){ .overlay.carded{padding-top:68px} }
+  .ov-x:focus-visible{outline:2px dashed var(--pink3); outline-offset:3px}
+
+  /* 카드 상단 작업물 띠 (원본 비율 그대로, 높이만 맞춤 · 크롭 없음) */
+  .cd-strip{margin:0 0 18px; display:grid; gap:8px}
+  .cd-strip-h{display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap}
+  .cd-strip-h b{font-family:var(--round); font-weight:800; font-size:13.5px; color:var(--ink)}
+  .cd-strip-h em{font-style:normal; font-size:11.5px; color:var(--muted)}
+  .cd-track{display:flex; gap:8px; overflow-x:auto; padding:2px 2px 10px; scroll-snap-type:x proximity; -webkit-overflow-scrolling:touch}
+  .cd-shot{flex:0 0 auto; position:relative; padding:0; border:1.5px solid rgba(166,94,115,.3); border-radius:12px; overflow:hidden; background:var(--pink0);
+           cursor:zoom-in; scroll-snap-align:start; box-shadow:0 4px 12px rgba(0,0,0,.07)}
+  .cd-shot img{display:block; height:168px; width:auto; max-width:none}
+  .cd-shot span{position:absolute; left:6px; top:6px; padding:2px 7px; border-radius:99px; background:rgba(255,255,255,.92); color:var(--ink); font-size:10px; font-weight:800}
+  .cd-more{justify-self:start; border:1.5px solid var(--pink2); background:#fff; color:var(--pink3); font:inherit; font-size:13px; font-weight:800; padding:8px 16px; border-radius:99px; cursor:pointer}
+  .cd-more:hover{background:var(--pink0)}
+  @media (max-width:640px){ .cd-shot img{height:132px} }
+
+  /* 하단 고정 버튼이 본문을 덜 가리게 */
+  .card .card-foot{padding:14px 22px 16px; background:linear-gradient(180deg, rgba(255,255,255,0), #fff 30%)}
+  .card .card-body{padding-bottom:14px}
+  @media (max-width:640px){ .card .card-foot{padding:12px 14px 12px} .card .card-foot .btn{padding:10px 12px; font-size:13px} }
+
+  /* 첫 화면 바로가기 */
+  .hero .hero-cta{margin-top:16px}
+  @media (min-width:1120px){ .hero #goMachine{display:none} }
+
+  /* 캡슐 열기: 열기 전엔 배경(열린 캡슐 그림)을 흐리게 → 열면 선명하게 드러남 */
+  .overlay.capping::after{filter:blur(12px) saturate(.9); --veil:.45}
 </style>
 </head>
 <body>
@@ -1285,15 +1317,15 @@
 
 <!-- ===== INTRO: 가챠샵 입장 → 인재풀 속에서 발견 ===== -->
 <div id="intro" role="dialog" aria-label="가챠샵 인트로">
-  <button class="skip-intro" id="skipIntro" data-i18n="skipIntro">건너뛰기 →</button>
+  <button class="skip-intro" id="skipIntro">건너뛰기 →</button>
 
   <section class="scene door-scene" id="doorScene" style="--img:url(img/shop_front.jpg)">
     <div class="art" id="artDoor">
       <img src="img/shop_front.jpg" alt="벚꽃이 날리는 골목, 핑크 캡슐토이 가게 앞에 선 여학생의 뒷모습">
-      <div class="signboard"><div class="k">TALENT CAPSULE TOYS</div><div class="n" data-i18n="signN">인재 <em>가챠</em> SHOP</div><div class="welcome" data-i18n="welcome">어서 오세요♡</div></div>
+      <div class="signboard"><div class="k">TALENT CAPSULE TOYS</div><div class="n">인재 <em>가챠</em> SHOP</div><div class="welcome">어서 오세요♡</div></div>
     </div>
     <div class="enter-wrap wait" id="enterWrap">
-      <button class="enter" id="enterBtn" data-i18n="enter">가챠샵 입장하기</button>
+      <button class="enter" id="enterBtn">가챠샵 입장하기</button>
       <small>TAP TO ENTER</small>
     </div>
   </section>
@@ -1307,35 +1339,35 @@
       <i class="pt" style="left:84%;top:56%"></i><i class="pt" style="left:94%;top:58%"></i>
       <!-- 가운데 빛나는 기계 = 권채림 가챠 -->
       <button class="me" id="me" aria-label="권채림 가챠 기계">
-        <span class="badge"><svg width="30" height="22"><use href="#crown"/></svg><span data-i18n="ninki">인기 No.1</span></span>
-        <span class="osusume"><b data-i18n="osusume">추천!</b><i></i></span>
+        <span class="badge"><svg width="30" height="22"><use href="#crown"/></svg><span>인기 No.1</span></span>
+        <span class="osusume"><b>추천!</b><i></i></span>
         <span class="nameplate">CHAERIM</span>
         <span class="spark" style="--x:-70%;--y:8%;--d:0s">✦</span><span class="spark" style="--x:150%;--y:30%;--d:.5s">✦</span>
         <span class="spark" style="--x:-40%;--y:72%;--d:1s">✦</span><span class="spark" style="--x:130%;--y:86%;--d:.25s">✦</span>
         <span class="spark" style="--x:40%;--y:-14%;--d:.75s">✦</span>
       </button>
-      <div class="banner"><div class="k">TALENT POOL</div><div class="n" data-i18n="banner">인재 가챠 코너</div></div>
+      <div class="banner"><div class="k">TALENT POOL</div><div class="n">인재 가챠 코너</div></div>
     </div>
     <div class="art closeup" id="closeup" aria-hidden="true"><img src="img/machine_close.jpg" alt=""></div>
     <div class="dim" id="dim"></div>
     <div class="speed" id="speed"></div>
     <div class="dialog">
-      <span class="who" data-i18n="clerk">점원</span>
+      <span class="who">점원</span>
       <div class="line" id="line"></div>
       <span class="next" id="next">▼</span>
-      <div class="cta" id="cta"><button id="goBtn" data-i18n="goBtn">이 가챠 돌리러 가기 →</button></div>
+      <div class="cta" id="cta"><button id="goBtn">이 가챠 돌리러 가기 →</button></div>
     </div>
   </section>
   <div class="gate" id="gate">
     <div class="gate-card">
       <div class="gate-k">TALENT CAPSULE TOYS</div>
-      <b class="gate-t" data-i18n="gateT">인재 <em>가챠</em> SHOP</b>
-      <p data-i18n="gateP">나레이션 음성과 효과음이 함께 나와요.</p>
-      <button class="gate-on" id="gateOn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><span data-i18n="gateOn">소리 켜고 시작하기</span></button>
-      <button class="gate-off" id="gateOff" data-i18n="gateOff">소리 없이 볼게요</button>
+      <b class="gate-t">인재 <em>가챠</em> SHOP</b>
+      <p>나레이션 음성과 효과음이 함께 나와요.</p>
+      <button class="gate-on" id="gateOn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><span>소리 켜고 시작하기</span></button>
+      <button class="gate-off" id="gateOff">소리 없이 볼게요</button>
     </div>
   </div>
-  <div class="narr" id="narr" aria-live="polite"><span class="narr-k" data-i18n="narrK">이야기</span><p class="narr-t" id="narrT"></p></div>
+  <div class="narr" id="narr" aria-live="polite"><span class="narr-k">이야기</span><p class="narr-t" id="narrT"></p></div>
   <div class="flash" id="flash"></div>
 </div>
 
@@ -1343,8 +1375,8 @@
 <div class="wrap">
   <div class="top" role="banner"><span class="top-id"><b>권채림</b><i aria-hidden="true">·</i><em>Japan Beauty Marketer</em></span>
     <div class="tools">
-      <button class="tool main" id="resumeBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span data-i18n="resume">이력서 PDF</span></button>
-      <button class="tool" id="mailBtn" aria-label="이메일 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span data-i18n="email">이메일 복사</span></button>
+      <button class="tool main" id="resumeBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span>이력서 PDF</span></button>
+      <button class="tool" id="mailBtn" aria-label="이메일 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>이메일 복사</span></button>
       <button class="tool" id="sndBtn" aria-pressed="false" aria-label="소리 켜기/끄기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="wave" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><span id="sndTxt">소리 OFF</span></button>
     </div>
   </div>
@@ -1352,8 +1384,8 @@
   <section class="hero">
     <button class="open-sign" id="openSign" aria-label="OPEN">
       <span class="os-str" aria-hidden="true"></span>
-      <span class="os-card"><span class="os-face os-front"><b>OPEN</b><small data-i18n="osFront">영업 중 · 채용 상담 환영</small></span>
-        <span class="os-face os-back"><b>WELCOME</b><small data-i18n="osBack">연락은 계산대에서 →</small></span></span>
+      <span class="os-card"><span class="os-face os-front"><b>OPEN</b><small>영업 중 · 채용 상담 환영</small></span>
+        <span class="os-face os-back"><b>WELCOME</b><small>계산대는 이쪽이에요 →</small></span></span>
     </button>
     <div class="pick pick-min" aria-label="픽업: 별 다섯 개 권채림, 일본 뷰티 마케팅 특화, 채용 기간 한정, 출현율 업">
       <span class="pm-pill" aria-hidden="true">PICK UP <b>★5</b> 출현율 UP</span>
@@ -1362,26 +1394,27 @@
       <div class="pm-sub">일본 뷰티 마케팅 특화<i aria-hidden="true">·</i>채용 기간 한정</div>
     </div>
     <p class="hero-hint"><span aria-hidden="true">↓</span> 가챠를 돌리면 <b>실제 업무 사례</b>가 하나씩 나와요<span class="hh-dot"> · </span><span class="hh-2">5개를 모으면 시크릿 캡슐 오픈</span></p>
+    <div class="hero-cta"><button type="button" class="hc-btn main" id="goMachine">가챠 돌리러 가기 ↓</button><button type="button" class="hc-btn" id="skipTop">가챠 없이 한 번에 보기</button></div>
   </section>
 
   <div class="stage">
   <section class="prof" aria-label="프로필">
-    <span class="pop-head" aria-hidden="true" data-i18n="popHead">점장 추천!</span>
+    <span class="pop-head" aria-hidden="true">점장 추천!</span>
     <figure class="ph">
       <img src="img/profile.jpg" alt="권채림 프로필 사진" width="483" height="511">
-      <span class="tag" data-i18n="profTag">인기 No.1 ✦ 권채림</span>
+      <span class="tag">인기 No.1 ✦ 권채림</span>
     </figure>
     <div class="pi">
-      <div class="who"><h2 class="nm" data-i18n="profName">권채림</h2><span class="en">KWON CHAERIM</span></div>
-      <p class="role" data-i18n="role">일본 소비자와 브랜드를 연결하는 <span class="nw">Japan Beauty Marketer</span></p>
-      <ul class="badges" data-i18n="badges">
+      <div class="who"><h2 class="nm">권채림</h2><span class="en">KWON CHAERIM</span></div>
+      <p class="role">일본 소비자와 브랜드를 연결하는 <span class="nw">Japan Beauty Marketer</span></p>
+      <ul class="badges">
         <li class="k">JLPT N1</li>
         <li>동아대 일본학 · 미디어커뮤니케이션 (2024.08 졸업)</li>
         <li>간사이대 교환학생 2022.09–2023.02</li>
         <li>SNS마케팅실무전문가 2급</li>
         <li>우먼센스 뷰티 공모전 장려상 (2024.08)</li>
       </ul>
-      <ul class="career" data-i18n="career">
+      <ul class="career">
         <li><time>2025.03–08</time><span><b>크리에이팁</b> · 일본 AE · 인플루언서 캠페인 PM · 리서치 및 리포트</span></li>
         <li><time>2025.10–2026.06</time><span><b>블렌디드(오아드)</b> · 일본 뷰티 인플루언서 마케팅 · 시딩</span></li>
         <li><time>2026.06–09</time><span><b>고지식바이오(메라블)</b> · 퍼포먼스 마케팅 · 소재 기획 및 데이터</span></li>
@@ -1393,27 +1426,27 @@
   <section class="play">
     <div class="machine-area">
       <div class="machine" id="machine">
-        <div class="rank"><svg width="22" height="16"><use href="#crown"/></svg><span data-i18n="ninki">인기 No.1</span></div>
+        <div class="rank"><svg width="22" height="16"><use href="#crown"/></svg><span>인기 No.1</span></div>
         <svg class="twk" width="22" height="22" style="left:-26px; top:60px" aria-hidden="true"><use href="#spark"/></svg>
         <svg class="twk b" width="16" height="16" style="right:-22px; top:150px" aria-hidden="true"><use href="#spark"/></svg>
         <div class="m-top">CAPSULE TOYS</div>
-        <div class="last1" aria-hidden="true" data-i18n="last1">마지막 1개!</div>
+        <div class="last1" aria-hidden="true">마지막 1개!</div>
         <div class="m-upper">
           <div class="m-window" id="win" aria-hidden="true"></div>
           <div class="pop" aria-hidden="true">
-            <div class="s" data-i18n="popS">채림의</div>
-            <div class="t" data-i18n="popT">역량 가챠</div>
+            <div class="s">채림의</div>
+            <div class="t">역량 가챠</div>
             <div class="lineup">
               <span style="--bc:var(--c1)"></span><span style="--bc:var(--c2)"></span><span style="--bc:var(--c3)"></span><span style="--bc:var(--c4)"></span><span style="--bc:var(--c5)"></span><span class="sec"></span>
             </div>
-            <div class="pop-foot"><span id="badge">전 5종 + SECRET</span><b data-i18n="zeroYen">0원</b></div>
+            <div class="pop-foot"><span id="badge">전 5종 + SECRET</span><b>0원</b></div>
           </div>
         </div>
         <div class="m-lower">
           <div class="dial"><button class="handle" id="handle" aria-label="레버 돌리기"></button></div>
           <div class="slot-coin" aria-hidden="true"></div>
-          <div class="price-plate" aria-hidden="true"><small data-i18n="once">1회</small><b>100</b><small data-i18n="yen">원</small></div>
-          <div class="coin-tag" aria-hidden="true" data-i18n="coinTag">100원 동전</div>
+          <div class="price-plate" aria-hidden="true"><small>1회</small><b>100</b><small>원</small></div>
+          <div class="coin-tag" aria-hidden="true">100원 동전</div>
           <div class="exit"><div class="drop" id="drop"></div></div>
         </div>
         <div class="m-base"></div>
@@ -1434,11 +1467,11 @@
     <aside class="dex" id="dex">
       <div class="cb-led" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       <div class="dex-top"><h2>my collection</h2><span class="count" id="count">0 / 5</span></div>
-      <div class="sub" data-i18n="dexSub">캡슐 보관함 · 뽑은 캡슐을 누르면 다시 열려요</div>
+      <div class="sub">캡슐 보관함 · 뽑은 캡슐을 누르면 다시 열려요</div>
       <ul class="shelf" id="slots"></ul>
       <div class="dex-foot">
-        <button class="skip" id="skip" data-i18n="skipAll">가챠 건너뛰고 전체 보기</button>
-        <button class="clear" id="clearBtn" data-i18n="clear">기록 지우기</button>
+        <button class="skip" id="skip">가챠 건너뛰고 전체 보기</button>
+        <button class="clear" id="clearBtn">기록 지우기</button>
       </div>
     </aside>
   </section>
@@ -1449,18 +1482,18 @@
       <div class="register">
         <div class="rg-screen" aria-hidden="true"><span>¥0</span><small>THANK YOU</small></div>
         <div class="rg-keys" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <button class="btn main rg-btn" data-case="6" data-mode="receipt" data-i18n="regBtn">계산하기 · 경험 영수증 받기</button>
+        <button class="btn main rg-btn" data-case="6" data-mode="receipt">계산하기 · 경험 영수증 받기</button>
       </div>
       <div class="ct-signs">
         <div class="ct-kicker">REGISTER</div>
-        <h3 data-i18n="ctH">계산은 이쪽이에요</h3>
-        <p data-i18n="ctP">마음에 드는 캡슐이 있었다면, 여기서 연락하거나 이력서를 받아가세요.</p>
-        <div class="cta-row"><button class="btn" data-contact="resume" data-i18n="resume">이력서 PDF</button><button class="btn" data-contact="email" data-i18n="email">이메일 복사</button></div>
+        <h3>계산은 이쪽이에요</h3>
+        <p>마음에 드는 캡슐이 있었다면, 여기서 연락하거나 이력서를 받아가세요.</p>
+        <div class="cta-row"><button class="btn" data-contact="resume">이력서 PDF</button><button class="btn" data-contact="email">이메일 복사</button></div>
       </div>
       <button class="bag" id="bag">
         <span class="bag-caps" id="bagCaps" aria-hidden="true"></span>
-        <span class="bag-body" aria-hidden="true"><span class="bag-handle"></span><b data-i18n="bagName">채림</b><small>CAPSULE TOYS</small></span>
-        <span class="bag-label" data-i18n="bagLabel">담아가기 · PDF 저장</span>
+        <span class="bag-body" aria-hidden="true"><span class="bag-handle"></span><b>채림</b><small>CAPSULE TOYS</small></span>
+        <span class="bag-label">담아가기 · PDF 저장</span>
       </button>
     </div>
     <div class="ct-front" aria-hidden="true"></div>
@@ -1471,7 +1504,7 @@
     <div class="all-grid" id="allGrid"></div>
   </section>
 
-  <footer class="site"><span data-i18n="foot">© 권채림 · Japan Beauty Marketer — 초안(draft)</span> <button id="replayIntro" data-i18n="replay">인트로 다시 보기</button></footer>
+  <footer class="site"><span>© 권채림 · Japan Beauty Marketer</span> <button id="replayIntro">인트로 다시 보기</button></footer>
 </div>
 
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="뽑은 캡슐"></div>
@@ -1530,41 +1563,7 @@ const CAPS = [
 const SECRET = { id:6, secret:true, en:'CORE IDENTITY', name:'일본 소비자와 브랜드를 연결하는 마케터' };
 
 const $ = s => document.querySelector(s);
-const SECRET_JA = { id:6, secret:true, en:'CORE IDENTITY', name:'日本の消費者とブランドをつなぐマーケター' };
-const CAPS_JA = [
-  { name:'インフルエンサーマーケティング',
-    lead:'ブランドに合うクリエイターを見つけ、アサインから投稿・精算まで自分で担います。',
-    stats:[['2,889 → 848','コンタクトしたインフルエンサー → 投稿数（ブレンデッド8か月・3ブランド）'],['88.7%','発送に対する投稿率'],['116名','MUSINSA JAPANクルー運営（コンテンツ355件）']],
-    rep:'ブレンデッド 日本シーディング（OIAD・アスニア・アジク）· MUSINSA JAPANクルーPM',
-    subs:['発掘・選定・製品理解','アサイン・交渉・契約','コンテンツディレクション・チェック','キャンペーンPM・運営構築','関係構築・二次活用','クリエイター視点の理解'],
-    ext:'単価交渉・契約 · 薬機法に関わる表現チェック · 二次活用' },
-  { name:'市場調査・日本向けローカライズ',
-    lead:'日本の消費者の生活文脈から機会を見つけ、季節とチャネルに合わせてローカライズします。',
-    stats:[['JLPT N1','日本学専攻 · 関西大学 交換留学'],['COCODOR','日本市場調査と共同提案（2025.07・チーム）'],['SENNOK','日本コラボ案件のリサーチ・コンタクト・チェック・レポート']],
-    rep:'COCODOR · SENNOK · OIAD',
-    subs:['市場・消費者・競合分析','季節・ローカライズ戦略','ブランド・キャンペーン戦略立案'],
-    ext:'日本向けローカライズ · ターゲットインサイト · 季節と流通' },
-  { name:'コンテンツ企画・SNS運用',
-    lead:'美容アカウントを自ら運営し、製品を消費者の言葉で伝えます。',
-    stats:[['1,379','@chereview_ フォロワー（2026.12.06時点）'],['4,695','LUMMIR共同投稿1件の再生数 · 日本の視聴者71.1%'],['44本','メラブル Meta広告クリエイティブの企画・運用']],
-    rep:'@chereview_ · メラブル広告クリエイティブ',
-    subs:['SNS運用・ブランドコラボ','美容製品理解・コンテンツ企画','ビジュアルディレクション・制作','日本語コピーライティング','広告クリエイティブ・LP企画','教育・その他コンテンツ制作'],
-    ext:'製品別ビジュアル · 日本語コピー · オウンドメディア' },
-  { name:'データ分析・効率改善',
-    lead:'数字から課題を見つけ、次のクリエイティブとキャンペーンにすぐ反映します。',
-    stats:[['CTR 2.2倍','クリエイティブ改善 2.21% → 4.91%'],['CPA −20%','₩58,635 → ₩46,971'],['9.13%','チュソク（秋夕）ビフォーアフター素材の最高CTR']],
-    rep:'MUSINSAクルー月次レポート · メラブル Meta広告',
-    subs:['インフルエンサー分析・レポート','運用型広告クリエイティブ分析','広告チャネル・顧客行動','検索広告・分析ツール'],
-    ext:'広告・媒体・LP検証 · GA / GTM / VWO' },
-  { name:'AI活用・制作ツール開発',
-    lead:'繰り返しの制作作業をひとつの流れにまとめ、ツールにします。',
-    stats:[['Replicast_K','美容画像制作ツールを個人開発'],['3ステップ','人物生成 → 発色再現 → チャネル別出力'],['6種類','用途別の画像サイズで出力']],
-    rep:'Replicast_K 個人開発',
-    subs:['開発背景・機能','制作プロセス・代表事例','広告クリエイティブ制作','人物・発色画像制作'],
-    ext:'繰り返し作業の構造化 · 品質と出力条件の設計' },
-];
-
-/* ---------- 언어 ---------- */
+/* ---------- 문구 ---------- */
 const T = {
   ko:{ spin:'가챠 돌리기', spinSecret:'시크릿 캡슐 돌리기', spinReset:'처음부터 다시 하기', left:n=>`남은 캡슐 ${n}개`, last:'마지막 1개 남았어요!',
        secretReady:'5개 모두 모았어요. 시크릿 캡슐이 나타났어요', complete:'컴플리트! 모든 캡슐을 모았어요', tap:'캡슐을 눌러서 열어보세요',
@@ -1574,37 +1573,13 @@ const T = {
        contactH:'이메일 · 이력서 · 풀 포트폴리오', contactP:'아래 버튼으로 바로 연락하거나 이력서를 받아볼 수 있어요.', got:n=>`${n} 캡슐을 뽑았어요`, core:'핵심 정체성', view:'보기',
        sndOn:'소리 ON', sndOff:'소리 OFF', quote:'브랜드의 요구를 <mark>크리에이터와 소비자의 언어</mark>로 바꾸고, 결과를 다음 캠페인에 반영합니다.',
        contact:'CONTACT', capLabel:'캡슐 열기', cleared:'보관함을 비웠어요',
-       l1:'어서 오세요~ 인재 가챠샵에 오신 걸 환영해요!', l2:'수많은 인재 가챠 중에서…', l3:'앗! 유독 반짝이는 기계를 발견했어요 ✦ 인기 No.1 권채림 가챠!' },
-  ja:{ spin:'ガチャを回す', spinSecret:'シークレットを回す', spinReset:'最初からやり直す', left:n=>`残り${n}個`, last:'ラスト1個!',
-       secretReady:'5種コンプリート! シークレットカプセルが出現しました', complete:'コンプリート! すべてのカプセルを集めました', tap:'カプセルをタップして開けてみてください',
-       rep:'代表的な経験', subs:'詳細スキル', ext:'関連スキル', seeCase:'根拠事例を見る →', again:'もう一回まわす', drawSecret:'シークレットを引く', close:'閉じる',
-       five:'5つのスキル', seeAll6:'経歴をひと目で見る →', resume:'履歴書PDF', email:'メールをコピー', preparing:'準備中です。もうしばらくお待ちください', copied:'メールアドレスをコピーしました',
-       caseTitle:'ちゃりむの 根拠事例', mats:'制作資料', matsPh:'画像準備中', more:'詳しく見る', first:'最初', lastP:'最後', all:'一覧', secretShort:'シークレット',
-       contactH:'メール · 履歴書 · ポートフォリオ', contactP:'下のボタンから直接ご連絡、または履歴書をご覧いただけます。', got:n=>`「${n}」のカプセルが出ました`, core:'コアアイデンティティ', view:'見る',
-       sndOn:'サウンドON', sndOff:'サウンドOFF', quote:'ブランドの要望を<mark>クリエイターと消費者の言葉</mark>に置き換え、結果を次のキャンペーンに活かします。',
-       contact:'CONTACT', capLabel:'カプセルを開ける', cleared:'保管ケースをリセットしました',
-       l1:'いらっしゃいませ! ここは人材ガチャショップです。', l2:'たくさんの人材ガチャの中から…', l3:'あっ! ひときわ輝くマシンを発見 ✦ 人気No.1 クォン・チェリムのガチャ!' }
+       l1:'어서 오세요~ 인재 가챠샵에 오신 걸 환영해요!', l2:'수많은 인재 가챠 중에서…', l3:'앗! 유독 반짝이는 기계를 발견했어요 ✦ 인기 No.1 권채림 가챠!' }
 };
-const STATIC_JA = {
-  skipIntro:'スキップ →', signN:'人材 <em>ガチャ</em> SHOP', enter:'ガチャショップに入る', banner:'人材ガチャコーナー', goBtn:'このガチャを回しにいく →',
-  resume:'履歴書PDF', email:'メールをコピー',
-  heroP:'レバーを回すと<b>クォン・チェリムのスキル</b>がひとつずつ出てきます。<br>5つすべて集めるとシークレットカプセルが開きます。',
-  profTag:'人気 No.1 ✦ クォン・チェリム', profName:'クォン・チェリム', role:'日本の消費者とブランドをつなぐ <span class="nw">Japan Beauty Marketer</span>',
-  badges:'<li class="k">JLPT N1</li><li>東亜大学 日本学・メディアコミュニケーション（2024.08 卒業）</li><li>関西大学 交換留学 2022.09–2023.02</li><li>SNSマーケティング実務専門家 2級</li><li>Woman Sense ビューティーコンテスト 奨励賞（2024.08）</li>',
-  career:'<li><time>2025.03–08</time><span><b>クリエイティップ</b>&nbsp;· 日本部門AE&nbsp;· インフルエンサーキャンペーンPM&nbsp;· リサーチ・レポート</span></li><li><time>2025.10–2026.06</time><span><b>ブレンデッド（OIAD）</b>&nbsp;· 日本ビューティーインフルエンサーマーケティング&nbsp;· シーディング</span></li><li><time>2026.06–09</time><span><b>コジシクバイオ（メラブル）</b>&nbsp;· パフォーマンスマーケティング&nbsp;· クリエイティブ企画・データ</span></li><li><time>PERSONAL</time><span><b>@chereview_&nbsp;· Replicast_K</b>&nbsp;· 個人SNS&nbsp;· ビューティーコンテンツ&nbsp;· AI制作ツール</span></li>',
-  popT:'スキルガチャ', dexSub:'カプセル保管ケース · 出たカプセルをタップするともう一度開けます', skipAll:'ガチャをスキップして全部見る', clear:'記録をリセット',
-  foot:'© クォン・チェリム · Japan Beauty Marketer — 下書き（draft）', replay:'イントロをもう一度見る'
-};
-let lang = 'ko';
-/* 일본어 버전 비활성화(데이터는 보존) — 다시 켜려면 토글 마크업 복원 */
 try { localStorage.removeItem('chaerim-lang'); } catch(e){}
-const t = k => T[lang][k];
-const J = (ko, ja) => lang==='ja' ? ja : ko;
-const loc = c => { if (lang==='ko') return c; if (c.secret) return SECRET_JA; return Object.assign({}, c, CAPS_JA[c.id-1]); };
+const t = k => T.ko[k];
 
 /* 경력 줄은 ' · ' 구분점에서만 줄바꿈 (단어 중간·꼬리 끊김 방지) */
 function segCareer(){
-  if (lang==='ja') return;
   document.querySelectorAll('.prof .career li > span').forEach(sp=>{
     if (sp.querySelector('.seg')) return;
     const parts=[];
@@ -1615,27 +1590,19 @@ function segCareer(){
     sp.innerHTML=parts.map((x,i)=>`<span class="seg">${x}${i<parts.length-1?' ·':''}</span>`).join(' ');
   });
 }
-function applyLang(){
-  document.documentElement.lang = lang;
-  document.querySelectorAll('[data-i18n]').forEach(el=>{
-    if (el.dataset.ko===undefined) el.dataset.ko = el.innerHTML;
-    el.innerHTML = lang==='ja' ? (STATIC_JA[el.dataset.i18n] ?? el.dataset.ko) : el.dataset.ko;
-  });
-  segCareer();
-  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.lang===lang)));
-  sndLabel(); updateDex();
-  if (overlay.classList.contains('on') && overlay.dataset.card){ const id=+overlay.dataset.card; showCard(id===6?SECRET:CAPS[id-1], false, overlay.dataset.browse==='1'); }
-  if ($('#all').classList.contains('on')) renderAll();
-  if (caseEl.classList.contains('on')) renderCase();
+function initText(){
+  segCareer(); sndLabel(); updateDex();
 }
-document.addEventListener('click', e=>{
-  const b=e.target.closest('.lang button'); if(!b || b.dataset.lang===lang) return;
-  lang=b.dataset.lang; try{ localStorage.setItem('chaerim-lang', lang); }catch(e){}
-  applyLang();
-});
 
 /* ---------- 연락처 (확정되면 여기만 채우면 됩니다) ---------- */
 const CONTACT = { email:'', resume:'' };
+/* 값이 비어 있으면 해당 버튼을 숨깁니다 (채우면 자동으로 나타남) */
+document.documentElement.classList.toggle('no-resume', !CONTACT.resume);
+document.documentElement.classList.toggle('no-mail', !CONTACT.email);
+document.documentElement.classList.toggle('no-contact', !CONTACT.resume && !CONTACT.email);
+if (!CONTACT.resume && !CONTACT.email){
+  const cp=document.querySelector('.ct-signs p'); if (cp) cp.textContent='마음에 드는 캡슐이 있었다면, 경험 영수증으로 한눈에 정리해 가세요.';
+}
 const toastEl = document.getElementById('toast'); let toastT;
 function toast(msg){ toastEl.textContent=msg; toastEl.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>toastEl.classList.remove('on'), 2200); }
 function openResume(){ if (CONTACT.resume) window.open(CONTACT.resume, '_blank', 'noopener'); else toast(t('preparing')); }
@@ -1675,30 +1642,22 @@ Object.assign(T.ko, { scTop:'채림의 CAPSULE SHOWCASE', scHint:'캡슐을 누�
            ['2025.12 – 현재','@chereview_','일본어 캡션 뷰티 리뷰 계정','1,379명'],
            ['2026.06 – 09','고지식바이오 (메라블)','퍼포먼스 마케팅 인턴 · Meta 광고 소재 44개','구매 104건'],
            ['2026','Replicast_K','AI 광고 이미지 제작 도구 개인 개발','태그 99개']] });
-Object.assign(T.ja, { scTop:'ちゃりむの CAPSULE SHOWCASE', scHint:'カプセルをタップすると説明書が開きます', fine:'※ 本カプセルの内容は実務経験と検証済みの数値のみで構成しています。',
-  stamp:'検品済', print:'印刷 · PDF保存', issued:'発行', rcTitle:'お買い上げ明細', rcSkill:'スキル', rcQual:'基本スペック',
-  rcQualV:'JLPT N1 · 日本学専攻 · 関西大学 交換留学 · SNSマーケティング実務専門家2級', rcTotalV:'日本の消費者とブランドをつなぐマーケター',
-  rcItems:[['2025.03 – 08','クリエイティップ','日本部門AEインターン · MUSINSA JAPANクルー運営','116名'],
-           ['2025.10 – 2026.06','ブレンデッド','日本インフルエンサーシーディング · コンタクト2,889件','投稿848'],
-           ['2025.12 – 現在','@chereview_','日本語キャプションの美容レビュー','1,379名'],
-           ['2026.06 – 09','コジシクバイオ（メラブル）','パフォーマンスマーケター · Meta広告44本','CTR 2.2倍'],
-           ['2026','Replicast_K','AI広告画像制作ツールを個人開発','6種出力']] });
 
 function receiptHTML(){
   const d=new Date(), ds=`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`;
   return `<div class="rc-stage">
     <div class="rc-printer" aria-hidden="true"><span></span></div>
     <div class="rc-paper"><article class="receipt" aria-label="${t('rcTitle')}">
-      <header class="rc-h"><div class="rc-logo">${J('인재 가챠 SHOP','人材ガチャSHOP')}</div><div class="rc-sub">TALENT CAPSULE TOYS · No.1 ${J('채림','ちゃりむ')}</div>
+      <header class="rc-h"><div class="rc-logo">${'인재 가챠 SHOP'}</div><div class="rc-sub">TALENT CAPSULE TOYS · No.1 ${'채림'}</div>
         <div class="rc-meta"><span>${t('issued')} ${ds}</span><span>REG 001</span></div></header>
       <div class="rc-sec"><div class="rc-sh"><span>${t('rcTitle')}</span><span>5</span></div>
         <ul class="rc-items">${t('rcItems').map(i=>`<li><time>${i[0]}</time><div><b>${i[1]}</b><span>${i[2]}</span></div><em>${i[3]}</em></li>`).join('')}</ul></div>
       <div class="rc-sec"><div class="rc-sh"><span>${t('rcSkill')}</span><span>5 / 5</span></div>
-        <ul class="rc-skills">${CAPS.map(x=>`<li><i style="--bc:${x.color}"></i>${loc(x).name}<span>×1</span></li>`).join('')}</ul></div>
+        <ul class="rc-skills">${CAPS.map(x=>`<li><i style="--bc:${x.color}"></i>${x.name}<span>×1</span></li>`).join('')}</ul></div>
       <div class="rc-sec rc-q"><div class="rc-sh"><span>${t('rcQual')}</span></div><p>${t('rcQualV')}</p></div>
-      <div class="rc-total"><span>${J('합계','合計')}</span><b>${t('rcTotalV')}</b></div>
+      <div class="rc-total"><span>${'합계'}</span><b>${t('rcTotalV')}</b></div>
       <div class="rc-bar" aria-hidden="true"></div><div class="rc-code">KWON-CHAERIM · JP-BEAUTY</div>
-      <p class="rc-thanks">${J('또 들러 주세요','またのご来店をお待ちしております')}</p>
+      <p class="rc-thanks">${'또 들러 주세요'}</p>
     </article></div>
     <div class="rc-actions cta-row"><button class="btn" data-contact="resume">${t('resume')}</button><button class="btn" data-contact="email">${t('email')}</button><button class="btn main" data-print>${t('print')}</button></div>
   </div>`;
@@ -1733,7 +1692,7 @@ const slots=$('#slots');
 [...CAPS, SECRET].forEach(c=>{
   const li=document.createElement('li');
   li.innerHTML=`<button class="slot${c.secret?' secret':''}" data-id="${c.id}" disabled style="--sc:${c.color||'var(--rg1)'}">
-     <span class="no">${c.secret?'SECRET':'No.0'+c.id}</span><span class="mini">?</span><span class="txt">${c.secret?'？':'???'}</span>${c.secret?'<span class="door" aria-hidden="true"><b>鍵</b><small>SECRET</small></span>':''}</button>`;
+     <span class="no">${c.secret?'SECRET':'No.0'+c.id}</span><span class="mini">?</span><span class="txt">${c.secret?'？':'???'}</span>${c.secret?'<span class="door" aria-hidden="true"><b><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></b><small>SECRET</small></span>':''}</button>`;
   slots.appendChild(li);
 });
 slots.addEventListener('click', e=>{
@@ -1750,16 +1709,34 @@ function restore(){
   }catch(e){}
 }
 
+function stripHTML(c){
+  let shots=[], title='', note='', more='';
+  if (c.id===1){
+    shots = CW.slice(0,10).map(x=>[`img/work/${x[0]}.jpg`, `${x[1]} · ${x[2]} (크리에이터 제작)`, x[1]]);
+    title='실제로 발행된 크리에이터 콘텐츠'; note='일본 크리에이터 제작 · 섭외·가이드·검수 담당';
+    more=`콘텐츠 ${CW.length}개 모두 보기 →`;
+  } else {
+    const d=CASES[c.id]; if(!d) return '';
+    d.projects.forEach(p=>{ if(!p.imgs) return; const g=Array.isArray(p.imgs[0])?[{items:p.imgs}]:p.imgs;
+      g.forEach(x=>x.items.forEach(i=>{ if(!/insight/.test(i[0])) shots.push([i[0], i[1], '']); })); });
+    shots=shots.slice(0,8);
+    if (!shots.length) return '';
+    title='작업물 미리보기'; note='누르면 크게 볼 수 있어요'; more='케이스 페이지에서 크게 보기 →';
+  }
+  return `<div class="cd-strip"><div class="cd-strip-h"><b>${title}</b><em>${note}</em></div>
+    <div class="cd-track">${shots.map(x=>`<button type="button" class="cd-shot" data-zoom="${x[0]}" data-cap="${x[1]}"><img src="${x[0]}" alt="${x[1]}" loading="lazy">${x[2]?`<span>${x[2]}</span>`:''}</button>`).join('')}</div>
+    <button type="button" class="cd-more" data-case="${c.id}">${more}</button></div>`;
+}
 function cardHTML(c0, fresh, inList, browse){
-  const c = loc(c0);
+  const c = c0;
   if (c.secret){
     return `<article class="card secret holo"><div class="in">
       <div class="card-head"><div class="meta"><span>SECRET CAPSULE</span><span>✦</span></div>
         <div class="en">${c.en}</div><h3>${c.name}</h3>${fresh?'<span class="new">COMPLETE</span>':''}</div>
       <div class="card-body">
         <p class="quote">${t('quote')}</p>
-        <div class="blk"><h4>${t('five')}</h4><ul class="chips">${CAPS.map(x=>`<li>${loc(x).name}</li>`).join('')}</ul></div>
-        <div class="blk"><h4>${t('contact')}</h4><div class="cta-row">
+        <div class="blk"><h4>${t('five')}</h4><ul class="chips">${CAPS.map(x=>`<li>${x.name}</li>`).join('')}</ul></div>
+        <div class="blk blk-contact"><h4>${t('contact')}</h4><div class="cta-row">
           <button class="btn" data-contact="resume">${t('resume')}</button><button class="btn" data-contact="email">${t('email')}</button></div></div>
       </div>
       <div class="card-foot">
@@ -1768,29 +1745,31 @@ function cardHTML(c0, fresh, inList, browse){
       </div></div></article>`;
   }
   return `<article class="card" style="--c:${c.color}">
-    <div class="card-head"><div class="meta"><span>${J('사용 설명서','取扱説明書')} · No.0${c.id}</span><span>0${c.id} / 05</span></div><span class="stamp" aria-hidden="true">${t('stamp')}</span>
+    <div class="card-head"><div class="meta"><span>${'사용 설명서'} · No.0${c.id}</span><span>0${c.id} / 05</span></div><span class="stamp" aria-hidden="true">${t('stamp')}</span>
       <div class="en">${c.en}</div><h3>${c.name}</h3>${fresh?'<span class="new">NEW</span>':''}</div>
     <div class="card-body">
+      ${stripHTML(c0)}
       <p class="lead">${c.lead}</p>
       <div class="stats">${c.stats.map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>
       <div class="blk"><h4>${t('rep')}</h4><p>${c.rep}</p></div>
       <div class="blk"><h4>${t('subs')}</h4><ul class="chips">${c.subs.map(s=>`<li>${s}</li>`).join('')}</ul></div>
       <div class="blk"><h4>${t('ext')}</h4><p>${c.ext}</p></div>
-      <div class="card-ev"><div class="ev-h"><span>${J('근거 사례','根拠事例')}</span></div>${projHTML(c0)}</div>
+      <div class="card-ev"><div class="ev-h"><span>${'근거 사례'}</span></div>${projHTML(c0)}</div>
       <p class="fine">${t('fine')}</p>
     </div>
     <div class="card-foot">
+      ${inList?'':`<button class="btn" data-case="${c.id}">케이스 페이지 →</button>`}
       ${inList?'':(browse?`<button class="btn main" data-act="close">${t('close')}</button>`:`<button class="btn main" data-act="again">${got.size>=5 && !secretGot ? t('drawSecret') : (got.size>=5 ? t('close') : t('again'))}</button>`)}
     </div></article>`;
 }
 
 function showCard(c, fresh, browse){
-  overlay.innerHTML=cardHTML(c, fresh, false, browse);
+  overlay.innerHTML=`<button type="button" class="ov-x" data-act="close" aria-label="닫기">✕</button>`+cardHTML(c, fresh, false, browse);
   overlay.dataset.card=c.id; overlay.dataset.browse=browse?'1':''; overlay.dataset.all='';
   overlay.classList.add('on','carded');
   overlay.querySelector('.card .card-foot .btn:last-child')?.focus();
 }
-function closeOverlay(){ overlay.classList.remove('on','carded','secret'); overlay.innerHTML=''; delete overlay.dataset.card;
+function closeOverlay(){ overlay.classList.remove('on','carded','secret','capping'); overlay.innerHTML=''; delete overlay.dataset.card;
   if (pendingFly){ const id=pendingFly; pendingFly=null; flyToCase(id); } }
 overlay.addEventListener('click', e=>{
   const arr=e.target.closest('.cs-arr');
@@ -1829,7 +1808,7 @@ async function flyToCase(id){
 function renderCoins(){
   const left=5-got.size, secretCoin = got.size>=5 && !secretGot;
   $('#coins').innerHTML = Array.from({length:5},(_,i)=>`<span class="coin${i>=left?' spent':''}">100</span>`).join('') + `<span class="coin s${secretCoin?'':' spent'}">S</span>`;
-  $('#puLabel').textContent = left>0 ? `100${J('원','円')} × ${left}` : (secretCoin ? 'SECRET × 1' : 'SOLD OUT');
+  $('#puLabel').textContent = left>0 ? `100${'원'} × ${left}` : (secretCoin ? 'SECRET × 1' : 'SOLD OUT');
   const bc=$('#bagCaps'), ids=[...got].concat(secretGot?[6]:[]);
   if (bc.dataset.n!==String(ids.length)){ bc.dataset.n=ids.length;
     bc.innerHTML = ids.map(id=>`<i style="--bc:${id===6?'var(--rg1)':CAPS[id-1].color}"></i>`).join(''); }
@@ -1850,7 +1829,7 @@ function updateDex(fresh){
     s.classList.toggle('got', have); s.disabled=!have;
     s.classList.toggle('fresh', have && id===fresh);
     s.classList.toggle('await', have && id===pendingFly);
-    s.querySelector('.txt').textContent = have ? (id===6 ? t('core') : loc(CAPS[id-1]).name) : (id===6?'？':'???');
+    s.querySelector('.txt').textContent = have ? (id===6 ? t('core') : CAPS[id-1].name) : (id===6?'？':'???');
     s.querySelector('.mini').textContent = have ? '' : '?';
   });
   $('#dex').classList.toggle('unlock', got.size>=5);
@@ -1858,10 +1837,10 @@ function updateDex(fresh){
   renderCoins();
   const left=5-got.size, btn=$('#spin');
   machine.classList.toggle('lastone', left===1);
-  if (left>0){ btn.textContent=t('spin'); $('#hint').textContent = left===1 ? t('last') : t('left')(left); machine.classList.remove('ready-secret'); $('#badge').textContent=J('전 5종 + SECRET','全5種 + SECRET'); }
+  if (left>0){ btn.textContent=t('spin'); $('#hint').textContent = left===1 ? t('last') : t('left')(left); machine.classList.remove('ready-secret'); $('#badge').textContent='전 5종 + SECRET'; }
   else if (!secretGot){
     btn.textContent=t('spinSecret'); $('#hint').textContent=t('secretReady');
-    machine.classList.add('ready-secret'); $('#badge').textContent=J('SECRET 해금','SECRET 解禁'); gold.classList.add('show');
+    machine.classList.add('ready-secret'); $('#badge').textContent='SECRET 해금'; gold.classList.add('show');
   } else { btn.textContent=t('spinReset'); $('#hint').textContent=t('complete'); machine.classList.remove('ready-secret'); gold.classList.remove('show'); }
 }
 
@@ -1906,11 +1885,11 @@ function openCapsule(pick){
        <span class="half t"></span><span class="half b"></span></button>
      <div class="tap">${t('tap')}</div></div>`;
   delete overlay.dataset.card;
-  overlay.classList.remove('carded'); overlay.classList.toggle('secret', !!pick.secret); overlay.classList.add('on');
+  overlay.classList.remove('carded'); overlay.classList.toggle('secret', !!pick.secret); overlay.classList.add('on','capping');
   if (pick.secret) lightsOut(false);
   const cap=overlay.querySelector('.big-cap'); cap.focus();
   cap.addEventListener('click', ()=>{
-    cap.classList.add('open'); overlay.querySelector('.tap').remove();
+    cap.classList.add('open'); overlay.querySelector('.tap').remove(); overlay.classList.remove('capping');
     if (pick.secret){ sfx.secret(); const b=$('#burst'); b.classList.remove('on'); void b.offsetWidth; b.classList.add('on'); } else sfx.open();
     setTimeout(()=>{
       if (pick.secret) secretGot=true; else got.add(pick.id);
@@ -1918,22 +1897,22 @@ function openCapsule(pick){
       $('#drop').classList.remove('in','secret');
       save(); updateDex(pick.id); showCard(pick, true);
       overlay.classList.remove('secret');
-      $('#live').textContent=t('got')(loc(pick).name);
+      $('#live').textContent=t('got')(pick.name);
       busy=false; $('#spin').disabled=false;
-    }, pick.secret?700:500);
+    }, pick.secret?700:1000);
   }, {once:true});
 }
 
 function reset(){
   got.clear(); secretGot=false; pendingFly=null; save();
   win.querySelectorAll('.ball.gone').forEach(b=>b.classList.remove('gone'));
-  gold.classList.remove('show'); machine.classList.remove('ready-secret','lastone'); $('#badge').textContent=J('전 5종 + SECRET','全5種 + SECRET');
+  gold.classList.remove('show'); machine.classList.remove('ready-secret','lastone'); $('#badge').textContent='전 5종 + SECRET';
   updateDex();
 }
 
 function renderAll(){
   $('#allGrid').innerHTML = `<div class="showcase"><div class="sc-top"><span>${t('scTop')}</span></div>
-    <ul class="sc-grid">${[...CAPS, SECRET].map(c=>{ const l=loc(c); return `<li><button class="sc-cap${c.secret?' secret':''}" data-show="${c.id}" style="--bc:${c.color||'var(--rg1)'}">
+    <ul class="sc-grid">${[...CAPS, SECRET].map(c=>{ const l=c; return `<li><button class="sc-cap${c.secret?' secret':''}" data-show="${c.id}" style="--bc:${c.color||'var(--rg1)'}">
       <span class="sc-ball" aria-hidden="true"></span><span class="no">${c.secret?'SECRET':'No.0'+c.id}</span><b>${c.secret?t('core'):l.name}</b></button></li>`; }).join('')}</ul></div>
     <p class="sc-hint">${t('scHint')}</p>
     <button class="btn main sc-rc" data-case="6">${t('seeAll6')}</button>`;
@@ -1947,6 +1926,8 @@ $('#handle').addEventListener('click', spin);
 $('#skip').addEventListener('click', ()=>{
   renderAll(); const all=$('#all'); all.classList.add('on'); all.scrollIntoView({behavior:'smooth'});
 });
+$('#goMachine').addEventListener('click', ()=>machine.scrollIntoView({behavior:'smooth', block:'center'}));
+$('#skipTop').addEventListener('click', ()=>$('#skip').click());
 $('#clearBtn').addEventListener('click', ()=>{ if(busy) return; reset(); toast(t('cleared')); });
 $('#replayIntro').addEventListener('click', ()=>location.reload());
 $('#purse').addEventListener('click', spin);
@@ -1960,25 +1941,11 @@ $('#bag').addEventListener('click', ()=>{
 Object.assign(T.ko,{kmParts:'준비물 · 사용한 도구·채널', kmSteps:'조립 순서', kmDone:'완성 · 결과', kmCheck:'마감 체크 · 핵심 성과', kmNote:'주의', kmProduct:'완성품',
   obIntro:'가챠를 하나씩 돌리는 대신, 한 박스를 통째로 샀어요. 테이프를 뜯어 보세요.', obOpen:'테이프 뜯고 개봉하기', obCount:'전 5종 + 납품서 · 1BOX', obSlip:'핵심 정체성',
   seeAll6:'박스째 사기 · 경험 한눈에 보기 →'});
-Object.assign(T.ja,{kmParts:'部品リスト', kmSteps:'組立手順', kmDone:'完成!', kmCheck:'仕上がりチェック', kmNote:'注意', kmProduct:'完成品',
-  obIntro:'ガチャをひとつずつ回すかわりに、1BOXまるごと大人買いしました。テープをはがしてみてください。', obOpen:'テープをはがして開封する', obCount:'全5種 + 納品書 · 1BOX', obSlip:'コアアイデンティティ',
-  seeAll6:'大人買い · 経歴をまとめて見る →'});
 Object.assign(T.ko,{n1:'벚꽃이 흩날리는 어느 오후, 골목 끝에 작은 가게 하나가 있었어요.',
   n2:'이곳은 \'인재 가챠샵\'이에요.',
   n3:'가게 안에는 수많은 가챠 기계가 줄지어 서 있었어요.',
   n4:'그때, 한 기계만 반짝이기 시작했어요.'});
-Object.assign(T.ja,{n1:'桜が舞うある午後、路地の奥に小さなお店がありました。',
-  n2:'ここは「人材ガチャSHOP」です。',
-  n3:'店内には、たくさんのガチャマシンがずらりと並んでいました。',
-  n4:'そのとき、一台のマシンだけが光りはじめました。'});
 Object.assign(T.ko,{bagToast:'인쇄 창에서 \'PDF로 저장\'을 고르면 담아갈 수 있어요'});
-Object.assign(T.ja,{bagToast:'印刷画面で「PDFに保存」を選ぶとお持ち帰りできます'});
-Object.assign(STATIC_JA,{welcome:'いらっしゃいませ♡', ninki:'人気 No.1', osusume:'おすすめ!', clerk:'店員さん', narrK:'ものがたり',
-  heroJp:'ちゃりむの能力ガチャ', gachaW:'ガチャ', popHead:'店長のおすすめ!', last1:'ラスト1個!', popS:'ちゃりむの', zeroYen:'0円',
-  once:'1回', yen:'円', coinTag:'100円玉', bagName:'ちゃりむ', evH:'根拠事例'});
-Object.assign(STATIC_JA,{gateT:'人材 <em>ガチャ</em> SHOP', gateP:'ナレーション音声と効果音が流れます。', gateOn:'音ありではじめる', gateOff:'音なしで見る'});
-Object.assign(STATIC_JA,{osFront:'営業中 · 採用のご相談歓迎', osBack:'ご連絡はレジへ →', regBtn:'お会計 · 経歴レシートを受け取る',
-  ctH:'お会計はこちら', ctP:'気になるカプセルがあれば、こちらからご連絡・履歴書をどうぞ。', bagLabel:'お持ち帰り · PDF保存'});
 restore();
 
 /* ================= 근거 사례(케이스) 페이지 =================
@@ -2328,123 +2295,6 @@ const CASES = {
 
   6:{ hero:['2025 → 2026','일본 뷰티 마케팅 실무의 흐름'], projects:[] }
 };
-const CASES_JA = {
-  1:{ hero:['2,889 → 848','コンタクトした日本のインフルエンサー → 投稿数（ブレンデッド8か月・本人担当分）'],
-    projects:[
-      { org:'ブレンデッド', role:'日本インフルエンサーシーディング インターン', period:'2025.10 – 2026.06（約8か月）',
-        title:'日本向けビューティーブランド3社のギフティング・有償シーディングをコンタクトから精算まで',
-        summary:'OIAD・アスニア・アジクの日本公式アカウントのシーディングを担当し、候補の発掘、日本語DMでのコンタクト、発送、投稿確認、有償案件の精算までを一貫して運用しました。',
-        tags:['Instagram','X','YouTube','LIPS','@cosme','TikTok','Lemon8'],
-        kpi:['88.7%','発送に対する投稿率'],
-        funnel:[['2,889','コンタクト'],['755','返信（26.1%）'],['728','発送'],['848','投稿']],
-        table:{head:['ブランド','期間','コンタクト','投稿','メモ'], rows:[
-          ['OIAD JP','25.10–11','507','211','有償含む、IG・X・YouTube'],
-          ['アスニア JP','25.12–26.06','1,778','550','発送に対する投稿率 88.9%'],
-          ['アジク JP','26.03–06','604','87','二次利用同意 10名'] ]},
-        points:['アスニア 月間投稿目標 2026年3月 <b>59/40件（148%）</b> — リール誘導を中心に運用','OIAD 有償投稿 <b>45件・¥557,200</b> の交渉・精算','日本語DMテンプレート15種以上（コンタクト・有償交渉・送り状・遅延案内）、配送フォーム715件を整理'],
-        mats:['シーディング投稿のInstagramモックアップ（OIAD リップ）','ブランド別ファネル集計シート（個人情報マスキング）','日本語DMテンプレート例'] },
-      { org:'クリエイティップ', role:'日本部門AE インターン', period:'2025.03 – 2025.08',
-        title:'MUSINSA JAPANクルー（ナノ・マイクロアンバサダー）プログラム運営',
-        summary:'クルーの募集・契約から下書きチェック、投稿スケジュール、インサイト回収、月次レポートまで運営全体を担当し、運営方法を引き継ぎ資料として文書化しました。',
-        tags:['Instagram','LINE','Google Form','スプレッドシート'],
-        kpi:['93.2%','クルー契約継続率（73名中68名）'],
-        facts:[['116名','運営クルー'],['355件','投稿コンテンツ'],['711万','累計インプレッション'],['97名','自ら発掘（候補163名中）']],
-        points:['5月のコンテンツ <b>114件（+107%）</b>、6月のインプレッション <b>+10.1%</b>','離脱の課題 → LINE公式アカウント開設・特典型イベントで対応','累計ER 3.43%（インプレッション基準）'],
-        process:{title:'8ステップの運営プロセス', steps:['リストアップ（重複チェック関数）','日本語DMでのコンタクト・契約（リマインドは最大2回）','ガイドライン翻訳・ブランドリスト配布','プロモコード・スケジュール設定','下書きチェック（キャプション翻訳、チェックログ約367件）','投稿（18時、1日最大5名）','インサイト回収（3日後、3シートでクロスチェック）','月次レポート']},
-        mats:['日本語クルー募集バナー','MUSINSAクルー Instagramモックアップ（クリエイターの顔はマスキング）','月次クルーレポート表紙'] } ]},
-
-  2:{ hero:['JLPT N1','日本学専攻 · 関西大学 交換留学'],
-    projects:[
-      { org:'クリエイティップ', role:'日本部門AE インターン · チーム作業', period:'2025.07',
-        title:'COCODOR 日本デジタルマーケティング提案',
-        summary:'日本進出ブランドのために市場調査を行い、インフルエンサーを3ティアに分けて予算まで設計した提案書をチームで作成しました。',
-        tags:['市場調査','インフルエンサー3ティア','予算設計'],
-        kpi:['3ティア','インフルエンサー構成の設計'],
-        points:['市場・消費者・競合の調査','ティアごとの役割と予算配分を設計'],
-        mats:['COCODOR 提案書の主要ページ'] },
-      { org:'クリエイティップ', role:'日本部門AE インターン', period:'2025',
-        title:'SENNOK Qoo10メガ割 成果レポート',
-        summary:'日本最大級のセール（メガ割）期間のコラボで、リサーチ・コンタクト・チェックを担当し、結果をレポートにまとめました。',
-        tags:['Qoo10','メガ割','レポート'],
-        kpi:['メガ割','シーズンイベント連動'],
-        points:['リサーチ → コンタクト → チェック → レポートの全工程に参加'],
-        mats:['SENNOK 成果レポートページ'] },
-      { org:'共通', role:'日本のプラットフォーム理解', period:'実務全般',
-        title:'日本の消費者が実際に使うチャネルで仕事をしてきました',
-        summary:'Instagramだけでなく、日本で美容の購買に影響するレビュー・コマースチャネルの投稿方法とシーズンの流れを実務で扱いました。',
-        tags:['@cosme','LIPS','Lemon8','Qoo10','X','LINE'],
-        mats:[] } ]},
-
-  3:{ hero:['4,695','LUMMIR共同投稿1件の再生数 · 日本の視聴者71.1%（投稿1件基準）'],
-    projects:[
-      { org:'個人アカウント', role:'@chereview_ 運営', period:'2025.12 – 現在',
-        title:'日本語キャプションの美容レビューアカウント',
-        summary:'韓国コスメを日本語キャプションでレビューしています。ブランドの日本公式アカウントと共同投稿を行い、タイアップ時は広告表記を守りました。',
-        tags:['Instagramリール','日本語コピー','ブランドコラボ'],
-        kpi:['1,379','フォロワー（2026.12.06時点）'],
-        facts:[['77','投稿'],['6社','コラボブランド'],['92.2%','LUMMIR共同投稿の非フォロワー比率'],['30本+','リール']],
-        points:['LUMMIR チーク共同投稿：フォロワー数の<b>3.4倍</b>の再生、国別1位は日本（投稿1件基準）','インサイトを確認した投稿8件すべてで25–34歳女性が最多','シーディングを受ける側も経験し、クリエイター目線でコンタクト文・ガイドラインを見直し'],
-        mats:['LUMMIR共同投稿のインサイト','プロフィール画面','SKIN1004投稿のインサイト'] },
-      { org:'コジシクバイオ（メラブル）', role:'パフォーマンスマーケター', period:'2026.06 – 2026.09',
-        title:'Meta広告クリエイティブの企画・制作',
-        summary:'動画・画像の広告クリエイティブを企画・制作しました。広告名に担当者として名前が入ったクリエイティブ44本を運用しました。',
-        tags:['Meta広告','9:16動画','カルーセル','ビフォーアフター'],
-        kpi:['44本','企画・運用した広告クリエイティブ'],
-        points:['動画構成：ランキングのフック → 海外で品切れ → メカニズム → 数値 → レビュー → CTA','アイクリーム10枚カルーセル（悩み・メカニズム・価格比較・1+1）','チュソク（秋夕）ビフォーアフター画像・GIF素材'],
-        mats:['チュソク ビフォーアフター素材','カルーセル素材','動画素材の構成'] } ]},
-
-  4:{ hero:['CTR 2.2倍','クリエイティブ改善 2.21% → 4.91%'],
-    projects:[
-      { org:'コジシクバイオ（メラブル）', role:'パフォーマンスマーケター', period:'2026.06 – 2026.09',
-        title:'Meta広告クリエイティブのA/Bテストとバージョン改善',
-        summary:'成果が低いポイントを見つけてクリエイティブを改善し、訴求ごとにテストして次の素材に反映しました。',
-        tags:['Meta広告マネージャ','A/Bテスト','CBO'],
-        kpi:['CPA −20%','₩58,635 → ₩46,971'],
-        table:{head:['指標','V0904','V0907','変化'], rows:[
-          ['CTR','2.21%','4.91%','2.2倍'],
-          ['CPC','₩2,568','₩1,021','−60%'],
-          ['CPA','₩58,635','₩46,971','−20%'] ]},
-        note:'V0907はCBOの「勝ちクリエイティブ」セットで運用しました。',
-        points:['チュソク ビフォーアフター4種のうち最高 <b>CTR 9.13% · CPC ₩133</b>','キーワード訴求11種をテスト：購入は<b>効果（アフター）訴求</b>でのみ発生（少額サンプル）','本人制作で「圧倒的1位」の素材5本：購入104件'],
-        mats:['広告マネージャの成果キャプチャ（同僚の名前はマスキング）','チュソク ビフォーアフター · キーワードテスト結果'] },
-      { org:'個人プロジェクト', role:'データ収集・整理', period:'2026.12',
-        title:'日本の美容インフルエンサーDB構築',
-        summary:'シーディング実務のデータを整理して重複を除き、ティアを定義した上で、スクレイピングでアクティブなアカウントを検証しました。',
-        tags:['Apify','スプレッドシート','データ検証'],
-        kpi:['8,135名','重複除去後のDB'],
-        facts:[['8,186','元データ'],['1,808名','アクティブ検証（1万+）'],['1,619名','アクティブ確認']],
-        mats:['DB構造・ティア定義'] },
-      { org:'クリエイティップ · 研修', role:'レポート · Web分析', period:'2024 – 2025',
-        title:'月次クルーレポートとLP実験',
-        summary:'MUSINSAクルーの月次レポート（インプレッション対ER、急上昇クルー、Topブランド、Learning Point）を作成し、研修プロジェクトではLPのA/Bテストを行いました。',
-        tags:['GA4','GTM','VWO','NAVER検索広告'],
-        kpi:['19%↓','LP離脱率（研修プロジェクト）'],
-        points:['平均セッション 16秒 → 46秒（代替LP）','NAVER検索広告のキーワード95個を単独で運用'],
-        mats:['月次クルーレポートのページ'] } ]},
-
-  5:{ hero:['Replicast_K','美容広告の画像制作ツール · 個人開発'],
-    projects:[
-      { org:'個人開発', role:'企画 · 開発', period:'2026',
-        title:'人物生成からチャネル別出力までワンストップで',
-        summary:'広告素材を作るたびに繰り返していた人物カットの生成、製品の発色合わせ、サイズ別の出力をひとつの流れにまとめました。',
-        tags:['AI画像','自動化','広告クリエイティブ'],
-        kpi:['6種類','チャネル別の画像サイズで出力'],
-        steps:['人物生成','発色再現','チャネル別出力'],
-        points:['広告素材にそのまま使えることを基準に、品質と出力条件を設計'],
-        mats:['ツール画面','成果物の例'] } ]},
-
-  6:{ hero:['2025 → 2026','日本ビューティーマーケティング実務の歩み'],
-    projects:[
-      { org:'TIMELINE', role:'日本ビューティーマーケティングの経験', period:'2025 – 2026',
-        title:'一本の線でつながる経験',
-        summary:'3社での実務、個人アカウント、自作ツールのすべてが「日本の消費者とブランドをつなぐ仕事」につながっています。',
-        timeline:[['2025.03 – 08','クリエイティップ · 日本部門AE インターン','MUSINSA JAPANクルー116名を運営'],
-                  ['2025.10 – 2026.06','ブレンデッド · 日本インフルエンサーシーディング インターン','コンタクト2,889 → 投稿848'],
-                  ['2025.12 – 現在','@chereview_ 運営','日本語キャプションの美容レビュー'],
-                  ['2026.06 – 09','コジシクバイオ · パフォーマンスマーケター','CTR 2.2倍 · CPA −20%'],
-                  ['2026','Replicast_K 開発','AI広告画像制作ツール']],
-        mats:[] } ]}
-};
 
 const caseEl = document.createElement('div');
 caseEl.className='case'; caseEl.id='case'; caseEl.setAttribute('role','dialog'); caseEl.setAttribute('aria-modal','true');
@@ -2458,13 +2308,13 @@ function boxHTML(){
       <div class="ob-inside">
         ${t('rcItems').map((x,j)=>`<button class="ob-cell" data-case="${map[j]}" style="--bc:${cols[j]}; --d:${(.25+j*.12).toFixed(2)}s">
           <span class="ob-cap" aria-hidden="true"></span><time>${x[0]}</time><b>${x[1]}</b><span class="ob-desc">${x[2]}</span><em>${x[3]}</em></button>`).join('')}
-        <div class="ob-slip" style="--d:.95s"><div class="ob-slip-k">${J('납품서','納品書')} · ${t('obSlip')}</div><b>${t('rcTotalV')}</b><p>${t('rcQualV')}</p>
+        <div class="ob-slip" style="--d:.95s"><div class="ob-slip-k">${'납품서'} · ${t('obSlip')}</div><b>${t('rcTotalV')}</b><p>${t('rcQualV')}</p>
           <div class="cta-row"><button class="btn" data-contact="resume">${t('resume')}</button><button class="btn" data-contact="email">${t('email')}</button></div></div>
       </div>
       <button class="ob-lid" data-obopen aria-label="${t('obOpen')}">
         <span class="ob-flap l"></span><span class="ob-flap r"></span><span class="ob-tape"></span>
-        <span class="ob-label"><small>TALENT CAPSULE TOYS</small><b>${J('채림 경력 캡슐','ちゃりむ 経歴カプセル')}</b><span>${t('obCount')}</span><i>${J('박스째!','大人買い')}</i></span>
-        <span class="ob-mark">${J('취급 주의','取扱注意')} · FRAGILE</span><span class="ob-arrow">↑↑ ${J('이쪽이 위','この面を上に')}</span>
+        <span class="ob-label"><small>TALENT CAPSULE TOYS</small><b>${'채림 경력 캡슐'}</b><span>${t('obCount')}</span><i>${'박스째!'}</i></span>
+        <span class="ob-mark">${'취급 주의'} · FRAGILE</span><span class="ob-arrow">↑↑ ${'이쪽이 위'}</span>
       </button>
     </div>
     <button class="btn main ob-open" data-obopen>${t('obOpen')}</button>
@@ -2479,7 +2329,7 @@ document.addEventListener('click', e=>{
 });
 
 function caseHTML(c0){
-  const c=loc(c0), d=(lang==='ja'?CASES_JA:CASES)[c0.id], color=c0.secret?'var(--rg2)':c0.color;
+  const c=c0, d=CASES[c0.id], color=c0.secret?'var(--rg2)':c0.color;
   const head = `<header class="cs-hero km-cover" style="--c:${color}">
       <span class="cs-sticker" aria-hidden="true">${c.secret?'SECRET':'No.0'+c.id}<small>CAPSULE</small></span>
       <div class="cs-kicker"><span class="dot"></span>CASE STUDY · ${c.secret?'SECRET CAPSULE':'CAPSULE No.0'+c.id} · ${c.en}</div>
@@ -2491,7 +2341,7 @@ function caseHTML(c0){
       ${c.stats?`<div class="cs-stats">${c.stats.filter(s=>s[0]!==d.hero[0]).map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>`:''}
     </header>`;
   const projects = projHTML(c0);
-  if (c0.id===6) return `<div class="cs-top"><span>${caseMode==='receipt'?t('caseTitle'):J('박스째 사기 BOX','大人買い BOX')}</span><button class="cs-x" data-cs="close" aria-label="${t('close')}">✕</button></div>
+  if (c0.id===6) return `<div class="cs-top"><span>${caseMode==='receipt'?t('caseTitle'):'박스째 사기 BOX'}</span><button class="cs-x" data-cs="close" aria-label="${t('close')}">✕</button></div>
     <div class="cs-scroll"><div class="cs-wrap ${caseMode==='receipt'?'rc-wrap':'ob-wrap'}">${caseMode==='receipt'?receiptHTML():boxHTML()}</div></div>`;
   const contact = c.secret?`<section class="cs-proj"><div class="cs-no">CONTACT</div><h3>${t('contactH')}</h3><p>${t('contactP')}</p>
       <div class="cta-row"><button class="btn" data-contact="resume">${t('resume')}</button><button class="btn" data-contact="email">${t('email')}</button></div></section>`:'';
@@ -2516,29 +2366,29 @@ function vizHTML(v,hn){
   return `<div class="km-blk vz">${h}${body}${foot}</div>`;
 }
 const CW=[
-  ['cwf_oiad_selfie','OIAD','착용 셀피 · 피드','着用セルフィー・フィード'],['cwf_usnear_reel3','USNEAR','릴스 · 시즌 고민 소구','リール・季節の悩み訴求'],['cw_oiad_04','OIAD','박리 전후 발색','剥離前後の発色'],
-  ['cwf_oiad_reel','OIAD','릴스 · 제품 소개','リール・製品紹介'],['cwf_oiad_store1','OIAD','매장 진열 컷','店頭ディスプレイ'],['cw_usnear_01','USNEAR','제품 연출','製品演出'],
-  ['cwf_oiad_hold','OIAD','제품 들고 착용 컷','製品を持った着用カット'],['cwf_oiad_yt2','OIAD','유튜브 · 컬러 리뷰','YouTube・カラーレビュー'],['cwf_usnear_reel1','USNEAR','릴스 · 세럼 사용','リール・セラム使用'],
-  ['cw_oiad_06','OIAD','썸네일 카피형','サムネイルコピー型'],['cwf_oiad_close','OIAD','립 착용 무드 컷','リップ着用ムードカット'],['cw_usnear_03','USNEAR','정보형 커버','情報型カバー'],
-  ['cwf_oiad_mood','OIAD','무드 컷 · 피드','ムードカット・フィード'],['cwf_usnear_reel4','USNEAR','릴스 · 루틴 소개','リール・ルーティン紹介'],['cw_oiad_02','OIAD','팔 발색','腕の発色'],
-  ['cwf_oiad_yt1','OIAD','유튜브 · 리뷰','YouTube・レビュー'],['cw_oiad_13','OIAD','오프라인 입점 소식','店頭発売のお知らせ'],['cwf_usnear_reel2','USNEAR','릴스 · 제품 소개','リール・製品紹介'],
-  ['cwf_oiad_collage','OIAD','착용 무드 콜라주','着用ムードコラージュ'],['cw_oiad_01','OIAD','패키지 연출','パッケージ演出'],['cw_usnear_06','USNEAR','릴스 · 제형','リール・テクスチャー'],
-  ['cwf_oiad_store2','OIAD','매장 진열 컷','店頭ディスプレイ'],['cw_oiad_05','OIAD','제품 소개 카드','製品紹介カード'],['cw_usnear_02','USNEAR','제형 클로즈업','テクスチャーのクローズアップ'],
-  ['cwf_oiad_yt3','OIAD','유튜브 · 발색 비교','YouTube・発色比較'],['cw_oiad_07','OIAD','컬러 비교 카드','カラー比較カード'],['cw_usnear_05','USNEAR','제품 특징 카드','製品特徴カード'],
-  ['cw_oiad_03','OIAD','립 착용 전후','リップ塗布前後'],['cw_usnear_07','USNEAR','릴스 · 제품 소개','リール・製品紹介'],['cw_oiad_10','OIAD','사용법 카드','使い方カード'],
-  ['cw_oiad_11','OIAD','발색 과정','発色プロセス'],['cw_usnear_04','USNEAR','성분 설명 카드','成分紹介カード'],['cw_oiad_12','OIAD','컬러별 추천','カラー別おすすめ'],
-  ['cw_oiad_09','OIAD','제품 라인업','製品ラインナップ'],['cw_usnear_08','USNEAR','릴스 · 세럼 텍스처','リール・セラムのテクスチャー'],['cw_oiad_08','OIAD','립 착용 비교','リップ比較'] ];
+  ['cwf_oiad_selfie','OIAD','착용 셀피 · 피드'],['cwf_usnear_reel3','USNEAR','릴스 · 시즌 고민 소구'],['cw_oiad_04','OIAD','박리 전후 발색'],
+  ['cwf_oiad_reel','OIAD','릴스 · 제품 소개'],['cwf_oiad_store1','OIAD','매장 진열 컷'],['cw_usnear_01','USNEAR','제품 연출'],
+  ['cwf_oiad_hold','OIAD','제품 들고 착용 컷'],['cwf_oiad_yt2','OIAD','유튜브 · 컬러 리뷰'],['cwf_usnear_reel1','USNEAR','릴스 · 세럼 사용'],
+  ['cw_oiad_06','OIAD','썸네일 카피형'],['cwf_oiad_close','OIAD','립 착용 무드 컷'],['cw_usnear_03','USNEAR','정보형 커버'],
+  ['cwf_oiad_mood','OIAD','무드 컷 · 피드'],['cwf_usnear_reel4','USNEAR','릴스 · 루틴 소개'],['cw_oiad_02','OIAD','팔 발색'],
+  ['cwf_oiad_yt1','OIAD','유튜브 · 리뷰'],['cw_oiad_13','OIAD','오프라인 입점 소식'],['cwf_usnear_reel2','USNEAR','릴스 · 제품 소개'],
+  ['cwf_oiad_collage','OIAD','착용 무드 콜라주'],['cw_oiad_01','OIAD','패키지 연출'],['cw_usnear_06','USNEAR','릴스 · 제형'],
+  ['cwf_oiad_store2','OIAD','매장 진열 컷'],['cw_oiad_05','OIAD','제품 소개 카드'],['cw_usnear_02','USNEAR','제형 클로즈업'],
+  ['cwf_oiad_yt3','OIAD','유튜브 · 발색 비교'],['cw_oiad_07','OIAD','컬러 비교 카드'],['cw_usnear_05','USNEAR','제품 특징 카드'],
+  ['cw_oiad_03','OIAD','립 착용 전후'],['cw_usnear_07','USNEAR','릴스 · 제품 소개'],['cw_oiad_10','OIAD','사용법 카드'],
+  ['cw_oiad_11','OIAD','발색 과정'],['cw_usnear_04','USNEAR','성분 설명 카드'],['cw_oiad_12','OIAD','컬러별 추천'],
+  ['cw_oiad_09','OIAD','제품 라인업'],['cw_usnear_08','USNEAR','릴스 · 세럼 텍스처'],['cw_oiad_08','OIAD','립 착용 비교'] ];
 function wallHTML(){
-  const ja=lang==='ja', SHOW=16;
-  const tile=(x,i)=>{ const cap=`${x[1]} · ${ja?x[3]:x[2]}${ja?'（クリエイター制作）':' (크리에이터 제작)'}`;
+  const SHOW=16;
+  const tile=(x,i)=>{ const cap=`${x[1]} · ${x[2]} (크리에이터 제작)`;
     return `<button type="button" class="cw-tile${i>=SHOW?' cw-extra':''}" data-zoom="img/work/${x[0]}.jpg" data-cap="${cap}"><img src="img/work/${x[0]}.jpg" alt="${cap}" loading="lazy"><span class="cw-chip">${x[1]}</span></button>`; };
   return `<section class="cw-wall">
     <div class="cw-head"><span class="cw-kick">REAL CONTENTS</span>
-      <h3>${ja?'実際に投稿されたクリエイターコンテンツ':'실제로 발행된 크리에이터 콘텐츠'}</h3>
-      <p>${ja?'OIAD・USNEAR のシーディングでキャスティング・ガイド・検収を担当し、日本のクリエイターが制作・投稿したコンテンツです。':'OIAD · USNEAR 시딩에서 섭외 · 가이드 · 검수를 맡아, 일본 크리에이터가 제작 · 게시한 콘텐츠입니다.'}</p></div>
+      <h3>실제로 발행된 크리에이터 콘텐츠</h3>
+      <p>OIAD · USNEAR 시딩에서 섭외 · 가이드 · 검수를 맡아, 일본 크리에이터가 제작 · 게시한 콘텐츠입니다.</p></div>
     <div class="cw-grid">${CW.map(tile).join('')}</div>
-    <div class="cw-foot"><button type="button" class="cw-more" data-cw="more">${ja?`コンテンツをもっと見る (+${CW.length-SHOW})`:`콘텐츠 ${CW.length-SHOW}개 더 보기`}</button>
-      <span>${ja?'フィード・リール・YouTube・店頭まで':'피드 · 릴스 · 유튜브 · 매장까지'}</span></div>
+    <div class="cw-foot"><button type="button" class="cw-more" data-cw="more">콘텐츠 ${CW.length-SHOW}개 더 보기</button>
+      <span>피드 · 릴스 · 유튜브 · 매장까지</span></div>
   </section>`;
 }
 document.addEventListener('click', e=>{ const b=e.target.closest('[data-cw="more"]'); if(!b) return; b.closest('.cw-wall').classList.add('open'); b.remove(); });
@@ -2548,7 +2398,7 @@ function galHTML(imgs){
   return `<div class="cs2-gal">${groups.map(g=>`${g.t?`<h5 class="cs2-gal-t">${g.t}${g.d?` <em>${g.d}</em>`:''}</h5>`:''}<div class="cs2-gal-row" style="--c:${Math.min(g.items.length,g.c||3)}" data-n="${g.items.length}">${g.items.map(shot).join('')}</div>`).join('')}<p class="cs2-gal-hint">이미지를 누르면 크게 볼 수 있어요</p></div>`;
 }
 function projHTML(c0){
-  const d=(lang==='ja'?CASES_JA:CASES)[c0.id];
+  const d=CASES[c0.id];
   const L='ABCDEFG', BADGE={'직접':'me','공동':'team','팀 집계':'team','제외':'off'};
   return d.projects.map((p,i)=>{
     const steps = p.process ? p.process.steps : (p.steps || null);
@@ -2579,7 +2429,7 @@ function projHTML(c0){
         <div class="cs2-cell"><h4>내 역할</h4>${p.scope?`<ul class="cs2-scope">${p.scope.map(x=>`<li><b class="bd-${BADGE[x[0]]||'me'}">${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ul>`:`<p>${p.role}</p>`}</div>
         <div class="cs2-cell"><h4>실행${p.process&&p.process.title?` <em>${p.process.title}</em>`:''}</h4>${steps?`<ol class="cs2-steps">${steps.map(x=>Array.isArray(x)?`<li><b>${x[0]}</b><span>${x[1]}</span></li>`:`<li><b>${x}</b></li>`).join('')}</ol>`:`<p>${p.summary}</p>`}</div>
         <div class="cs2-cell cs2-res"><h4>결과</h4>
-          ${resFacts?`<div class="cs2-facts" style="--n:${resFacts.length===3?3:2}">${resFacts.map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('')}</div>`:''}
+          ${resFacts?`<div class="cs2-facts${resFacts.length===3?' n3':''}">${resFacts.map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('')}</div>`:''}
           ${resPts.length?`<ul class="cs2-pts">${resPts.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div>
       </div>
       ${(p.src||p.note)?`<p class="cs2-src">${p.src?`<b>근거</b>${p.src}`:''}${p.src&&p.note?' · ':''}${p.note||''}</p>`:''}
@@ -2589,9 +2439,9 @@ function projHTML(c0){
 function navHTML(){
   const c=caseList[caseIdx], prev=caseList[caseIdx-1], next=caseList[caseIdx+1];
   return `<nav class="cs-nav">
-    <button data-cs="prev" ${prev?'':'disabled'}>← ${prev?(prev.secret?t('secretShort'):loc(prev).name):t('first')}</button>
+    <button data-cs="prev" ${prev?'':'disabled'}>← ${prev?(prev.secret?t('secretShort'):prev.name):t('first')}</button>
     <div class="cs-pos"><span class="mini" style="--sc:${c.secret?'var(--rg2)':c.color}"></span>${caseIdx+1} / ${caseList.length}</div>
-    <button data-cs="next" ${next?'':'disabled'}>${next?(next.secret?t('secretShort'):loc(next).name):t('lastP')} →</button>
+    <button data-cs="next" ${next?'':'disabled'}>${next?(next.secret?t('secretShort'):next.name):t('lastP')} →</button>
     <button class="cs-all" data-cs="all">${t('all')}</button></nav>`;
 }
 function renderCase(){
@@ -2666,15 +2516,15 @@ function drawLights(){
   });
 }
 drawLights(); addEventListener('resize', drawLights);
-applyLang();
+initText();
 
 /* ================= 나레이션 음성 (브라우저 내장 음성 합성) ================= */
 const VO = {
   on:false, voices:[],
   load(){ try{ this.voices = speechSynthesis.getVoices(); }catch(e){} },
   pick(){
-    const want = lang==='ja' ? 'ja' : 'ko';
-    const pref = want==='ja' ? [/Nanami/i,/Google 日本語/i,/Kyoko|恭子/i,/O-?ren/i,/Haruka|Ayumi/i] : [/SunHi/i,/Google 한국/i,/Yuna|유나/i,/Sora|Jian|지안/i,/Heami/i];
+    const want = 'ko';
+    const pref = [/SunHi/i,/Google 한국/i,/Yuna|유나/i,/Sora|Jian|지안/i,/Heami/i];
     const list = this.voices.filter(v=>(v.lang||'').toLowerCase().replace('_','-').startsWith(want));
     for (const r of pref){ const v=list.find(v=>r.test(v.name)); if (v) return v; }
     return list.find(v=>!/Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley|Albert|Bad|Bells|Boing|Bubbles|Cellos|Jester|Organ|Trinoids|Whisper|Wobble|Zarvox|Superstar|Fred|Junior|Ralph|Kathy/i.test(v.name)) || list[0] || null;
@@ -2708,8 +2558,8 @@ const VO = {
       try{
         speechSynthesis.cancel();
         const u=new SpeechSynthesisUtterance(txt.replace(/[「」'"]/g,'')), v=this.pick();
-        u.lang = lang==='ja' ? 'ja-JP' : 'ko-KR'; if (v) u.voice=v;
-        u.rate = lang==='ja' ? 0.95 : 0.98; u.pitch = 1.05; u.volume = 1;
+        u.lang = 'ko-KR'; if (v) u.voice=v;
+        u.rate = 0.98; u.pitch = 1.05; u.volume = 1;
         let to; const done=()=>{ clearTimeout(to); res(); }; to=setTimeout(done, 1500 + txt.length*170);
         u.onend=done; u.onerror=done;
         speechSynthesis.speak(u);
@@ -2740,7 +2590,7 @@ VO.load(); try{ speechSynthesis.addEventListener('voiceschanged', ()=>VO.load())
   async function say(key){
     const txt=t(key);
     line.textContent=''; $('#next').style.visibility='hidden';
-    const spoken = VO.play(key);                 /* 점원 목소리(일본어) — 자막은 현재 언어 */
+    const spoken = VO.play(key);                 /* 점원 목소리 녹음 */
     for (const ch of txt){ if (skipped) return; line.textContent += ch; await wait(VO.on?45:34); }
     await Promise.race([spoken, new Promise(r=>{ const iv=setInterval(()=>{ if(skipped){ clearInterval(iv); r(); } },100); })]);
     $('#next').style.visibility='visible';
