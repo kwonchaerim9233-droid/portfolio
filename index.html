@@ -1783,7 +1783,28 @@
   .card-ev .st-mini button:hover,.card-ev .st-mini button:focus-visible{transform:translateY(-2px); box-shadow:0 6px 0 rgba(166,94,115,.26); background:var(--pink0)}
   .card-ev .st-mini button:active{transform:translateY(2px); box-shadow:0 1px 0 rgba(166,94,115,.22)}
   .mn-go{display:inline-block; margin-top:6px; padding:3px 10px; border-radius:99px; background:var(--pink3); color:#fff; text-decoration:none; font-size:11.5px; font-weight:800; line-height:1.5}
-  .card .card-body > .blk + .lead{margin-top:20px; padding-top:16px; border-top:2px dashed var(--pink)}
+  .card .card-body > .blk + .lead{margin-top:18px}
+
+  /* ===== 캡슐 설명서 세부 역량 칩: 캡슐 색 바탕 + 흰 글씨 (2026-12-10 밤) ===== */
+  .card .chips.cd-chips{gap:7px}
+  .card .chips.cd-chips li{background:var(--chip); border-color:var(--chip); color:#fff; font-weight:700; font-size:12.5px; padding:5px 12px}
+
+  /* ===== 시크릿 캡슐: 브랜드별 지원 서류 + 내 정보 (2026-12-10 밤) ===== */
+  .card.secret .sc-docs{margin-top:14px}
+  .card.secret .sc-dl{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px}
+  .card.secret .sc-file{display:flex; flex-direction:column; align-items:flex-start; gap:3px; padding:12px 14px; border-radius:14px; background:var(--bc); color:#fff; text-decoration:none; box-shadow:0 3px 0 rgba(0,0,0,.12); transition:transform .15s}
+  .card.secret .sc-file:hover{transform:translateY(-2px)}
+  .card.secret .sc-file i{font-style:normal; font-family:var(--pop); font-size:10px; letter-spacing:.08em; padding:1px 6px; border-radius:6px; background:rgba(255,255,255,.25)}
+  .card.secret .sc-file b{font-size:15px; font-weight:800}
+  .card.secret .sc-file span{font-size:11.5px; opacity:.9}
+  .card.secret .sc-file u{margin-top:4px; font-size:12px; font-weight:700; text-decoration:none}
+  .card.secret .sc-me{margin:0; display:grid; gap:6px; padding:12px 16px; border-radius:14px; background:rgba(255,255,255,.75); border:1px solid rgba(255,255,255,.9)}
+  .card.secret .sc-me div{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+  .card.secret .sc-me dt{flex:0 0 52px; font-size:12px; font-weight:700; color:var(--muted)}
+  .card.secret .sc-me dd{margin:0; display:flex; align-items:center; gap:8px; font-size:14.5px; font-weight:700; color:var(--ink); word-break:break-all}
+  .card.secret .sc-me a{color:inherit; text-decoration:none}
+  .card.secret .sc-copy{font-size:11px; font-weight:700; padding:2px 9px; border-radius:99px; border:1px solid var(--hair); background:#fff; color:var(--ink); cursor:pointer}
+  @media (max-width:560px){ .card.secret .sc-dl{grid-template-columns:minmax(0,1fr)} .card.secret .sc-file{flex-direction:row; align-items:center; gap:10px} .card.secret .sc-file u{margin:0 0 0 auto} }
 </style>
 </head>
 <body>
@@ -2003,7 +2024,7 @@ const CAPS = [
       ['355건','MUSINSA JAPAN CREW 5개월 발행 · 참여 크루 116명'],
       ['93.2%','크루 계약 유지율 (68/73명)'] ],
     rep:'BLENDED · MUSINSA JAPAN CREW · SENNOK 헤어오일',
-    subs:['발굴·리스트업','섭외·계약','가이드·검수','크루 구축·PM','리포트·다음 기획 반영','장기 관계 관리'],
+    subs:['일본어 커뮤니케이션','약기법·PR 표기 검수','2차 활용 합의','시딩 관리 시트','크루 장기 관계'],
     ext:'일본어 커뮤니케이션 · 약기법 표현·PR 표기 검수 · 2차 활용' },
   { id:2, color:'var(--c2)', en:'MARKET · LOCALIZATION', name:'일본 시장 및 현지화',
     lead:'같은 제품이라도 구매 시점과 채널이 달라지면 소비자가 필요한 정보가 달라집니다. 일본 소비자·EC·시즌을 리서치하고, 그 인사이트로 마케팅 전략을 세웁니다.',
@@ -2012,7 +2033,7 @@ const CAPS = [
       ['4개','생활 단계별 라이프스타일 페르소나 설계'],
       ['JLPT N1','일본학 전공 · 간사이대학교 교환학생'] ],
     rep:'COCODOR 일본 디지털 마케팅 제안 (크리에이팁 · 기여도 50%)',
-    subs:['소비자 분석','EC 채널 분석','시즌 분석','인사이트 도출','콘셉트·페르소나 설계','인플루언서 운영안'],
+    subs:['Amazon·Qoo10 리뷰 데이터','경쟁 브랜드 비교','타깃 페르소나','현지화 제안서'],
     ext:'일본 소비자 생활 맥락 · EC 플랫폼별 특성 · 시즌·세일 일정' },
   { id:3, color:'var(--c3)', en:'CREATOR · OWNED MEDIA', name:'SNS 운영',
     lead:'뷰티 계정을 직접 기획·촬영·발행하며 느낀 것을 브랜드·인플루언서 협업에 반영합니다. 시딩을 받는 크리에이터의 입장을 알기에 가이드와 협업 조건을 효율적으로 설계합니다.',
@@ -2021,7 +2042,7 @@ const CAPS = [
       ['68곳','협업 브랜드 · 협업 콘텐츠 110건 (2026.12 기준)'],
       ['메인 게재','루미르 일본 공식 계정 메인 피드'] ],
     rep:'CHEREVIEW(@chereview_) · 뷰티 리뷰 계정 운영 · 2025.12 – 진행 중 · 개인',
-    subs:['제품군 분석','콘텐츠 기획','비주얼·AI 활용 제작','캡션·발행','협업 조건·필수 컷 가이드'],
+    subs:['@chereview_ 직접 운영','릴스 기획·촬영','AI 비주얼 활용','크리에이터 입장 이해'],
     ext:'시딩을 받는 크리에이터의 입장 · 브랜드 공식 채널 수준의 콘텐츠' },
   { id:4, color:'var(--c4)', en:'MEDIA · PERFORMANCE', name:'퍼포먼스 마케팅',
     lead:'카카오 모먼트 · 네이버 GFA · 구글 GDN · Meta 광고를 직접 세팅하고 A/B 테스트를 진행했고, 실무에서는 소구점별 소재 44개를 기획하고 캠페인 구조를 바꿔 CTR · CPA를 개선했습니다.',
@@ -2030,7 +2051,7 @@ const CAPS = [
       ['CTR 2.2배','같은 소재 운영 방식 개선 (2.21% → 4.91%)'],
       ['CPA −20%','58,635원 → 46,971원'] ],
     rep:'매체 운영(어무드 · 교육) · MERABLE Meta 광고',
-    subs:['매체 세팅','소재 테스트','매체·랜딩 개선','검색광고','소재 기획','운영 개선'],
+    subs:['Meta·카카오·네이버·구글','A/B 테스트','CTR·CPA 개선','UTM·GTM·GA 측정','소구점별 메시지 가설'],
     ext:'카카오 · 네이버 · 구글 · Meta · UTM / GTM · GA / VWO · 네이버 SA' },
   { id:5, color:'var(--c5)', en:'AI CONTENT TOOL', name:'AI 활용',
     lead:'이벤트 · 할인 시기에 몰리는 광고 소재를 더 빠르게 만들려고 시작해, 반복되는 이미지 제작 과정을 하나로 묶은 개인 도구로 발전시켰습니다.',
@@ -2039,7 +2060,7 @@ const CAPS = [
       ['28건','광고 소재 생성 (2026.09–12 · 완료 기준)'],
       ['34건','인물 이미지 · 발색 이미지 13건 · 등록 제품 40개'] ],
     rep:'Replicast_K · 광고 소재를 더 빠르게 만들기 위한 개인 개발 도구',
-    subs:['개발 배경','광고 소재 생성','인물 생성','발색샷 제작'],
+    subs:['반복 작업 구조화','레퍼런스 분석 자동화','Claude 협업 개발','Mac·Windows 배포','사용설명서 작성'],
     ext:'반복 제작 · 수정 · 출력 조건 구조화 · Mac · Windows 배포판 · 사용설명서' },
 ];
 const CAP_ORDER=[1,2,4,3,5];   // 뽑기 · 보기 순서 고정: 인플루언서 → 시장 → 퍼포먼스 → SNS → AI
@@ -2081,7 +2102,16 @@ function initText(){
 }
 
 /* ---------- 연락처 (확정되면 여기만 채우면 됩니다) ---------- */
-const CONTACT = { email:'', resume:'' };
+const ME = { name:'권채림', phone:'010.9233.6671', tel:'01092336671', email:'kwonchaerim9233@gmail.com' };
+/* 지원 브랜드별 링크: 사이트 주소 뒤에 ?to=키 를 붙여 보내면 시크릿 캡슐에 그 회사용 서류가 나옵니다 */
+const BRANDS = {
+  'lummir-7k2': { name:'LUMMIR', co:'일레븐코퍼레이션', color:'#2A9FAC', docs:[
+    ['이력서','docs/lummir-7k2/resume.pdf','권채림_이력서_루미르.pdf','1쪽'],
+    ['자기소개서','docs/lummir-7k2/cover-letter.pdf','권채림_자기소개서_루미르.pdf','2쪽'],
+    ['포트폴리오','docs/lummir-7k2/portfolio.pdf','권채림_포트폴리오_루미르.pdf','42쪽 · 15MB'] ] }
+};
+const BRAND = BRANDS[new URLSearchParams(location.search).get('to')||''] || null;
+const CONTACT = { email:ME.email, resume: BRAND ? BRAND.docs[0][1] : '' };
 /* 값이 비어 있으면 해당 버튼을 숨깁니다 (채우면 자동으로 나타남) */
 document.documentElement.classList.toggle('no-resume', !CONTACT.resume);
 document.documentElement.classList.toggle('no-mail', !CONTACT.email);
@@ -2225,8 +2255,12 @@ function cardHTML(c0, fresh, inList, browse){
       <div class="card-body">
         <p class="quote">${t('quote')}</p>
         <div class="blk"><h4>${t('five')}</h4><ul class="chips">${CAPS.map(x=>`<li>${x.name}</li>`).join('')}</ul></div>
-        <div class="blk blk-contact"><h4>${t('contact')}</h4><div class="cta-row">
-          <button class="btn" data-contact="resume">${t('resume')}</button><button class="btn" data-contact="email">${t('email')}</button></div></div>
+        ${BRAND?`<div class="blk sc-docs" style="--bc:${BRAND.color}"><h4>${BRAND.name} 지원 서류</h4>
+          <div class="sc-dl">${BRAND.docs.map(d=>`<a class="sc-file" href="${d[1]}" download="${d[2]}" target="_blank" rel="noopener"><i aria-hidden="true">PDF</i><b>${d[0]}</b><span>${d[3]}</span><u>받기 ↓</u></a>`).join('')}</div></div>`:''}
+        <div class="blk sc-me-blk"><h4>${t('contact')}</h4>
+          <dl class="sc-me"><div><dt>이름</dt><dd>${ME.name}</dd></div>
+            <div><dt>연락처</dt><dd><a href="tel:${ME.tel}">${ME.phone}</a></dd></div>
+            <div><dt>이메일</dt><dd><a href="mailto:${ME.email}">${ME.email}</a><button type="button" class="sc-copy" data-contact="email">복사</button></dd></div></dl></div>
       </div>
       <div class="card-foot">
         <button class="btn" data-goall>${t('seeAll6')}</button>
@@ -2238,8 +2272,7 @@ function cardHTML(c0, fresh, inList, browse){
       <div class="en">${c.en}</div><h3>${c.name}</h3>${fresh?'<span class="new">NEW</span>':''}</div>
     <div class="card-body">
       ${stripHTML(c0)}
-      <div class="blk"><h4>${t('subs')}</h4><ul class="chips">${c.subs.map(s=>`<li>${s}</li>`).join('')}</ul></div>
-      <div class="blk"><h4>${t('ext')}</h4><p>${c.ext}</p></div>
+      <div class="blk"><h4>${t('subs')}</h4><ul class="chips cd-chips" style="--chip:${({1:'#E0668F',2:'#4A8AD4',3:'#CC8A10',4:'#26A077',5:'#8566D6'})[c0.id]||'var(--pink3)'}">${c.subs.map(s=>`<li>${s}</li>`).join('')}</ul></div>
       <p class="lead">${c.lead}</p>
       <div class="card-ev"><div class="ev-h"><span>프로젝트별로 보기</span></div>${miniHTML(c0)}</div>
       <p class="fine">${t('fine')}</p>
