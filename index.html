@@ -1805,6 +1805,139 @@
   .card.secret .sc-me a{color:inherit; text-decoration:none}
   .card.secret .sc-copy{font-size:11px; font-weight:700; padding:2px 9px; border-radius:99px; border:1px solid var(--hair); background:#fff; color:var(--ink); cursor:pointer}
   @media (max-width:560px){ .card.secret .sc-dl{grid-template-columns:minmax(0,1fr)} .card.secret .sc-file{flex-direction:row; align-items:center; gap:10px} .card.secret .sc-file u{margin:0 0 0 auto} }
+
+  /* ===== 캡슐 설명서 가독성: 글자 크기 · 줄 간격 · 대비만 조정 (2026-12-11) ===== */
+  .card .card-body > .blk h4{font-size:12.5px}
+  .card .chips.cd-chips{gap:8px}
+  .card .chips.cd-chips li{font-size:13.5px; padding:6px 14px}
+  .card .card-body > .lead{margin:22px 0 24px; font-size:16px; line-height:1.8; font-weight:600; color:var(--ink)}
+  .card-ev .st-mini{gap:12px}
+  .card-ev .st-mini button{padding:14px 18px; column-gap:16px}
+  .card-ev .st-mini.img button{grid-template-columns:72px minmax(0,1fr) auto}
+  .card-ev .st-mini .mn-img{width:72px; height:72px}
+  .card-ev .st-mini b{font-size:16px; line-height:1.4}
+  .card-ev .st-mini span{margin-top:2px; font-size:12.5px; font-weight:600; color:var(--text)}
+  .card-ev .st-mini em{margin-top:6px; font-size:14px; line-height:1.6; color:var(--ink)}
+  .card-ev .st-mini strong{font-size:24px}
+  .card-ev .st-mini strong small{margin-top:2px; font-size:12px; color:var(--text)}
+  .card-ev .mn-go{margin-top:10px; padding:4px 12px; font-size:12.5px}
+  .card .fine{font-size:12px}
+  @media (max-width:640px){
+    .card .card-body > .lead{font-size:15px; line-height:1.75}
+    .card-ev .st-mini button{padding:12px 14px; column-gap:12px}
+    .card-ev .st-mini.img button{grid-template-columns:56px minmax(0,1fr)}
+    .card-ev .st-mini .mn-img{width:56px; height:56px}
+    .card-ev .st-mini b{font-size:15px}
+    .card-ev .st-mini em{font-size:13.5px}
+    .card-ev .st-mini strong{grid-column:2; text-align:left; font-size:21px}
+  }
+
+  /* ===== 본문 가챠 기계를 인트로 기계(img/machine_close.jpg)와 닮게 (2026-12-11) ===== */
+  .machine{isolation:isolate}
+  .machine::before{content:""; position:absolute; z-index:-1; left:-20px; right:-20px; top:-30px; height:380px; pointer-events:none;
+    background:radial-gradient(ellipse 50% 50% at 50% 45%, rgba(255,233,212,.85), rgba(255,233,212,0) 72%)}
+  .m-top{background:linear-gradient(180deg,#FFFBF6,#FFF1EA)}
+  .m-top .m-plate{position:relative; z-index:1; display:inline-block; padding:3px 12px; border:var(--lw) solid var(--line); border-radius:99px;
+    background:linear-gradient(180deg,#A7C2EC,#86A8DE); color:#fff; font-size:10px; letter-spacing:.22em; box-shadow:0 2px 0 rgba(90,110,160,.25)}
+  .m-upper{border-radius:46px 46px 6px 6px; background:#FBE1E8; box-shadow:inset -16px 0 0 #F4CDD8, inset 9px 0 0 rgba(255,255,255,.7)}
+  .m-window{border-radius:48% 48% 22% 22% / 30% 30% 14% 14%;
+    background:radial-gradient(ellipse 70% 40% at 50% 8%, rgba(255,246,228,.95), rgba(255,246,228,0) 70%), linear-gradient(180deg,#FFFDFB,#FBE9EF);
+    box-shadow:0 0 26px 4px rgba(255,236,214,.9)}
+  .ball.fill{width:46px; height:46px}
+  .m-lower{height:232px; background:#FBE1E8; box-shadow:inset -16px 0 0 #F4CDD8, inset 9px 0 0 rgba(255,255,255,.7)}
+  .m-base{background:#F3C7D3; box-shadow:inset -16px 0 0 #EBB5C4}
+  .dial{top:14px}
+  .handle{background:radial-gradient(circle at 36% 30%, #FFF7F9 0 30%, #F7D3DE 100%)}
+  .price-plate{top:22px; padding:6px 8px; border:var(--lw) solid var(--line); border-radius:10px; background:linear-gradient(180deg,#A7C2EC,#86A8DE); box-shadow:0 2px 0 rgba(90,110,160,.25)}
+  .price-plate small{color:#fff}
+  .price-plate b{color:#fff}
+  .slot-coin{box-shadow:inset 0 0 0 2px #F0C9D5, 0 0 0 4px #A7C2EC}
+  .coin-tag{top:76px}
+  .exit{left:20px; margin-left:0; bottom:16px; width:80px; height:80px; border-radius:50%;
+    background:radial-gradient(circle at 50% 38%, #B97488, #8A4C60); box-shadow:0 0 0 5px #FFF4F7, 0 0 0 7px var(--line)}
+  .exit::before{left:8px; right:8px; top:8px; bottom:auto; height:30px; border-radius:40px 40px 0 0; background:rgba(255,255,255,.14)}
+  .exit::after{left:14px; right:14px; height:14px; border-radius:14px 14px 0 0}
+  .exit .drop{bottom:12px}
+  .m-star{position:absolute; width:20px; height:20px; background:#F5C76A; clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+  .m-star.a{left:30px; top:96px; transform:rotate(-12deg)}
+  .m-star.b{left:58px; top:112px; width:15px; height:15px; background:#FFDD94; transform:rotate(14deg)}
+  .m-lower .pop{left:auto; top:auto; right:14px; bottom:14px; width:136px; padding:7px 10px 8px; transform:rotate(-1deg);
+    background:linear-gradient(180deg,#FFF2CF,#FFE3A6); box-shadow:0 2px 0 rgba(166,120,60,.2)}
+  .m-lower .pop .s{font-size:9px}
+  .m-lower .pop .t{font-size:15px}
+  .m-lower .lineup{gap:4px; margin-top:6px}
+  .m-lower .lineup span{width:15px; height:15px}
+  .m-lower .pop-foot{margin-top:6px; font-size:9px}
+  .m-lower .pop-foot b{font-size:11px}
+
+  /* ===== 본문 가챠 기계 = 그림(img/machine_art.webp, 제미나이 생성 · 흰 배경 제거, 원본 464x907 → 290x566.9) 위에 동작 부품만 겹침 (2026-12-11) =====
+     다이얼: 그림 속 다이얼 안쪽 면만 잘라 보여 주는 버튼(타원이라 원으로 편 뒤 세로로 눌러 회전) · 출구: 그림 속 둥근 구멍 위치 */
+  #machine{width:290px; height:566.9px; background:url(img/machine_art.webp) 0 0/290px 566.9px no-repeat}
+  #machine::before{top:-24px; bottom:-10px; height:auto}
+  #machine .m-top,#machine .m-base,#machine .pop,#machine .price-plate,#machine .coin-tag,#machine .slot-coin,#machine .m-star{display:none}
+  #machine .m-upper,#machine .m-lower{position:absolute; inset:0; height:auto; margin:0; padding:0; border:0; border-radius:0; background:none; box-shadow:none; pointer-events:none}
+  #machine .m-upper::before,#machine .m-upper::after,#machine .m-lower::before,#machine .m-lower::after{display:none}
+  #machine .m-window{position:absolute; left:18.8px; top:37.5px; width:256.2px; height:187.5px; border:0; border-radius:0; background:none; box-shadow:none; overflow:visible}
+  #machine .m-window::before,#machine .m-window::after{display:none}
+  #machine .m-window .ball{visibility:hidden}
+  #machine .m-window .ball.gold.show{visibility:visible; left:103.2px !important; top:63.5px !important}
+  #machine:has(.m-window.shake){animation:mshake .45s ease-in-out}
+  @keyframes mshake{0%,100%{transform:none} 20%{transform:translate(-3px,0) rotate(-.6deg)} 40%{transform:translate(3px,-1px) rotate(.6deg)} 60%{transform:translate(-3px,0)} 80%{transform:translate(2px,0)}}
+  #machine .dial{position:absolute; left:102.19px; top:280.0px; width:87.5px; height:87.5px; margin:0; border:0; border-radius:50%; background:none; box-shadow:none;
+    transform:scaleY(0.8714); overflow:hidden; pointer-events:auto}
+  #machine .dial::before,#machine .dial::after{display:none}
+  #machine .handle{width:87.5px; height:87.5px; border:0; border-radius:50%; padding:0; box-shadow:none; cursor:pointer;
+    background:url(img/machine_art.webp) -102.19px -327.77px/290px 650.54px no-repeat}
+  #machine .handle::before,#machine .handle::after{display:none}
+  #machine .handle:focus-visible{outline:3px dashed var(--pink3); outline-offset:-4px}
+  #machine.ready-secret .dial{background:none; box-shadow:0 0 0 4px rgba(255,217,138,.95), 0 0 22px 8px rgba(255,214,140,.75)}
+  #machine .exit{left:56.2px; top:386.2px; bottom:auto; width:87.5px; height:87.5px; margin:0; border:0; border-radius:50%; background:none; box-shadow:none; overflow:hidden}
+  #machine .exit::before,#machine .exit::after{display:none}
+  #machine .exit .drop{bottom:10px}
+  .machine-area .shadow{width:250px; margin-top:-8px}
+
+  /* ===== 시크릿 캡슐 = 레어 뽑기 연출 (픽셀 버전 12/11 디벨롭을 원래 그림체로: 부드러운 움직임 · 둥근 모양) ===== */
+  .sr-fx{position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden}
+  .overlay .card.secret{position:relative; z-index:1}
+  .overlay:has(.sr-fx)::after{--veil:.3}
+  .sr-rays{position:absolute; left:50%; top:50%; width:160vmax; height:160vmax; margin:-80vmax 0 0 -80vmax;
+    background:repeating-conic-gradient(from 0deg, rgba(255,205,110,.8) 0 6deg, rgba(255,255,255,0) 9deg 15deg, rgba(255,150,190,.6) 18deg 22deg, rgba(255,255,255,0) 25deg 30deg);
+    -webkit-mask:radial-gradient(circle, #000 0 16%, rgba(0,0,0,.7) 26%, rgba(0,0,0,.3) 38%, transparent 48%);
+            mask:radial-gradient(circle, #000 0 16%, rgba(0,0,0,.7) 26%, rgba(0,0,0,.3) 38%, transparent 48%);
+    animation:srSpin 24s linear infinite}
+  @keyframes srSpin{to{transform:rotate(360deg)}}
+  .sr-tw{position:absolute; width:calc(30px * var(--s)); height:calc(30px * var(--s)); opacity:0; filter:drop-shadow(0 0 6px rgba(255,226,150,.9));
+    animation:srTw 2.2s ease-in-out var(--d) infinite}
+  @keyframes srTw{0%,100%{opacity:0; transform:scale(.4) rotate(0deg)} 40%{opacity:1; transform:scale(1.1) rotate(20deg)} 70%{opacity:.7; transform:scale(.85) rotate(35deg)}}
+  /* 금빛 테두리 + 테두리를 따라 깜빡이는 전구 */
+  .card.secret.holo{padding:7px; background:conic-gradient(from var(--ha), #FFE08A, #FFB8D3, #D4C2FF, #A9E4FF, #FFE08A); box-shadow:0 0 34px 6px rgba(255,214,140,.45)}
+  .card.secret.holo > .in{border-radius:13px}
+  .card.secret .sr-bulbs{position:absolute; z-index:3; pointer-events:none; left:18px; right:18px; top:1px; bottom:1px;
+    background:radial-gradient(circle, #FFFBE0 0 2.2px, rgba(255,251,224,0) 3px) 0 0/14px 5px repeat-x, radial-gradient(circle, #FFFBE0 0 2.2px, rgba(255,251,224,0) 3px) 0 100%/14px 5px repeat-x;
+    animation:srChase .9s steps(1) infinite}
+  .card.secret .sr-bulbs::before{content:""; position:absolute; left:-18px; right:-18px; top:17px; bottom:17px;
+    background:radial-gradient(circle, #FFFBE0 0 2.2px, rgba(255,251,224,0) 3px) 0 0/5px 14px repeat-y, radial-gradient(circle, #FFFBE0 0 2.2px, rgba(255,251,224,0) 3px) 100% 0/5px 14px repeat-y;
+    animation:srChaseV .9s steps(1) infinite}
+  @keyframes srChase{50%{background-position:7px 0, 7px 100%}}
+  @keyframes srChaseV{50%{background-position:0 7px, 100% 7px}}
+  /* 금빛 줄무늬 머리 + 지나가는 반짝임 */
+  .card.secret .card-head{background:repeating-linear-gradient(135deg,#FFF3CC 0 12px,#FFE6AE 12px 24px); animation:none}
+  .card.secret .card-head::after{background:linear-gradient(105deg, transparent 35%, rgba(255,255,255,.9) 46%, transparent 58%); background-size:250% 100%; animation:glint 2.6s ease-in-out infinite}
+  .card.secret .card-head h3{color:#5A2D18}
+  .card.secret .meta{align-items:center; flex-wrap:wrap}
+  .sr-rank{white-space:nowrap; display:inline-flex; align-items:center; gap:6px; padding:3px 11px; border-radius:99px; background:#5B3A78; color:#FFE27A; font-weight:800; font-size:11.5px; letter-spacing:.08em;
+    box-shadow:0 0 0 2px #FFE27A, 0 3px 10px rgba(91,58,120,.3); animation:srBlink 1.4s ease-in-out infinite}
+  .sr-rank b{color:#FFF7C2; letter-spacing:0}
+  @keyframes srBlink{50%{color:#FFB8D3; box-shadow:0 0 0 2px #FFB8D3, 0 0 14px 3px rgba(255,184,211,.6)}}
+  .sr-for{display:inline-block; margin:8px 0 2px; padding:3px 12px; border-radius:99px; background:var(--bc,#641830); color:#fff; font-size:12px; font-weight:700; letter-spacing:.06em}
+  .sr-intro{font-size:clamp(19px,2.6vw,23px) !important; font-weight:800 !important; line-height:1.5 !important; word-break:keep-all; text-wrap:balance}
+  .sr-tags{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 16px; padding:0; list-style:none}
+  .sr-tags li{padding:3px 10px; border-radius:99px; font-size:12.5px; font-weight:700; color:#641830; background:#FBEFF2; border:1.5px solid rgba(100,24,48,.3)}
+  @media (prefers-reduced-motion:reduce){.sr-rays,.sr-tw,.card.secret .sr-bulbs,.card.secret .sr-bulbs::before,.sr-rank{animation:none !important} .sr-tw{opacity:1}}
+  /* 표지 문구 띠 · 해시태그 · 형광펜 = 그 회사 색(--bc) */
+  .card.secret .sr-for{background:var(--bc,#641830)}
+  .card.secret .sr-intro mark{background:linear-gradient(transparent 55%, color-mix(in srgb, var(--bc,#641830) 24%, #fff) 55%) !important}
+  .card.secret .sr-tags li{color:var(--bc,#641830); background:color-mix(in srgb, var(--bc,#641830) 7%, #fff); box-shadow:none; border:1.5px solid color-mix(in srgb, var(--bc,#641830) 35%, transparent)}
 </style>
 </head>
 <body>
@@ -1932,10 +2065,18 @@
         <div class="rank"><svg width="22" height="16"><use href="#crown"/></svg><span>인기 No.1</span></div>
         <svg class="twk" width="22" height="22" style="left:-26px; top:60px" aria-hidden="true"><use href="#spark"/></svg>
         <svg class="twk b" width="16" height="16" style="right:-22px; top:150px" aria-hidden="true"><use href="#spark"/></svg>
-        <div class="m-top">CAPSULE TOYS</div>
+        <div class="m-top"><span class="m-plate">CAPSULE TOYS</span></div>
         <div class="last1" aria-hidden="true">마지막 1개!</div>
         <div class="m-upper">
           <div class="m-window" id="win" aria-hidden="true"></div>
+        </div>
+        <div class="m-lower">
+          <div class="dial"><button class="handle" id="handle" aria-label="레버 돌리기"></button></div>
+          <div class="slot-coin" aria-hidden="true"></div>
+          <div class="price-plate" aria-hidden="true"><small>1회</small><b>100</b><small>원</small></div>
+          <div class="coin-tag" aria-hidden="true">100원 동전</div>
+          <div class="exit"><div class="drop" id="drop"></div></div>
+          <i class="m-star a" aria-hidden="true"></i><i class="m-star b" aria-hidden="true"></i>
           <div class="pop" aria-hidden="true">
             <div class="s">채림의</div>
             <div class="t">역량 가챠</div>
@@ -1944,13 +2085,6 @@
             </div>
             <div class="pop-foot"><span id="badge">전 5종 + SECRET</span><b>0원</b></div>
           </div>
-        </div>
-        <div class="m-lower">
-          <div class="dial"><button class="handle" id="handle" aria-label="레버 돌리기"></button></div>
-          <div class="slot-coin" aria-hidden="true"></div>
-          <div class="price-plate" aria-hidden="true"><small>1회</small><b>100</b><small>원</small></div>
-          <div class="coin-tag" aria-hidden="true">100원 동전</div>
-          <div class="exit"><div class="drop" id="drop"></div></div>
         </div>
         <div class="m-base"></div>
       </div>
@@ -2105,7 +2239,10 @@ function initText(){
 const ME = { name:'권채림', phone:'010.9233.6671', tel:'01092336671', email:'kwonchaerim9233@gmail.com' };
 /* 지원 브랜드별 링크: 사이트 주소 뒤에 ?to=키 를 붙여 보내면 시크릿 캡슐에 그 회사용 서류가 나옵니다 */
 const BRANDS = {
-  'lummir-7k2': { name:'LUMMIR', co:'일레븐코퍼레이션', color:'#2A9FAC', docs:[
+  /* cover · intro · tags = 그 회사 포폴 첫 장(표지) 문구 → 시크릿 캡슐 문장이 이걸로 바뀜 */
+  'lummir-7k2': { name:'LUMMIR', co:'일레븐코퍼레이션', color:'#2A9FAC', cover:'LUMMIR · 일본 마케터 지원',
+    intro:'<mark>빛을 담은 컬러</mark>를 일본 소비자의 일상으로<br>잇는 마케터 권채림입니다.',
+    tags:['일본인플루언서시딩','VOC·트렌드리서치','데이터리포트','JLPT N1','일본어커뮤니케이션','SNS콘텐츠','AI활용'], docs:[
     ['이력서','docs/lummir-7k2/resume.pdf','권채림_이력서_루미르.pdf','1쪽'],
     ['자기소개서','docs/lummir-7k2/cover-letter.pdf','권채림_자기소개서_루미르.pdf','2쪽'],
     ['포트폴리오','docs/lummir-7k2/portfolio.pdf','권채림_포트폴리오_루미르.pdf','42쪽 · 15MB'] ] }
@@ -2193,6 +2330,9 @@ document.getElementById('mailBtn').addEventListener('click', copyMail);
 const win = $('#win'), overlay = $('#overlay'), machine = $('#machine');
 const got = new Set(); let secretGot = false; let busy = false;
 
+[[6,72,'#FFC9D9'],[50,70,'#BFD6F5'],[94,73,'#FFE3A8'],[138,70,'#FFC9D9'],[24,32,'#D7ECFF'],[68,28,'#FFD6E2'],[112,31,'#FFE3A8'],[156,27,'#BFD6F5'],[200,31,'#FFC9D9'],[232,40,'#FFE3A8'],[62,-8,'#BFD6F5'],[108,-12,'#FFC9D9'],[154,-9,'#FFE3A8']].forEach(([x,y,c])=>{
+  const b=document.createElement('div'); b.className='ball fill'; b.style.left=x+'px'; b.style.top=y+'px'; b.innerHTML='<i></i>'; b.style.setProperty('--bc',c); win.appendChild(b);
+});
 const spots = [[2,152],[47,155],[92,152],[137,155],[182,152],[228,154],[24,112],[70,114],[115,111],[160,114],[206,110],[226,68]];
 const ballColors = [1,3,2,5,4,'f1',2,'f2',1,4,3,5];
 spots.forEach((p,i)=>{
@@ -2249,11 +2389,12 @@ function stripHTML(c){
 function cardHTML(c0, fresh, inList, browse){
   const c = c0;
   if (c.secret){
-    return `<article class="card secret holo"><div class="in">
-      <div class="card-head"><div class="meta"><span>SECRET CAPSULE</span><span>✦</span></div>
+    return `<article class="card secret holo"${BRAND?` style="--bc:${BRAND.color}"`:''}><i class="sr-bulbs" aria-hidden="true"></i><div class="in">
+      <div class="card-head"><div class="meta"><span>SECRET CAPSULE</span><span class="sr-rank">SECRET RARE <b>★★★★★</b></span></div>
+        ${BRAND&&BRAND.cover?`<span class="sr-for">${BRAND.cover}</span>`:''}
         <div class="en">${c.en}</div><h3>${c.name}</h3>${fresh?'<span class="new">COMPLETE</span>':''}</div>
       <div class="card-body">
-        <p class="quote">${t('quote')}</p>
+        ${BRAND&&BRAND.intro?`<p class="quote sr-intro">${BRAND.intro}</p>${BRAND.tags?`<ul class="sr-tags">${BRAND.tags.map(x=>`<li>#${x}</li>`).join('')}</ul>`:''}`:`<p class="quote">${t('quote')}</p>`}
         <div class="blk"><h4>${t('five')}</h4><ul class="chips">${CAPS.map(x=>`<li>${x.name}</li>`).join('')}</ul></div>
         ${BRAND?`<div class="blk sc-docs" style="--bc:${BRAND.color}"><h4>${BRAND.name} 지원 서류</h4>
           <div class="sc-dl">${BRAND.docs.map(d=>`<a class="sc-file" href="${d[1]}" download="${d[2]}" target="_blank" rel="noopener"><i aria-hidden="true">PDF</i><b>${d[0]}</b><span>${d[3]}</span><u>받기 ↓</u></a>`).join('')}</div></div>`:''}
@@ -2284,7 +2425,10 @@ function cardHTML(c0, fresh, inList, browse){
 }
 
 function showCard(c, fresh, browse){
-  overlay.innerHTML=`<button type="button" class="ov-x" data-act="close" aria-label="닫기">✕</button>`+cardHTML(c, fresh, false, browse);
+  overlay.innerHTML=`<button type="button" class="ov-x" data-act="close" aria-label="닫기">✕</button>`
+    +(c.secret?`<div class="sr-fx" aria-hidden="true"><i class="sr-rays"></i>${[[8,14,0],[86,10,.4],[14,62,.8],[90,56,.2],[4,88,.6],[80,90,1],[50,4,.3],[30,34,.9],[70,30,.5],[60,78,.15]]
+      .map(([x,y,d],k)=>`<svg class="sr-tw" style="left:${x}%;top:${y}%;--d:${d}s;--s:${k%3?1:1.6}" viewBox="0 0 40 40"><use href="#spark"/></svg>`).join('')}</div>`:'')
+    +cardHTML(c, fresh, false, browse);
   overlay.dataset.card=c.id; overlay.dataset.browse=browse?'1':''; overlay.dataset.all='';
   overlay.classList.add('on','carded');
   overlay.querySelector('.card .card-foot .btn:last-child')?.focus();
