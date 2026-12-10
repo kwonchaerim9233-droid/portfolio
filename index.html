@@ -1606,26 +1606,29 @@
     .sl-top .sl-now em{max-width:22ch}
   }
 
+
   /* ===== 슬라이드 페이지 새 배치 (2026-12-10) : 박스 겹 줄이고 글자 위계로 ===== */
   .sl{font-size:15px}
   .pg{gap:20px}
-  .pg-hd{display:grid; grid-template-columns:auto minmax(0,1fr); gap:6px 22px; align-items:start; padding-bottom:18px; border-bottom:2px solid var(--pink0)}
-  .pg-no{display:grid; justify-items:start; line-height:1}
-  .pg-no b{font-family:var(--pop); font-weight:400; font-size:clamp(44px,6vw,68px); color:var(--pink3); letter-spacing:-.02em; line-height:.9}
-  .pg-no small{margin-top:6px; font-size:12px; font-weight:800; color:var(--muted); letter-spacing:.08em}
-  .pg-tt{display:grid; gap:8px; min-width:0}
-  .pg-kick{margin:0; display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; font-family:var(--round); font-weight:800; font-size:13px; color:var(--pink3); letter-spacing:.04em}
-  .pg-kick span{font-family:inherit; font-weight:700; color:var(--muted); letter-spacing:0; font-size:12.5px}
-  .pg-h{margin:0; font-size:clamp(19px,2.4vw,25px); line-height:1.38; font-weight:800; color:var(--ink); word-break:keep-all; letter-spacing:-.01em}
-  .pg-sum{margin:2px 0 0; font-size:15.5px; line-height:1.75; color:var(--text); word-break:keep-all; max-width:62em}
-  .pg-can{margin:4px 0 0; display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; font-size:14px; font-weight:700; color:var(--ink); word-break:keep-all; line-height:1.55}
-  .pg-can i{font-style:normal; flex:0 0 auto; padding:2px 9px; border-radius:99px; background:var(--pink0); color:var(--pink3); font-size:11.5px; font-weight:800}
-  .pg-steps{list-style:none; margin:-6px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px 18px; counter-reset:pgs}
+  .pg-top{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 16px; padding-bottom:12px; border-bottom:1.5px solid var(--pink0)}
+  .pg-path{display:inline-flex; align-items:center; gap:8px; font-family:var(--round); font-weight:800; font-size:12.5px; color:var(--pink3); letter-spacing:.04em}
+  .pg-path b{padding:3px 9px; border-radius:99px; background:var(--ink); color:#fff; font-size:11.5px; letter-spacing:.02em}
+  .pg-tag{font-size:12.5px; font-weight:800; color:var(--muted)}
+  .pg-hd{display:grid; gap:10px}
+  .pg-h{margin:0; font-size:clamp(20px,2.5vw,27px); line-height:1.36; font-weight:800; color:var(--ink); word-break:keep-all; letter-spacing:-.015em}
+  .pg-sub{margin:-4px 0 0; font-size:13.5px; font-weight:700; color:var(--muted); word-break:keep-all}
+  .pg-can{position:relative; justify-self:start; margin:2px 0 0; padding:9px 16px; border-radius:14px; background:var(--pink0); color:var(--pink3); font-size:14.5px; font-weight:800; line-height:1.5; word-break:keep-all}
+  .pg-can::before{content:""; position:absolute; left:22px; top:-7px; border:7px solid transparent; border-top:0; border-bottom-color:var(--pink0)}
+  .pg-steps{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:4px 14px; counter-reset:pgs}
   .pg-steps li{counter-increment:pgs; font-size:12.5px; font-weight:700; color:#B9A9B1; word-break:keep-all}
   .pg-steps li::before{content:counter(pgs); display:inline-grid; place-items:center; width:19px; height:19px; margin-right:6px; border-radius:50%; background:#F1E6EB; color:#fff; font-size:10.5px; font-weight:800; vertical-align:1px}
   .pg-steps li.done{color:var(--pink2)} .pg-steps li.done::before{background:var(--pink2)}
   .pg-steps li.on{color:var(--ink)} .pg-steps li.on::before{background:var(--pink3)}
-  .pg-lead{margin:0; padding-left:12px; border-left:3px solid var(--pink2); font-size:14.5px; font-weight:700; color:var(--ink); word-break:keep-all; line-height:1.6}
+  .pg-lead{margin:0; font-size:14.5px; font-weight:600; color:var(--text); word-break:keep-all; line-height:1.65}
+  .pg-band{display:grid; grid-template-columns:auto minmax(0,1fr); gap:6px 14px; align-items:baseline; padding:14px 18px; border-radius:14px; background:var(--ink); color:#fff}
+  .pg-band b{padding:2px 10px; border-radius:99px; background:var(--pink3); font-size:12px; font-weight:800; letter-spacing:.04em}
+  .sl .pg-band p, .pg-band p{margin:0; font-size:15px; font-weight:700; line-height:1.65; word-break:keep-all; color:#fff}
+  .sl .st-cols .st-panel .st-shot img{max-height:340px}
   .pg-body{display:grid; gap:24px}
   /* 블록 · 패널: 테두리 상자 대신 옅은 바탕 */
   .sl .st-bt{font-size:14.5px; margin-bottom:10px; color:var(--ink)}
@@ -1645,6 +1648,17 @@
   .sl .pg-body > .st-blk > .st-nums > div{background:#FBF5F8; box-shadow:none}
   .sl .st-nums b{font-size:clamp(24px,3vw,32px)}
   .sl .st-panel .st-nums b{font-size:22px}
+  .sl .st-panel .st-nums{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+  .sl .st-reel-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .sl .st-scenes li{position:relative}
+  .cs-scroll .st-sched td:not(:first-child){white-space:nowrap}
+  .cs-scroll .cs-table td:first-child{min-width:5.5em}
+  @media (max-width:560px){ .sl .cs-table:not(:has(th:nth-child(4))){min-width:0; font-size:13.5px} }
+  .sl .st-scenes span i{position:absolute; left:-5px; top:-5px; margin:0; box-shadow:0 0 0 2px #fff}
+  :where(.cs-scroll) :where(p,li,span,b,strong,em,small,dd,dt,td,th,figcaption,h3,h4,h5,h6){word-break:keep-all; overflow-wrap:break-word; text-wrap-style:pretty}
+  :where(.cs-scroll) :where(.pg-h,h3,h4,h5,.st-pcap,.pg-can,li,dd,dt,td,th,span,b,em,small){text-wrap-style:balance}
+  :where(.cs-scroll) :where(li,dd,p) :where(span,b,em){text-wrap-style:inherit}
+  .ct-signs p, .prof, .hero, .rc, .ob{word-break:keep-all}
   .sl .st-nums span{font-size:13.5px}
   .sl .st-nums em{font-size:12.5px}
   .sl .st-strip{gap:8px}
@@ -1663,13 +1677,67 @@
   .sl .st-shot span{font-size:12.5px}
   .sl .st-foot{font-size:12.5px}
   @media (max-width:640px){
-    .pg-hd{grid-template-columns:1fr; gap:10px}
-    .pg-no{display:flex; align-items:baseline; gap:8px}
-    .pg-no b{font-size:40px}
-    .pg-no small{margin:0}
-    .pg-sum{font-size:14.5px}
+    .pg-band{grid-template-columns:1fr; padding:13px 15px} .pg-band b{justify-self:start} .pg-band p{font-size:14px} .pg-can{font-size:13.5px} .pg-top{flex-direction:column; align-items:flex-start}
     .sl .st-panel .st-strip .st-pic img{max-height:calc(var(--ph,132px) * 1.05)}
   }
+
+  /* ===== 프로젝트 선택: 가로형 작은 카드 (2026-12-10) ===== */
+  .pk-card{grid-template-rows:none; grid-template-columns:82px minmax(0,1fr); align-items:stretch; border-radius:16px}
+  .pk-img{height:auto; min-height:96px; border-right:1.5px solid var(--hair)}
+  .pk-img img{max-height:96px}
+  .pk-img:not(:has(img)){height:auto}
+  .pk-img i{left:6px; top:6px; font-size:11px; padding:2px 7px}
+  .pk-txt{align-content:center; padding:10px 14px}
+  .pk-txt b{font-size:14.5px; word-break:keep-all; text-wrap:balance}
+  @media (max-width:900px) and (min-width:641px){ .pk-card{grid-template-columns:64px minmax(0,1fr)} .pk-img img{max-height:84px} .pk-img{min-height:84px} }
+  .pk-txt strong{margin-top:4px; display:flex; align-items:baseline; gap:6px; flex-wrap:wrap; font-size:clamp(20px,2.2vw,24px)}
+  .pk-txt strong em{display:inline; margin:0; font-size:11px}
+  @media (max-width:640px){
+    .pk{grid-auto-columns:82%}
+    .pk-img{min-height:84px} .pk-img img{max-height:84px}
+  }
+
+  /* ===== 프로젝트 목차 탭 (2026-12-10) ===== */
+  .sl-tabs{display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; padding:2px 6px 4px; scroll-padding:0 6px; -webkit-mask:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+  .sl-tabs::-webkit-scrollbar{display:none}
+  .sl-tabs button{flex:0 0 auto; display:inline-flex; align-items:center; gap:6px; padding:7px 13px 7px 8px; border-radius:99px; border:1.5px solid var(--hair); background:#fff; color:var(--muted); font:inherit; font-size:13px; font-weight:700; white-space:nowrap; cursor:pointer; transition:background .2s, color .2s, border-color .2s}
+  .sl-tabs button i{font-style:normal; font-family:var(--pop); font-size:11px; min-width:24px; height:22px; display:grid; place-items:center; border-radius:99px; background:var(--pink0); color:var(--pink3)}
+  .sl-tabs button:hover{border-color:var(--pink2); color:var(--ink)}
+  .sl-tabs button.done{color:var(--ink)}
+  .sl-tabs button.on{background:var(--ink); border-color:var(--ink); color:#fff}
+  .sl-tabs button.on i{background:var(--pink); color:var(--ink)}
+  .sl-top .sl-now em{display:none}
+  .sl-deck .pg-steps{display:none}
+  @media (max-width:640px){ .sl-tabs button{font-size:12.5px; padding:6px 11px 6px 6px} }
+
+  /* ===== 숫자 카드 · 전후 비교 (2026-12-10) ===== */
+  .sl .st-nums > div{position:relative; padding-left:18px}
+  .sl .st-nums > div::before{content:''; position:absolute; left:0; top:14px; bottom:14px; width:4px; border-radius:0 4px 4px 0; background:var(--pink2)}
+  .sl .pg-body > .st-blk > .st-nums > div{background:#fff; padding:16px 18px 14px 22px; box-shadow:0 0 0 1.5px #F0D9E3, 0 4px 0 #F6E6ED}
+  .sl .pg-body > .st-blk > .st-nums > div::before{background:var(--pink3); width:5px}
+  .sl .st-nums .st-ba b small{display:block; font-family:var(--sans,inherit); font-size:12px; font-weight:700; color:var(--muted); letter-spacing:0; margin-bottom:2px}
+  .st-bars{display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:5px 8px; margin:8px 0 0; font-size:11.5px}
+  .st-bars span{font-weight:700; color:var(--muted)}
+  .st-bars i{display:block; height:8px; width:var(--w); min-width:6px; border-radius:99px; background:#E6D6DD}
+  .st-bars i.now{background:var(--pink3)}
+  .st-bars small{font-size:11.5px; font-weight:700; color:var(--text); white-space:nowrap}
+  .st-ba-table td:nth-child(2){color:var(--muted)}
+  .st-ba-table td:nth-child(3){background:#FFF3F7; color:var(--ink); font-weight:700}
+  .st-ba-table th:nth-child(3){background:var(--pink3); color:#fff}
+  .st-ba-table th:nth-child(3)::before{content:'→ '}
+
+
+  /* ===== 흐림 처리한 내부 자료는 작게 (2026-12-10) ===== */
+  .sl :is([data-zoom$="/bl_msg.jpg"],[data-zoom$="/crew_workflow.jpg"],[data-zoom$="/mu_calendar.jpg"],[data-zoom$="/mu_report.jpg"],[data-zoom$="/mu_workflow.jpg"],[data-zoom$="/se_report.jpg"],[data-zoom$="/co_cover.jpg"],[data-zoom$="/co_concept.jpg"],[data-zoom$="/co_life.jpg"],[data-zoom$="/co_scent.jpg"],[data-zoom$="/co_channel.jpg"],[data-zoom$="/co_market.jpg"],[data-zoom$="/co_ec.jpg"],[data-zoom$="/co_season.jpg"],[data-zoom$="/co_direction.jpg"]){position:relative; justify-self:start; max-width:min(100%,360px)}
+  .sl :is([data-zoom$="/bl_msg.jpg"],[data-zoom$="/crew_workflow.jpg"],[data-zoom$="/mu_calendar.jpg"],[data-zoom$="/mu_report.jpg"],[data-zoom$="/mu_workflow.jpg"],[data-zoom$="/se_report.jpg"],[data-zoom$="/co_cover.jpg"],[data-zoom$="/co_concept.jpg"],[data-zoom$="/co_life.jpg"],[data-zoom$="/co_scent.jpg"],[data-zoom$="/co_channel.jpg"],[data-zoom$="/co_market.jpg"],[data-zoom$="/co_ec.jpg"],[data-zoom$="/co_season.jpg"],[data-zoom$="/co_direction.jpg"]) img{max-height:200px !important; width:auto; max-width:100%; margin:0}
+  .sl :is([data-zoom$="/bl_msg.jpg"],[data-zoom$="/crew_workflow.jpg"],[data-zoom$="/mu_calendar.jpg"],[data-zoom$="/mu_report.jpg"],[data-zoom$="/mu_workflow.jpg"],[data-zoom$="/se_report.jpg"],[data-zoom$="/co_cover.jpg"],[data-zoom$="/co_concept.jpg"],[data-zoom$="/co_life.jpg"],[data-zoom$="/co_scent.jpg"],[data-zoom$="/co_channel.jpg"],[data-zoom$="/co_market.jpg"],[data-zoom$="/co_ec.jpg"],[data-zoom$="/co_season.jpg"],[data-zoom$="/co_direction.jpg"])::after{content:'자료 실물 · 일부 흐림 · 눌러서 크게 ⤢'; position:absolute; left:8px; top:8px; padding:3px 9px; border-radius:99px; background:rgba(107,52,71,.86); color:#fff; font-size:11px; font-weight:700; pointer-events:none}
+
+  /* ===== 콘텐츠 이미지 격자 (2026-12-10) · 원본 비율 유지, 자르지 않음 ===== */
+  .sl .sh-scroll .st-strip{flex-wrap:wrap; overflow:visible; justify-content:center; gap:10px; padding-bottom:0}
+  .sl .sh-scroll .st-pic img{height:min(var(--ph,176px),24vw); width:auto}
+  .sl .st-cols[style*="--n:4"] .st-panel .st-strip:not(.st-pair){display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; align-items:start}
+  .sl .st-cols[style*="--n:4"] .st-panel .st-strip:not(.st-pair) .st-pic{display:grid; place-items:center; background:#FBF5F8; border-radius:10px}
+  .sl .st-cols[style*="--n:4"] .st-panel .st-strip:not(.st-pair) .st-pic img{width:auto; max-width:100%; height:auto; max-height:150px}
 </style>
 </head>
 <body>
@@ -1928,6 +1996,10 @@ const CAPS = [
     subs:['개발 배경','광고 소재 생성','인물 생성','발색샷 제작','실제 콘텐츠'],
     ext:'반복 제작 · 수정 · 출력 조건 구조화 · Mac · Windows 배포판 · 사용설명서' },
 ];
+const CAP_ORDER=[1,2,4,3,5];   // 뽑기 · 보기 순서 고정: 인플루언서 → 시장 → 퍼포먼스 → SNS → AI
+CAPS.sort((a,b)=>CAP_ORDER.indexOf(a.id)-CAP_ORDER.indexOf(b.id)); CAPS.forEach((c,i)=>c.no=i+1);
+const capById=id=>CAPS.find(x=>x.id===id);
+const CAP_DRAW=[[1],[2,4],[3],[5]];   // 뽑기 순서: 인플루언서 → (시장 · 퍼포먼스 중 랜덤) → SNS → AI
 const SECRET = { id:6, secret:true, en:'CORE IDENTITY', name:'일본 소비자와 브랜드를 연결하는 마케터' };
 
 const $ = s => document.querySelector(s);
@@ -1935,7 +2007,7 @@ const $ = s => document.querySelector(s);
 const T = {
   ko:{ spin:'가챠 돌리기', spinSecret:'시크릿 캡슐 돌리기', spinReset:'처음부터 다시 하기', left:n=>`남은 캡슐 ${n}개`, last:'마지막 1개 남았어요!',
        secretReady:'5개 모두 모았어요. 시크릿 캡슐이 나타났어요', complete:'컴플리트! 모든 캡슐을 모았어요', tap:'캡슐을 눌러서 열어보세요',
-       rep:'대표 경험', subs:'세부 역량', ext:'확장 역량', seeCase:'근거 사례 보기 →', again:'한 번 더 돌리기', drawSecret:'시크릿 뽑기', close:'닫기',
+       rep:'대표 경험', subs:'세부 역량', ext:'확장 역량', seeCase:'근거 사례 보기 →', again:'다른 캡슐 뽑기', drawSecret:'시크릿 뽑기', close:'닫기',
        five:'5가지 역량', seeAll6:'경험 한눈에 보기 →', resume:'이력서 PDF', email:'이메일 복사', preparing:'준비 중이에요. 곧 연결할게요', copied:'이메일 주소를 복사했어요',
        caseTitle:'채림의 근거 사례', mats:'작업 자료', matsPh:'이미지 준비 중', more:'자세히', first:'처음', lastP:'마지막', all:'전체 보기', secretShort:'시크릿',
        contactH:'이메일 · 이력서 · 풀 포트폴리오', contactP:'아래 버튼으로 바로 연락하거나 이력서를 받아볼 수 있어요.', got:n=>`${n} 캡슐을 뽑았어요`, core:'핵심 정체성', view:'보기',
@@ -2060,12 +2132,12 @@ const slots=$('#slots');
 [...CAPS, SECRET].forEach(c=>{
   const li=document.createElement('li');
   li.innerHTML=`<button class="slot${c.secret?' secret':''}" data-id="${c.id}" disabled style="--sc:${c.color||'var(--rg1)'}">
-     <span class="no">${c.secret?'SECRET':'No.0'+c.id}</span><span class="mini">?</span><span class="txt">${c.secret?'？':'???'}</span>${c.secret?'<span class="door" aria-hidden="true"><b><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></b><small>SECRET</small></span>':''}</button>`;
+     <span class="no">${c.secret?'SECRET':'No.0'+c.no}</span><span class="mini">?</span><span class="txt">${c.secret?'？':'???'}</span>${c.secret?'<span class="door" aria-hidden="true"><b><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></b><small>SECRET</small></span>':''}</button>`;
   slots.appendChild(li);
 });
 slots.addEventListener('click', e=>{
   const b=e.target.closest('.slot.got'); if(!b) return;
-  const id=+b.dataset.id; showCard(id===6?SECRET:CAPS[id-1], false, true);
+  const id=+b.dataset.id; showCard(id===6?SECRET:capById(id), false, true);
 });
 
 function save(){ try{ localStorage.setItem('chaerim-gacha', JSON.stringify({got:[...got], secret:secretGot})); }catch(e){} }
@@ -2116,7 +2188,7 @@ function cardHTML(c0, fresh, inList, browse){
       </div></div></article>`;
   }
   return `<article class="card" style="--c:${c.color}">
-    <div class="card-head"><div class="meta"><span>${'사용 설명서'} · No.0${c.id}</span><span>0${c.id} / 05</span></div><span class="stamp" aria-hidden="true">${t('stamp')}</span>
+    <div class="card-head"><div class="meta"><span>${'사용 설명서'} · No.0${c.no}</span><span>0${c.no} / 05</span></div><span class="stamp" aria-hidden="true">${t('stamp')}</span>
       <div class="en">${c.en}</div><h3>${c.name}</h3>${fresh?'<span class="new">NEW</span>':''}</div>
     <div class="card-body">
       ${stripHTML(c0)}
@@ -2167,7 +2239,7 @@ function flyEl(html, from, to, o={}){
 }
 async function flyToCase(id){
   const slot=document.querySelector(`.slot[data-id="${id}"]`); if(!slot) return;
-  const c = id===6?SECRET:CAPS[id-1];
+  const c = id===6?SECRET:capById(id);
   const from=$('#drop').getBoundingClientRect(), to=slot.querySelector('.mini').getBoundingClientRect();
   const f = from.width? from : machine.getBoundingClientRect();
   await flyEl(`<div class="sc-ball" style="width:100%;height:100%;--bc:${c.color||'var(--rg1)'}"></div>`, {left:f.left+f.width/2-24, top:f.top+f.height/2-24, width:48, height:48, bottom:f.bottom, right:f.right}, to, {dur:900, lift:120});
@@ -2180,7 +2252,7 @@ function renderCoins(){
   $('#puLabel').textContent = left>0 ? `100${'원'} × ${left}` : (secretCoin ? 'SECRET × 1' : 'SOLD OUT');
   const bc=$('#bagCaps'), ids=[...got].concat(secretGot?[6]:[]);
   if (bc.dataset.n!==String(ids.length)){ bc.dataset.n=ids.length;
-    bc.innerHTML = ids.map(id=>`<i style="--bc:${id===6?'var(--rg1)':CAPS[id-1].color}"></i>`).join(''); }
+    bc.innerHTML = ids.map(id=>`<i style="--bc:${id===6?'var(--rg1)':capById(id).color}"></i>`).join(''); }
 }
 async function insertCoin(secret){
   const coins=[...document.querySelectorAll('#coins .coin:not(.spent)')];
@@ -2198,7 +2270,7 @@ function updateDex(fresh){
     s.classList.toggle('got', have); s.disabled=!have;
     s.classList.toggle('fresh', have && id===fresh);
     s.classList.toggle('await', have && id===pendingFly);
-    s.querySelector('.txt').textContent = have ? (id===6 ? t('core') : CAPS[id-1].name) : (id===6?'？':'???');
+    s.querySelector('.txt').textContent = have ? (id===6 ? t('core') : capById(id).name) : (id===6?'？':'???');
     s.querySelector('.mini').textContent = have ? '' : '?';
   });
   $('#dex').classList.toggle('unlock', got.size>=5);
@@ -2232,7 +2304,7 @@ async function spin(){
   busy=true; $('#spin').disabled=true;
   let pick;
   if (got.size>=5) pick=SECRET;
-  else { const rest=CAPS.filter(c=>!got.has(c.id)); pick=rest[Math.floor(Math.random()*rest.length)]; }
+  else { const grp=CAP_DRAW.map(g=>g.filter(id=>!got.has(id))).find(g=>g.length); pick=capById(grp[Math.floor(Math.random()*grp.length)]); }
   if (pick.secret){ machine.scrollIntoView({behavior:'smooth', block:'center'}); await wait(450); await lightsOut(true); await wait(900); }
   await insertCoin(!!pick.secret);
   const h=$('#handle'); const r=(+h.dataset.r||0)+360; h.dataset.r=r; h.style.transform=`rotate(${r}deg)`;
@@ -2282,13 +2354,13 @@ function reset(){
 function renderAll(){
   $('#allGrid').innerHTML = `<div class="showcase"><div class="sc-top"><span>${t('scTop')}</span></div>
     <ul class="sc-grid">${[...CAPS, SECRET].map(c=>{ const l=c; return `<li><button class="sc-cap${c.secret?' secret':''}" data-show="${c.id}" style="--bc:${c.color||'var(--rg1)'}">
-      <span class="sc-ball" aria-hidden="true"></span><span class="no">${c.secret?'SECRET':'No.0'+c.id}</span><b>${c.secret?t('core'):l.name}</b></button></li>`; }).join('')}</ul></div>
+      <span class="sc-ball" aria-hidden="true"></span><span class="no">${c.secret?'SECRET':'No.0'+c.no}</span><b>${c.secret?t('core'):l.name}</b></button></li>`; }).join('')}</ul></div>
     <p class="sc-hint">${t('scHint')}</p>
     <button class="btn main sc-rc" data-case="6">${t('seeAll6')}</button>`;
 }
 document.addEventListener('click', e=>{
   const b=e.target.closest('[data-show]'); if(!b) return;
-  const id=+b.dataset.show; sfx.open(); showCard(id===6?SECRET:CAPS[id-1], false, true); overlay.dataset.all='1';
+  const id=+b.dataset.show; sfx.open(); showCard(id===6?SECRET:capById(id), false, true); overlay.dataset.all='1';
 });
 $('#spin').addEventListener('click', spin);
 $('#handle').addEventListener('click', spin);
@@ -2366,8 +2438,8 @@ document.addEventListener('click', e=>{
 function caseHTML(c0){
   const c=c0, d=CASES[c0.id], color=c0.secret?'var(--rg2)':c0.color;
   const head = `<header class="cs-hero km-cover" style="--c:${color}">
-      <span class="cs-sticker" aria-hidden="true">${c.secret?'SECRET':'No.0'+c.id}<small>CAPSULE</small></span>
-      <div class="cs-kicker"><span class="dot"></span>CASE STUDY · ${c.secret?'SECRET CAPSULE':'CAPSULE No.0'+c.id} · ${c.en}</div>
+      <span class="cs-sticker" aria-hidden="true">${c.secret?'SECRET':'No.0'+c.no}<small>CAPSULE</small></span>
+      <div class="cs-kicker"><span class="dot"></span>CASE STUDY · ${c.secret?'SECRET CAPSULE':'CAPSULE No.0'+c.no} · ${c.en}</div>
       <div class="cs-hero-grid">
         <div><h2>${c.secret?c.name:c.name}</h2><p class="cs-lead">${c.secret?t('quote'):c.lead}</p>
           ${c.subs?`<ul class="cs-chips">${c.subs.map(s=>`<li>${s}</li>`).join('')}</ul>`:''}</div>
@@ -2484,35 +2556,35 @@ const STORY = {
       duties:[['발굴·제안','브랜드별 리스트업 · 일본어 커뮤니케이션'],['섭외·계약','포맷·단가·일정 · 수정 범위·2차 활용 합의'],['제작 조율','가이드 전달 · 초안 회수 · 필수 컷 확인'],['검수·발행','약기법 표현·PR 표기 검토 · 최종 링크 확인'],['정산·후속','정산·입금 안내 · 재협업 관리']],
       pics:{cap:'블렌디드 시딩으로 발행된 일본 크리에이터 콘텐츠', items:Array.from({length:12},(_,i)=>`bl_ov_${String(i+1).padStart(2,'0')}`)},
       pages:[
-        { title:'시딩 관리 시트와 일본어 메시지 템플릿 구축', can:'진행 상태와 발행 결과를 연결하고, 상황별 대처 방법을 매뉴얼화할 수 있습니다.',
+        { toc:'시딩 시트 · 템플릿', title:'시딩 관리 시트와 일본어 메시지 템플릿 구축', can:'진행 상태와 발행 결과를 연결하고, 상황별 대처 방법을 매뉴얼화할 수 있습니다.',
           lead:'인플루언서 시딩을 효율화하기 위해 관리 시트와 상황별 일본어 메시지 템플릿을 직접 만들어 운영했습니다.',
           blocks:[{type:'cols', n:2, items:[
             {h:'01 시딩 관리 시트', kv:[['상태 구분','컨택(DM) → 발송 → 업로드 완료를 단계별로 표시'],['일정 추적','컨택일 · 답변 여부 · 업로드 날짜를 기록해 누락 확인'],['집계 기준','업로드 건수 · 2차 활용 여부까지 열로 관리']],
              shot:['bl_sheet','실제 시딩 관리 시트 (담당자·계정 정보 흐림)']},
             {h:'02 상황별 일본어 메시지', shot:['bl_msg','상황별 일본어 메시지 템플릿 (폼 기입 · 발송 · 지연 · 게시 확인 등)']} ]}],
           sum:'효율적인 협업을 위해 진행 상태와 발행 결과를 하나의 시트로 관리하고, 상황별 대처 매뉴얼로 계약 조건 · 일정 · 사과 · 후속 관계까지 직접 소통했습니다. 담당자가 자리를 비워도 팀원이 바로 이어갈 수 있도록 시트와 템플릿을 공유하는 방식을 만들었습니다.' },
-        { title:'3개 브랜드, 제품 특성에 맞춘 가이드와 시딩 결과물 (피드)', sub:'IG · TikTok · X · YouTube 발행 · @cosme · LIPS 리뷰까지 동시 모니터링',
+        { toc:'가이드 · 피드', title:'3개 브랜드, 제품 특성에 맞춘 가이드와 시딩 결과물 (피드)', sub:'IG · TikTok · X · YouTube 발행 · @cosme · LIPS 리뷰까지 동시 모니터링',
           can:'제품마다 다른 USP를 가이드 기준과 결과물로 연결할 수 있습니다.',
           blocks:[{type:'cols', n:3, items:[
             {h:'O사', sub:'립 메이크업 · 필오프 틴트', kv:[['소구','사용 방법(필오프) · 발색 · 착색 · 지속력'],['검수','바르기 → 건조 → 떼는 과정 · 지속력']], pics:['bl_oiad_01','bl_oiad_02','bl_oiad_03','bl_oiad_04','bl_oiad_05','bl_oiad_06'], ph:100, pcap:'O사 시딩 콘텐츠 (크리에이터 제작)'},
             {h:'U사', sub:'스킨케어 · 세럼 · 크림', kv:[['소구','제형 · 사용감 · 스킨케어 루틴'],['검수','제형 클로즈업 · 사용 과정 · 비건 표기']], pics:['bl_usnear_01','bl_usnear_02','bl_usnear_03','bl_usnear_04','bl_usnear_05','bl_usnear_06'], ph:100, pcap:'U사 시딩 콘텐츠 (크리에이터 제작)'},
             {h:'A사', sub:'홈에스테틱 · 집중 케어 프로그램', kv:[['소구','4단계 집중 케어 · 피부결 · 광채'],['검수','4단계 사용 순서 · 단계별 제형 · 효능 표현 검토']], pics:['bl_aziik_01','bl_aziik_02','bl_aziik_03','bl_aziik_04','bl_aziik_05','bl_aziik_06','bl_aziik_07'], ph:100, pcap:'A사 시딩 콘텐츠 (크리에이터 제작)'} ]}],
           sum:'제품 USP에 맞춰 필수 컷과 표현 기준을 가이드하고, 발행 전 PR 표기 · 표현 정확성까지 검수했습니다. 색조는 발색·지속력, 스킨케어는 제형·루틴, 홈에스테틱은 단계별 사용 경험 등 제품마다 USP를 강조한 콘텐츠를 발행했습니다.' },
-        { title:'3개 브랜드, 제품 특성에 맞춘 가이드와 시딩 결과물 (릴스)', sub:'O사 · U사 · A사 일본 인플루언서 릴스',
+        { toc:'가이드 · 릴스', title:'3개 브랜드, 제품 특성에 맞춘 가이드와 시딩 결과물 (릴스)', sub:'O사 · U사 · A사 일본 인플루언서 릴스',
           can:'제품별 필수 장면을 정해 릴스 가이드로 설계할 수 있습니다.',
           blocks:[{type:'reels', items:[
             {h:'O사 · 필오프 틴트', len:'32초', src:'oiad_reel', poster:'bl_reel_oiad_0', scenes:[['bl_reel_oiad_1','유분 닦고 바르기'],['bl_reel_oiad_2','10~15분 완전 건조'],['bl_reel_oiad_3','끝에서부터 떼기'],['bl_reel_oiad_4','문질러도 지워지지 않는 지속력']]},
             {h:'U사 · 세럼 + 크림', len:'46초', src:'usnear_reel', poster:'bl_reel_usnear_0', scenes:[['bl_reel_usnear_1','상황 설정 후킹'],['bl_reel_usnear_2','세럼 제형 클로즈업'],['bl_reel_usnear_3','크림 텍스처'],['bl_reel_usnear_4','바른 뒤 수분감 있는 피부']]},
             {h:'A사 · 집중 케어 프로그램', len:'19초', src:'aziik_reel', poster:'bl_reel_aziik_0', scenes:[['bl_reel_aziik_1','STEP1 필링 시트'],['bl_reel_aziik_2','STEP2 진정 패드'],['bl_reel_aziik_3','STEP3 크림'],['bl_reel_aziik_4','STEP4 마스크 마무리']]} ]}],
           sum:'제품별 필수 장면 — 립: 바르기 → 건조 → 떼기 → 지속력 · 스킨케어: 고민 훅 → 제형 클로즈업 → 사용 후 피부 · 홈에스테틱: 단계별 사용 순서' },
-        { title:'목적에 따른 4가지 이미지 유형의 콘텐츠 발행', sub:'O사 · U사 · A사 일본 인플루언서 게시물 유형 분류',
+        { toc:'이미지 유형 4가지', title:'목적에 따른 4가지 이미지 유형의 콘텐츠 발행', sub:'O사 · U사 · A사 일본 인플루언서 게시물 유형 분류',
           can:'목적별로 컷과 카피를 다르게 가이드해 필요한 소스를 수급할 수 있습니다.',
           blocks:[{type:'cols', n:2, items:[
             {h:'01 인물형', sub:'모델 컷으로 브랜드 무드 · 2차 활용 소스', pics:['bl_t1_01','bl_t1_02','bl_t1_03','bl_t1_04'], ph:120, pcap:'인물형 콘텐츠 (크리에이터 제작)'},
             {h:'02 정보전달형', sub:'카드뉴스로 성분 · 사용법 · 입점처 안내', pics:['bl_t2_01','bl_t2_02','bl_t2_03','bl_t2_04'], ph:120, pcap:'정보전달형 콘텐츠 (크리에이터 제작)'},
             {h:'03 발색·제형형', sub:'사용법 · 발색 · 제형 클로즈업', pics:['bl_t3_01','bl_t3_02','bl_t3_03','bl_t3_04'], ph:120, pcap:'발색·제형형 콘텐츠 (크리에이터 제작)'},
             {h:'04 제품연출형', sub:'패키지 · 매장 진열로 제품 강점 강조', pics:['bl_t4_01','bl_t4_02','bl_t4_03','bl_t4_04'], ph:120, pcap:'제품연출형 콘텐츠 (크리에이터 제작)'} ]}] },
-        { title:'매체를 YouTube까지 넓혀 롱폼 협업으로 확장', sub:'O사 필오프 틴트 · YouTube 크리에이터 협업 진행',
+        { toc:'YouTube 확장', title:'매체를 YouTube까지 넓혀 롱폼 협업으로 확장', sub:'O사 필오프 틴트 · YouTube 크리에이터 협업 진행',
           can:'릴스와 YouTube 롱폼을 연결해 관심에서 구매까지 이어갈 수 있습니다.',
           blocks:[
             {type:'flow', title:'매체 확장 흐름', steps:[['인스타그램 릴스','짧은 발색 · 훅으로 관심','bl_yt_reel'],['YouTube 롱폼','전 색상 비교 · 사용법','bl_yt_intro'],['구매처 안내','Qoo10 · LOFT · @cosme · PLAZA','bl_yt_shop']], cap:'O사 협업 콘텐츠 화면 (크리에이터 제작)'},
@@ -2532,7 +2604,7 @@ const STORY = {
       duties:[['초기 구축','관리 시트 구축 · 리스트업 · 컨택 · 계약 · 운영 플로우 구축'],['WIP · 검수','진행 상태 · 드래프트 번역 · 수정 · 게시 링크'],['월별 운영','리포트 · 재계약'],['운영 개선','LINE 공식 계정 · 모집 소재 · 뷰티 크루 운영'],['공동 작업','시즌 가이드 · 일반 모집 소재 · 서울 테마 프로모션','team']],
       pics:{cap:'M사 크리에이터 크루 콘텐츠', items:Array.from({length:12},(_,i)=>`mu_ov_${String(i+1).padStart(2,'0')}`)},
       pages:[
-        { title:'크루 모집부터 발행까지 반복 가능한 운영 플로우', sub:'M사 × CREATIP 워크플로 · 한일 양국어 인수인계서',
+        { toc:'운영 플로우', title:'크루 모집부터 발행까지 반복 가능한 운영 플로우', sub:'M사 × CREATIP 워크플로 · 한일 양국어 인수인계서',
           can:'다수 크리에이터의 일정과 품질을 하나의 체계로 관리할 수 있습니다.',
           blocks:[
             {type:'flow', steps:[['리서치·선정','브랜드 무드 적합도 · 일본 인플루언서 발굴'],['섭외·계약','개별 연락 · 협업 조건 · 프로모션 코드 지급'],['콘텐츠 운영','시즌 가이드 전달 · 일정 관리 · 피드백'],['발행·분석','게시 검수 및 인사이트 분석 · 월간 리포트']]},
@@ -2541,7 +2613,7 @@ const STORY = {
               {h:'M사 × CREATIP 협업 워크플로', sub:'세부 문구 흐림', shot:['mu_workflow','M사 × CREATIP 인플루언서 협업 워크플로']} ]},
             {type:'kv', title:'인수인계서 관리 시트', rows:[['Crew list_WIP','크루 진행 현황 · 협업 상태'],['Crew Calendar','예정 일정과 발행 완료 관리'],['Caption','드래프트 · 광고주 컨펌'],['Crew_Insight','원본 인사이트 → 리포트 가공']]} ],
           sum:'진행 현황 · 캘린더 · 발행 수량의 일치 여부를 확인하며 운영 정확성을 관리했습니다.' },
-        { title:'크루와 함께 진행한 콘텐츠 · 이벤트', sub:'크루 소개 콘텐츠 · Beauty WEEK · 매장 오픈 이벤트 · LINE 크루 이벤트',
+        { toc:'콘텐츠 · 이벤트', title:'크루와 함께 진행한 콘텐츠 · 이벤트', sub:'크루 소개 콘텐츠 · Beauty WEEK · 매장 오픈 이벤트 · LINE 크루 이벤트',
           can:'크루를 이벤트 · 전용 채널로 넓혀 장기적인 관계를 만들 수 있습니다.',
           blocks:[{type:'cols', n:2, items:[
             {h:'크루 소개 콘텐츠', sub:'크루 1인을 집중 소개하는 Q&A 인터뷰형 발행', pics:['mu_intro_01','mu_intro_02','mu_intro_03','mu_intro_04'], ph:120, pcap:'크루 소개 콘텐츠 (크루명 흐림)'},
@@ -2549,7 +2621,7 @@ const STORY = {
             {h:'매장 오픈 이벤트', sub:'K-패션 브랜드 시부야 1호점 프리오픈 방문 콘텐츠', pics:['mu_open_01','mu_open_02','mu_open_03','mu_open_04'], ph:120, pcap:'매장 오픈 이벤트 크루 콘텐츠 (크리에이터 제작)'},
             {h:'LINE 크루 이벤트', sub:'크루 전용 LINE 계정으로 각종 이벤트 모집', pics:['mu_line_01','mu_line_02'], ph:120, pcap:'LINE 크루 이벤트 모집 화면 · 모집 소재 (공동 작업)'} ]}],
           sum:'단순 시딩을 넘어 다양한 이벤트와 콘텐츠로 크루들에게 브랜드의 일원이라는 소속감을 부여하며 장기적인 관계를 구축했습니다.' },
-        { title:'월간 리포트로 성과를 분석하고 다음 운영에 반영', sub:'M사 크리에이터 크루 월간 리포트 직접 작성 (2025.03–06)',
+        { toc:'월간 리포트', title:'월간 리포트로 성과를 분석하고 다음 운영에 반영', sub:'M사 크리에이터 크루 월간 리포트 직접 작성 (2025.03–06)',
           can:'콘텐츠별 성과를 분석하고 다음 운영 과제로 연결할 수 있습니다.',
           blocks:[
             {type:'split', shot:['mu_report','실제 6월 리포트 · 서울 테마 캠페인 콘텐츠 분석 (크루명 흐림)'],
@@ -2562,11 +2634,11 @@ const STORY = {
       intro:'Qoo10 메가와리 시즌에 맞춘 헤어오일 인플루언서 협업 캠페인',
       spec:[['기간','2025.06'],['소속','크리에이팁(일본 AE)'],['브랜드','헤어케어 S사'],['역할','인플루언서 선정 · 커뮤니케이션 · 가이드라인 작성 · 콘텐츠 검수 · 리포트 작성']], share:70,
       pages:[
-        { title:'구매 시점에 맞춘 협업 릴스', sub:'대표 릴스 영상 (60초) · IG / TikTok',
+        { toc:'협업 릴스', title:'구매 시점에 맞춘 협업 릴스', sub:'대표 릴스 영상 (60초) · IG / TikTok',
           blocks:[{type:'vid1', src:'sennok_reel', poster:'se_poster', len:'60초', cap:'S사 협업 릴스 (크리에이터 제작)',
             kv:[['크리에이터','미드티어 · 총 팔로워 38만 · 오사카 사투리 화법'],['후킹','"남자가 두근거리는 행동은?" 친구와 대화하듯 질문으로 시작'],['소구','올리브영 1위의 이유인 "향기"를 자연스럽게 강조'],['비주얼','리뉴얼 패키지를 인테리어 소품처럼 노출'],['확산','IG · TikTok 동시 미러링 · Qoo10 메가와리 해시태그']],
             pics:['se_cut_01','se_cut_02','se_cut_03','se_cut_04','se_cut_05','se_cut_06'], pcap:'협업 콘텐츠 컷 (크리에이터 제작)'}] },
-        { title:'인사이트를 분석하고 다음 기획에 반영', sub:'S사 헤어오일 인플루언서 협업',
+        { toc:'인사이트', title:'인사이트를 분석하고 다음 기획에 반영', sub:'S사 헤어오일 인플루언서 협업',
           can:'반응 포인트를 분석해 다음 기획의 기준으로 정리할 수 있습니다.',
           blocks:[{type:'split', shot:['se_report','S사 협업 리포트 · Overview · Key Insights (크리에이터명 가림)'],
             title:'리포트 핵심 지표', nums:[['25.6만','총 노출','Instagram + TikTok'],['16.6만','IG 도달','팔로워 16.6만 명과 비슷한 규모'],['870회','IG 저장','좋아요(1,013)의 86% · 구매 고려 신호']]}],
@@ -2587,25 +2659,25 @@ const STORY = {
       concept:['제안 콘셉트','아름다운 향기로 일본을 풍요롭게','브랜드 가치를 일본인의 일상 속에 자연스럽게 확산'],
       shots:[['co_cover','C사 일본 디지털 마케팅 제안서 표지 (팀 공동)'],['co_concept','제안 콘셉트 페이지 (팀 공동)']],
       pages:[
-        { step:0, title:'소비자 분석 · 일본인의 생활 방식과 향 취향에서 구매 동기 발견', can:'소비자의 생활 방식과 취향에서 구매 동기를 찾을 수 있습니다.',
+        { step:0, toc:'소비자 분석', title:'소비자 분석 · 일본인의 생활 방식과 향 취향에서 구매 동기 발견', can:'소비자의 생활 방식과 취향에서 구매 동기를 찾을 수 있습니다.',
           blocks:[{type:'cols', n:3, items:[
             {h:'생활 · 공간', nums:[['22–23세','일본 평균 독립 시기','한국 29–31세'],['64–68%','20–40대 인테리어 취향 보유','']], foot:'빠른 독립 → 내 공간에 대한 애정 · 취향', shot:['co_life','제안서 · 독립 시기와 인테리어 취향']},
             {h:'향 선호', nums:[['잔향','부드럽고 은은하게 남는 향 선호',''],['자기만족','티 나지 않게, 향도 내 만족으로','']], foot:'청결함(Soap) · 사랑스러움(Floral) · 성숙함(Wood)', shot:['co_scent','제안서 · 향 선호']},
             {h:'정보 채널', nums:[['47.4%','인테리어 정보 참고 1위','Instagram'],['34%','인플루언서 콘텐츠를 보고 실제 구매','']], foot:'SNS · 리뷰를 참고하는 온라인 구매 중심', shot:['co_channel','제안서 · 인테리어 정보 채널']} ]}],
           sum:'빠른 독립으로 \'내 공간\'을 취향대로 꾸미는 자기만족 소비이며, 향은 은은하게 · 정보는 Instagram에서 얻는다는 점을 확인했습니다.' },
-        { step:1, title:'채널 분석 · EC별 포지셔닝과 시즌을 진단', can:'채널별 브랜드 위치와 구매 시점을 데이터로 진단할 수 있습니다.',
+        { step:1, toc:'채널 분석', title:'채널 분석 · EC별 포지셔닝과 시즌을 진단', can:'채널별 브랜드 위치와 구매 시점을 데이터로 진단할 수 있습니다.',
           blocks:[
             {type:'nums', items:[['5,182건','Amazon 리뷰','경쟁 KUNDAL 78건'],['168건','Qoo10 리뷰','경쟁 7,084 · 8,967건'],['25%','Amazon 점유율 1위','EC 시장 전체'],['+70.7%','시장 성장 전망','703억 → 1,200억 엔']]},
             {type:'cal'},
             {type:'cols', n:2, items:[{shot:['co_market','제안서 · 일본 홈프래그런스 시장 규모']},{shot:['co_ec','제안서 · 일본 EC에서의 C사']}]} ],
           sum:'Amazon에서는 이미 우위지만 Qoo10 · Rakuten은 성장이 필요하고, 구매는 EC 세일 · 이사 시즌에 몰린다는 점을 확인했습니다.' },
-        { step:2, title:'인사이트 도출 · 분석 결과를 전략 방향으로 연결', can:'흩어진 리서치를 인사이트와 실행 방향으로 연결할 수 있습니다.',
+        { step:2, toc:'인사이트 도출', title:'인사이트 도출 · 분석 결과를 전략 방향으로 연결', can:'흩어진 리서치를 인사이트와 실행 방향으로 연결할 수 있습니다.',
           blocks:[{type:'cols', n:3, cls:'st-ins', items:[
             {h:'소비자 분석', kv:[['분석','독립 22–23세 · 인테리어 취향 64–68% · 은은한 \'잔향\' · 향에서도 자기만족'],['인사이트','<b>내 공간을 내 취향으로 채우는 자기만족 소비</b>'],['제안 방향','라이프스타일 페르소나별 향 소구 · 따뜻하고 사랑스러운 라이프스타일']], foot:'→ 콘셉트 제안'},
             {h:'채널 분석 · EC', kv:[['분석','Amazon 리뷰 5,182건 · 점유율 1위 25% · Qoo10 리뷰 168건 (경쟁 7,084건)'],['인사이트','<b>Amazon은 이미 강점, Qoo10 · Rakuten은 성장 과제</b>'],['제안 방향','\'K-Fragrance\'가 아닌 제품 본연의 가치로 소구']], foot:'→ 콘셉트 제안'},
             {h:'채널 분석 · 시즌', kv:[['분석','인테리어 정보 1위 Instagram 47.4% · 구매는 EC 세일 · 이사 시즌에 집중'],['인사이트','<b>Instagram에서 보고, 세일 · 이사 시즌에 산다</b>'],['제안 방향','Instagram 인플루언서 3단 운영 · 9–12월 시즌 집중 집행']], foot:'→ 인플루언서 제안'} ]}],
           sum:'소비자 · 채널 분석을 세 가지 인사이트로 정리하고, 콘셉트 제안과 인플루언서 제안이라는 두 가지 전략 방향으로 연결했습니다.' },
-        { step:3, title:'콘셉트 제안 · 포지셔닝과 라이프스타일 페르소나를 설계', can:'타깃을 세분화해 페르소나별 메시지를 설계할 수 있습니다.',
+        { step:3, toc:'콘셉트 제안', title:'콘셉트 제안 · 포지셔닝과 라이프스타일 페르소나를 설계', can:'타깃을 세분화해 페르소나별 메시지를 설계할 수 있습니다.',
           blocks:[
             {type:'pos', h:'포지셔닝', lead:'\'K-Fragrance\'가 아닌, 제품 본연의 가치로', chips:['12종 이상의 풍부한 향','다양한 타입의 패키지','합리적인 가격']},
             {type:'table', title:'라이프스타일 페르소나', head:['페르소나','생활 장면','선호 향','함께할 인플루언서'], rows:[
@@ -2614,7 +2686,7 @@ const STORY = {
               ['커플 · 신혼 · 35세','재택이 많아 따뜻한 공간 중시','비누향 · 플로럴','두 사람의 취향을 함께 만드는 커플'],
               ['다인가족 · 41세','지속력 · 성분을 중요하게','우디 · 허브','온 가족 안심 소구 · 가족 계정'] ]} ],
           sum:'\'K-Fragrance\'가 아닌 제품 본연의 가치로 포지셔닝하고, 생활 단계별 페르소나와 같은 단계의 인플루언서로 공감을 만들도록 제안했습니다.' },
-        { step:3, title:'인플루언서 제안 · 목적별 티어로 리스트업하고 시즌 일정을 설계', can:'목적과 시즌에 맞춰 인플루언서 운영안을 설계할 수 있습니다.',
+        { step:3, toc:'인플루언서 제안', title:'인플루언서 제안 · 목적별 티어로 리스트업하고 시즌 일정을 설계', can:'목적과 시즌에 맞춰 인플루언서 운영안을 설계할 수 있습니다.',
           blocks:[
             {type:'cols', n:3, cls:'st-tier', items:[
               {h:'Regular', sub:'월 1–2회', kv:[['유형','인테리어 인플루언서'],['규모','Nano~Micro · 30–100K'],['내용','인테리어 × 브랜드 조합 소구 · 궁합이 좋으면 장기 계약']]},
@@ -2746,7 +2818,7 @@ const STORY = {
       spec:[['기간','2026.09 – 현재'],['소속','개인 개발 (Claude 보조)'],['역할','기획 · 개발']], share:100,
       big:['3','종','광고 소재 생성 · 인물 생성 · 발색샷 제작','실제 사용 기록 2026.09–12 · 완료 기준 · 광고 소재 28건 · 인물 이미지 34건 · 발색 이미지 13건 · 등록 제품 40개'],
       dutyT:'개발 배경',
-      duties:[['문제','이벤트 · 할인 시기엔 소재가 한꺼번에 몰리고, 레퍼런스 찾기 › 프롬프트 작성 › 규격별 재작업이 소재 수만큼 반복돼 제작 속도가 일정을 따라가지 못함'],
+      duties:[['문제','이벤트 · 할인 시기엔 소재가 한꺼번에 몰리고, 레퍼런스 찾기 › 프롬프트 작성 › 규격별 재작업이 소재 수만큼 반복돼 제작 속도가 일정을 따라가지 못함'],
               ['시작','더 빠른 광고 소재 제작을 위해 개발 — 레퍼런스 구도는 그대로 두고 제품 · 카피만 바꾸도록 분석 · 생성 자동화'],
               ['디벨롭','개인 도구 Replicast_K로 확장 — 한 화면에서 입력 · 생성 · 검수, 제품 라이브러리와 도구 3종(광고 소재 생성 · 인물 생성 · 발색샷 제작)'],
               ['배포','Mac · Windows 배포판 · 사용설명서']],
@@ -2796,7 +2868,14 @@ const STORY = {
 function stPic(n, cap, h){ return `<button type="button" class="st-pic" data-zoom="${A_(n)}" data-cap="${cap}"${h?` style="--ph:${h}px"`:''}><img src="${A_(n)}" alt="${cap}" loading="lazy"></button>`; }
 function stShot(s){ return `<button type="button" class="st-shot" data-zoom="${A_(s[0])}" data-cap="${s[1]}"><img src="${A_(s[0])}" alt="${s[1]}" loading="lazy"><span>${s[1]}</span></button>`; }
 function stStrip(list, cap, h, pair){ return `<div class="st-strip${pair?' st-pair':''}" style="--ph:${h||132}px">${list.map(n=>stPic(n,cap)).join('')}</div>`; }
-function stNums(items){ return `<div class="st-nums">${items.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span>${x[2]?`<em>${x[2]}</em>`:''}</div>`).join('')}</div>`; }
+function stNum(v){ const m=String(v).replace(/,/g,'').match(/\d+(\.\d+)?/); return m?+m[0]:NaN; }
+function stBars(a, b){ const A=stNum(a), B=stNum(b); if(!(A>0&&B>0)) return ''; const mx=Math.max(A,B);
+  return `<p class="st-bars" aria-hidden="true"><span>기존</span><i style="--w:${Math.round(A/mx*100)}%"></i><small>${a}</small><span>개선</span><i class="now" style="--w:${Math.round(B/mx*100)}%"></i><small>${b}</small></p>`; }
+function stNums(items){ return `<div class="st-nums">${items.map(x=>{
+  const ba=String(x[0]).match(/^(.+?)\s*→\s*(.+)$/), was=x[2]&&String(x[2]).match(/^기존\s+(.+)$/);
+  if (ba && stBars(ba[1],ba[2])) return `<div class="st-ba"><b><small>${ba[1]} →</small>${ba[2]}</b><span>${x[1]}</span>${stBars(ba[1],ba[2])}</div>`;
+  if (was && stBars(was[1],x[1])) return `<div class="st-ba"><b>${x[0]}</b>${stBars(was[1],x[1])}</div>`;
+  return `<div><b>${x[0]}</b><span>${x[1]}</span>${x[2]?`<em>${x[2]}</em>`:''}</div>`; }).join('')}</div>`; }
 function stKV(rows){ return `<dl class="st-kv">${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>`; }
 function stVideo(src, poster, cap){ return `<video class="st-video" src="img/work/video/${src}.mp4" poster="${A_(poster)}" controls playsinline preload="none" aria-label="${cap}"></video>`; }
 function stCal(){
@@ -2838,7 +2917,7 @@ function stBlock(b){
   if (b.type==='cal') return stCal();
   if (b.type==='sched') return stSched();
   if (b.type==='pos') return `<div class="st-blk"><div class="st-pos"><span>${b.h}</span><b>${b.lead}</b><ul>${b.chips.map(c=>`<li>${c}</li>`).join('')}</ul></div></div>`;
-  if (b.type==='table') return `<div class="st-blk">${T}<div class="cs-tablewrap"><table class="cs-table vz-table"><thead><tr>${b.head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
+  if (b.type==='table') return `<div class="st-blk">${T}<div class="cs-tablewrap"><table class="cs-table vz-table${b.head.includes('기존')?' st-ba-table':''}"><thead><tr>${b.head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
   return '';
 }
 function storyHTML(c0, asList){
@@ -2849,7 +2928,7 @@ function storyHTML(c0, asList){
     const head = `<header class="sh${cover?'':' noimg'}">
       ${cover?`<button type="button" class="sh-img" data-zoom="${cover}" data-cap="${p.key} 대표 이미지${p.pics?' ('+((p.pics.by)||CR_)+')':''}"><img src="${cover}" alt="${p.key} 대표 이미지" loading="lazy"></button>`:''}
       <div class="sh-txt">
-        <div class="sh-kick"><span>0${c0.id}-${+p.no}</span>${p.key}</div>
+        <div class="sh-kick"><span>0${c0.no}-${+p.no}</span>${p.key}</div>
         <h3>${p.title}</h3>
         <p class="sh-can">${p.can}</p>
         <ul class="sh-meta">${p.spec.map(s=>`<li><b>${s[0]}</b>${s[1]}</li>`).join('')}<li class="sh-share"><b>기여도</b><i style="--w:${p.share}%"></i>${p.share}%</li></ul>
@@ -2871,18 +2950,14 @@ function storyHTML(c0, asList){
       if (kick){ const k=kick.replace(/\s/g,''); for(const sep of [':',' · ']){ const at=g.title.indexOf(sep); if(at>0 && g.title.slice(0,at).replace(/\s/g,'')===k){ head=g.title.slice(at+sep.length).trim(); break; } } }
       const N=p.pages.length, pad=n=>String(n).padStart(2,'0');
       return `<section class="st-page sl-page pg" id="${p.id}-c${i}">
+        <div class="pg-top"><span class="pg-path"><b>0${c0.no}-${+p.no}</b>${p.key}</span>${(stp && g.step!=null)?`<ol class="pg-steps">${stp.map((x,j)=>`<li class="${j===g.step?'on':''}${j<g.step?' done':''}">${x}</li>`).join('')}</ol>`:(kick?`<span class="pg-tag">${kick}</span>`:'')}</div>
         <header class="pg-hd">
-          <div class="pg-no"><b>%%NO%%</b></div>
-          <div class="pg-tt">
-            ${kick?`<p class="pg-kick">${kick}${g.sub?`<span>${g.sub}</span>`:''}</p>`:(g.sub?`<p class="pg-kick"><span>${g.sub}</span></p>`:'')}
-            <h4 class="pg-h">${head}</h4>
-            ${g.sum?`<p class="pg-sum">${g.sum}</p>`:''}
-            ${g.can?`<p class="pg-can"><i>이 장에서 보여주는 것</i>${g.can}</p>`:''}
-          </div>
+          <h4 class="pg-h">${head}</h4>
+          ${g.sub?`<p class="pg-sub">${g.sub}</p>`:''}
+          ${g.can?`<p class="pg-can">${g.can}</p>`:''}
         </header>
-        ${(stp && g.step!=null)?`<ol class="pg-steps">${stp.map((x,j)=>`<li class="${j===g.step?'on':''}${j<g.step?' done':''}">${x}</li>`).join('')}</ol>`:''}
-        ${g.lead?`<p class="pg-lead">${g.lead}</p>`:''}
-        <div class="pg-body">${g.blocks.map(stBlock).join('')}</div>
+        <div class="pg-body">${g.lead?`<p class="pg-lead">${g.lead}</p>`:''}${g.blocks.map(stBlock).join('')}</div>
+        ${g.sum?`<div class="pg-band"><b>결과</b><p>${g.sum}</p></div>`:''}
       </section>`; });
     const intro = `<p class="sh-intro"><b>프로젝트</b>${p.intro}</p>`;
     const head0 = head.replace(intro,'');
@@ -2908,6 +2983,7 @@ function deckHTML(id, slides){
       <p class="sl-hint"><span class="sl-hint-t">옆으로 밀어서 넘겨 보세요</span>
         <button type="button" class="sl-arw" data-sl="-1" aria-label="이전 장" disabled>‹</button><button type="button" class="sl-arw" data-sl="1" aria-label="다음 장">›</button></p>
     </div>
+    <nav class="sl-tabs" aria-label="이 프로젝트 목차">${slides.map((x,i)=>`<button type="button" class="${i?'':'on'}" data-sl-to="${i}"><i>${pad(i+1)}</i>${x.label}</button>`).join('')}</nav>
     <div class="sl-stage" tabindex="0" aria-roledescription="슬라이드">${slides.map((x,i)=>`<div class="sl" data-label="${lab(x)}" aria-label="${i+1} / ${N} · ${lab(x)}">${x.html}</div>`).join('')}</div>
     <div class="sl-dots" role="tablist">${slides.map((x,i)=>`<button type="button" class="${i?'':'on'}" data-sl-to="${i}" title="${lab(x)}" aria-label="${i+1}. ${lab(x)}"></button>`).join('')}</div>
   </div>`;
@@ -2919,7 +2995,8 @@ function slSync(deck){
   const ss=slSlides(deck), N=ss.length, i=slIdx(deck), pad=n=>String(n).padStart(2,'0');
   const prev=+(deck.dataset.i||0); deck.dataset.i=i;
   ss.forEach((x,k)=>{ x.classList.toggle('on',k===i); if(k!==i) x.querySelectorAll('video').forEach(v=>v.pause()); });
-  deck.querySelectorAll('[data-sl-to]').forEach((b,k)=>b.classList.toggle('on',k===i));
+  deck.querySelectorAll(':scope > .sl-tabs [data-sl-to], :scope > .sl-dots [data-sl-to]').forEach(b=>{ const k=+b.dataset.slTo; b.classList.toggle('on',k===i); b.classList.toggle('done',k<i); });
+  const tb=deck.querySelector(':scope > .sl-tabs'), ton=tb?.querySelector('.on'); if(ton) tb.scrollTo({left:ton.offsetLeft-tb.clientWidth/2+ton.offsetWidth/2, behavior:'smooth'});
   deck.querySelector('.sl-now').innerHTML=`<b>${pad(i+1)}</b><span>/ ${pad(N)}</span><em>${ss[i].dataset.label}</em>`;
   const [pv,nx]=deck.querySelectorAll('.sl-arw'); pv.disabled=i===0;
   const hasNext=!!deck.closest('.pk-pane')?.querySelector(':scope > .pk-next'); nx.disabled = i===N-1 && !hasNext;
