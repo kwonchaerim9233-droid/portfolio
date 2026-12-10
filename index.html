@@ -2247,7 +2247,10 @@ const BRANDS = {
     ['자기소개서','docs/lummir-7k2/cover-letter.pdf','권채림_자기소개서_루미르.pdf','2쪽'],
     ['포트폴리오','docs/lummir-7k2/portfolio.pdf','권채림_포트폴리오_루미르.pdf','42쪽 · 15MB'] ] }
 };
-const BRAND = BRANDS[new URLSearchParams(location.search).get('to')||''] || null;
+/* 기본 주소(?to= 없음) = 루미르 버전 (2026-12-11 본인 결정: 기본 주소는 루미르 포폴 PDF에만 들어감).
+   다른 회사는 각자 ?to=키 링크. 없는 키(예: ?to=x)를 넣으면 회사 표시 없는 원래 화면. */
+const DEFAULT_BRAND = 'lummir-7k2';
+const BRAND = BRANDS[new URLSearchParams(location.search).get('to') || DEFAULT_BRAND] || null;
 const CONTACT = { email:ME.email, resume: BRAND ? BRAND.docs[0][1] : '' };
 /* 값이 비어 있으면 해당 버튼을 숨깁니다 (채우면 자동으로 나타남) */
 document.documentElement.classList.toggle('no-resume', !CONTACT.resume);
